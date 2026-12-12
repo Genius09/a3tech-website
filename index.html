@@ -639,6 +639,8 @@
     background:var(--surface);color:var(--ink);font-size:15px;font-weight:700;min-height:50px;cursor:pointer;
   }
   .icf-tabs button.on{background:#ea580c;color:#fff;border-color:#ea580c}
+  .icf-tabs button.locked{color:var(--muted);border-style:dashed}
+  .icf-tabs button .icf-lock{font-size:12px}
   @media (max-width:420px){ .icf-tabs button{font-size:13.5px;padding:10px 2px} }
   .icf-body input[type=search],.icf-body select,.icf-lic-card textarea{
     width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;
@@ -1377,7 +1379,7 @@
         <div>
           <span class="kicker">Technician Tool</span>
           <h2>IC Finder — ဖုန်းပြင်ဆရာများအတွက်</h2>
-          <p>Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပြီး မြန်မာလို AI ကို မေးနိုင်ပါတယ်။</p>
+          <p>Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပါတယ်။ မြန်မာလို AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းကတော့ Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ် — အခမဲ့က IC ရှာဖွေခြင်းသာ ရပါမယ်။</p>
           <div class="icf-stats" aria-label="IC Finder စာရင်းအကျဉ်းချုပ်">
             <span><b>539</b> Model</span>
             <span><b>169</b> Memory IC</span>
@@ -1387,7 +1389,8 @@
           <ul class="icf-features">
             <li>အသစ်ထွက် Model များအပါအဝင် Samsung၊ Xiaomi/Redmi/Poco၊ Oppo/Realme၊ Vivo၊ Tecno/Infinix၊ Huawei/Honor နှင့် iPhone</li>
             <li>IC နံပါတ်ဖြင့် ရှာရင် အဲဒီ IC သုံးထားတဲ့ Model တွေ ပြပေးခြင်း</li>
-            <li>Calculator ပါဝင်ခြင်း</li>
+            <li>Calculator နဲ့ AI မေးရန် — Paid လိုင်စင် ရှိသူသာ</li>
+            <li>eMMC / CPU / UFS ဈေးနှုန်း — Paid လိုင်စင် ရှိသူသာ (အခမဲ့ မပြပါ)</li>
           </ul>
           <div class="icf-price-head">
             <h3>ဖွင့်ပွဲ Promotion</h3>
@@ -1408,7 +1411,7 @@
         <div class="icf-activate-box">
           <h3>အခမဲ့ ၅၀ ကြိမ် ရှာပြီးရင် Paid လိုင်စင် လိုပါမယ်</h3>
           <ol>
-            <li><b>IC Finder အခမဲ့ ရှာရန်</b> ကို နှိပ်ပြီး Code မလိုဘဲ Model / IC ကို <b>အကြိမ် ၅၀</b> အခမဲ့ ရှာနိုင်ပါတယ်။ ကျန်အကြိမ်ရေကို IC Finder ထဲမှာ ပြပေးထားပါမယ်။</li>
+            <li><b>IC Finder အခမဲ့ ရှာရန်</b> ကို နှိပ်ပြီး Code မလိုဘဲ Model / IC ကို <b>အကြိမ် ၅၀</b> အခမဲ့ ရှာနိုင်ပါတယ် (ရှာဖွေခြင်းသာ — AI၊ Calculator နဲ့ IC ဈေးနှုန်းတွေ မပါပါ)။ ကျန်အကြိမ်ရေကို IC Finder ထဲမှာ ပြပေးထားပါမယ်။</li>
             <li>အကြိမ် ၅၀ ကုန်သွားရင် ဆက်ရှာဖို့ Paid လိုင်စင် လိုပါမယ်။ ပေါ်လာတဲ့ <b>Device ID</b> ကို ဆိုင်သို့ Telegram / Viber ဖြင့် ပို့ပြီး Activation Code တောင်းယူပါ။</li>
             <li>ရလာတဲ့ Code ကို ထည့်လိုက်ရင် လိုင်စင် သက်တမ်းအတွင်း <b>အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ</b> သုံးနိုင်ပါမယ်။ Code တစ်ခုက သတ်မှတ်ထားတဲ့ Device တစ်ခုအတွက်သာ အလုပ်လုပ်ပါတယ်။</li>
           </ol>
@@ -1416,7 +1419,7 @@
             <button class="btn btn-icf" type="button" data-icf-open>IC Finder အခမဲ့ ရှာရန်</button>
             <a class="btn btn-ghost" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram ဖြင့် Code တောင်းရန်</a>
           </div>
-          <p class="icf-promo-note">ပစ္စည်းစာရင်း၊ ဈေးနှုန်းနှင့် customer AI ကတော့ အခမဲ့ ဆက်သုံးနိုင်ပါတယ်။ IC Finder က အခမဲ့ အကြိမ် ၅၀ ရှာနိုင်ပြီး အဲဒီထက် ကျော်ရင် Paid လိုင်စင် လိုအပ်ပါတယ်။</p>
+          <p class="icf-promo-note">ပစ္စည်းစာရင်း၊ ဈေးနှုန်းနှင့် customer AI ကတော့ အခမဲ့ ဆက်သုံးနိုင်ပါတယ်။ IC Finder အခမဲ့က Model / IC ရှာဖွေခြင်းသာ အကြိမ် ၅၀ ရပြီး AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ မြင်ရပါမယ်။ အကြိမ် ၅၀ ကျော်ရင် ဆက်ရှာဖို့လည်း Paid လိုင်စင် လိုအပ်ပါတယ်။</p>
         </div>
       </div>
     </div>
@@ -1476,7 +1479,7 @@
         </details>
         <details>
           <summary>IC Finder (Technician) ဈေးနှုန်း ဘယ်လောက်လဲ? အခမဲ့ စမ်းလို့ရလား?<span class="plus">+</span></summary>
-          <div class="ans">ရပါတယ် — Website IC Finder မှာ Code မလိုဘဲ <b>အကြိမ် ၅၀ အခမဲ့</b> ရှာနိုင်ပါတယ် (ကျန်အကြိမ်ရေကို IC Finder ထဲမှာ ပြပေးထားပါတယ်)။ အကြိမ် ၅၀ ကျော်ရင် Paid လိုင်စင် လိုပါမယ် — ဖွင့်ပွဲ Promotion (ပထမဆုံး ၁ လ) ဈေးနှုန်းတွေက ၃၀ ရက် <b>၉,၉၀၀ ကျပ်</b>၊ ၉၀ ရက် <b>၂၅,၀၀၀ ကျပ်</b>၊ ၁ နှစ် <b>၆၉,၀၀၀ ကျပ်</b>၊ Lifetime <b>၁၉၉,၀၀၀ ကျပ်</b> ဖြစ်ပြီး လိုင်စင် သက်တမ်းအတွင်း အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။ <a href="#icfinder" style="color:var(--brand);font-weight:700">IC Finder အပိုင်း</a> မှာ package ရွေးပြီး Device ID ကို Telegram / Viber (09669292623) သို့ ပို့ပေးရင် Activation Code ပြန်ပို့ပေးပါမယ်။</div>
+          <div class="ans">ရပါတယ် — Website IC Finder မှာ Code မလိုဘဲ Model / IC <b>အကြိမ် ၅၀ အခမဲ့</b> ရှာနိုင်ပါတယ် (ကျန်အကြိမ်ရေကို IC Finder ထဲမှာ ပြပေးထားပါတယ်)။ အခမဲ့က ရှာဖွေခြင်းသာ ရပြီး AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ်။ အကြိမ် ၅၀ ကျော်ရင် Paid လိုင်စင် လိုပါမယ် — ဖွင့်ပွဲ Promotion (ပထမဆုံး ၁ လ) ဈေးနှုန်းတွေက ၃၀ ရက် <b>၉,၉၀၀ ကျပ်</b>၊ ၉၀ ရက် <b>၂၅,၀၀၀ ကျပ်</b>၊ ၁ နှစ် <b>၆၉,၀၀၀ ကျပ်</b>၊ Lifetime <b>၁၉၉,၀၀၀ ကျပ်</b> ဖြစ်ပြီး လိုင်စင် သက်တမ်းအတွင်း အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။ <a href="#icfinder" style="color:var(--brand);font-weight:700">IC Finder အပိုင်း</a> မှာ package ရွေးပြီး Device ID ကို Telegram / Viber (09669292623) သို့ ပို့ပေးရင် Activation Code ပြန်ပို့ပေးပါမယ်။</div>
         </details>
       </div>
     </div>
@@ -1721,7 +1724,7 @@
           <span class="icf-free-left" id="icfFreeLeft" aria-live="polite">ကျန် ၅၀ / ၅၀ ကြိမ်</span>
         </div>
         <div class="icf-free-track" aria-hidden="true"><div class="icf-free-fill" id="icfFreeFill" style="width:100%"></div></div>
-        <p class="icf-free-note" id="icfFreeNote">Model / IC ရှာဖွေမှုအသစ် တစ်ကြိမ်စီနဲ့ AI မေးခွန်း တစ်ကြိမ်စီကို ၁ ကြိမ်အဖြစ် ရေတွက်ပါတယ်။ အကြိမ် ၅၀ ကုန်ရင် Paid လိုင်စင် ဝယ်မှ ဆက်ရှာလို့ ရပါမယ်။ Paid လိုင်စင် ရှိရင် အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။</p>
+        <p class="icf-free-note" id="icfFreeNote">အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပါတယ် — ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို ၁ ကြိမ်အဖြစ် ရေတွက်ပါတယ်။ AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းက Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ်။ အကြိမ် ၅၀ ကုန်ရင် Paid လိုင်စင် ဝယ်မှ ဆက်ရှာလို့ ရပါမယ်။</p>
         <div class="icf-free-actions">
           <button type="button" id="icfGoPaid">Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်</button>
         </div>
@@ -1729,8 +1732,8 @@
       <div class="icf-tabs" role="group" aria-label="IC Finder အပိုင်းများ">
         <button type="button" data-icftab="model" class="on" aria-pressed="true">ဖုန်း Model</button>
         <button type="button" data-icftab="ic" aria-pressed="false">IC နံပါတ်</button>
-        <button type="button" data-icftab="calc" aria-pressed="false">Calculator</button>
-        <button type="button" data-icftab="ai" aria-pressed="false">🤖 AI မေးရန်</button>
+        <button type="button" data-icftab="calc" class="locked" aria-pressed="false" aria-label="Calculator (Paid လိုင်စင် လိုအပ်ပါတယ်)">Calculator<span class="icf-lock" aria-hidden="true"> 🔒</span></button>
+        <button type="button" data-icftab="ai" class="locked" aria-pressed="false" aria-label="AI မေးရန် (Paid လိုင်စင် လိုအပ်ပါတယ်)">🤖 AI မေးရန်<span class="icf-lock" aria-hidden="true"> 🔒</span></button>
       </div>
       <div id="icfPaneModel">
         <div class="icf-recents" id="icfRecents" hidden></div>
@@ -2648,6 +2651,13 @@
       return { text: productDetail(forcedProduct) + '\n\nမှာယူချင်ရင် ဆိုင်မှာ ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါ။',
         actions: [{label:'ပစ္စည်းစာရင်းမှာ ကြည့်ရန်', catalogQuery:forcedProduct.name}].concat(orderActions(forcedProduct.name)) };
     }
+    // IC (eMMC/CPU/UFS) prices are paid-license only: never answer them here.
+    var icPriceT = normalize(q);
+    if (/(emmc|ufs|cpu|memory ic|\bic\b|ဘုတ်|board)/.test(icPriceT) &&
+        /(ဈေး|စျေး|price|ဘယ်လောက်|ကုန်ကျ)/.test(icPriceT)) {
+      return { text:'eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ ကြည့်နိုင်ပါတယ် — အခမဲ့ မပြပါဘူးခင်ဗျာ။\nအခမဲ့ကတော့ IC Finder မှာ Model / IC ကို အကြိမ် ၅၀ ရှာနိုင်ပါတယ်။ Paid လိုင်စင် ဝယ်ချင်ရင် IC Finder အပိုင်းမှာ package ရွေးပြီး Device ID ကို ဆိုင်သို့ ပို့ပေးပါ။',
+        actions:[{label:'IC Finder အပိုင်းသို့', href:'#icfinder'}].concat(orderActions('Paid လိုင်စင် ဝယ်ရန်')) };
+    }
     var faq = faqAnswer(q);
     var hasModelCode = /[a-z]+[0-9]+/i.test(q);
     if (faq && !hasModelCode) return { text: faq, actions: orderActions('ပစ္စည်းမှာယူခြင်း') };
@@ -3004,11 +3014,12 @@ function updateFreeUI(){
     $('icfFreeLeft').textContent='ကျန် '+mmNum(left)+' / '+mmNum(FREE_LIMIT)+' ကြိမ်';
     $('icfFreeFill').style.width=(left/FREE_LIMIT*100)+'%';
     $('icfFreeNote').textContent=left>0
-      ? 'Model / IC ရှာဖွေမှုအသစ် တစ်ကြိမ်စီနဲ့ AI မေးခွန်း တစ်ကြိမ်စီကို ၁ ကြိမ်အဖြစ် ရေတွက်ပါတယ်။ အကြိမ် ၅၀ ကုန်ရင် Paid လိုင်စင် ဝယ်မှ ဆက်ရှာလို့ ရပါမယ်။ Paid လိုင်စင် ရှိရင် အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။'
+      ? 'အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပါတယ် — ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို ၁ ကြိမ်အဖြစ် ရေတွက်ပါတယ်။ AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းက Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ်။ အကြိမ် ၅၀ ကုန်ရင် Paid လိုင်စင် ဝယ်မှ ဆက်ရှာလို့ ရပါမယ်။'
       : 'အခမဲ့ အကြိမ် ၅၀ ကုန်သွားပါပြီ။ အခု ပြထားတဲ့ ရလဒ်ကို ဆက်ကြည့်နိုင်ပါတယ် — နောက်တစ်ကြိမ် ရှာဖို့တော့ Paid လိုင်စင် ဝယ်ပြီး Activation Code ထည့်ပေးပါ။';
   }
   var btn=$('icfBtn');
   if(btn) btn.textContent=activated?'🔧 IC Finder · Paid':'🔧 IC Finder · အခမဲ့ '+mmNum(left)+' ကြိမ်';
+  updateLockUI();
 }
 function cancelPendingSearch(){
   if(pendingTimer) clearTimeout(pendingTimer);
@@ -3038,15 +3049,17 @@ function flushPendingSearch(){
 function searchBlocked(key){
   return !activated&&!!key&&key!==lastCountedKey&&freeRemaining()<=0;
 }
-function showPaywall(exhausted){
+function showPaywall(exhausted,lockedFeature){
   cancelPendingSearch();
   deviceBytes();updateLicLinks();
   $('icfDetail').classList.remove('open');
   $('icfDetail').setAttribute('aria-hidden','true');
   $('icfMain').hidden=true;
   $('icfLic').hidden=false;
-  $('licTitle').textContent=exhausted?'🔒 အခမဲ့ အကြိမ် ၅၀ ကုန်သွားပါပြီ':'🔐 Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်';
-  $('licIntro').textContent=exhausted
+  $('licTitle').textContent=exhausted?'🔒 အခမဲ့ အကြိမ် ၅၀ ကုန်သွားပါပြီ':(lockedFeature?'🔒 Paid လိုင်စင် လိုအပ်ပါတယ်':'🔐 Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်');
+  $('licIntro').textContent=lockedFeature
+    ? lockedFeature+' က Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ်။ အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပြီး eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေကို အခမဲ့ မပြပါဘူး။ Package ရွေးပြီး အောက်ပါ Device ID ကို ဆိုင်သို့ ပို့ပေးပါ — Code ပြန်ပို့ပေးပါမယ်။ Code ရှိပြီးသားဆိုရင် အောက်မှာ တိုက်ရိုက် ထည့်နိုင်ပါတယ်။'
+    : exhausted
     ? 'ဆက်ရှာရန် Paid လိုင်စင် ဝယ်ယူပြီး Activation Code ထည့်ပေးပါ။ Package ရွေးပြီး အောက်ပါ Device ID ကို ဆိုင်သို့ ပို့ပေးပါ — Code ပြန်ပို့ပေးပါမယ်။ Code ထည့်ပြီးရင် လိုင်စင် သက်တမ်းအတွင်း အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါမယ်။ Customer အပိုင်းကတော့ အခမဲ့ ဆက်သုံးနိုင်ပါတယ်။'
     : 'Paid လိုင်စင် ရှိရင် အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။ Package ရွေးပြီး အောက်ပါ Device ID ကို ဆိုင်သို့ ပို့ပေးပါ — Code ပြန်ပို့ပေးပါမယ်။ Code ရှိပြီးသားဆိုရင် အောက်မှာ တိုက်ရိုက် ထည့်နိုင်ပါတယ်။';
   $('licBack').hidden=freeRemaining()<=0;
@@ -3230,7 +3243,21 @@ function deactivate(){
   showPaywall(true);
 }
 // tabs
+// Free users get IC search only: AI + Calculator (and IC price inquiries
+// through them) stay locked until a paid activation code is entered.
+function updateLockUI(){
+  document.querySelectorAll('[data-icftab="calc"],[data-icftab="ai"]').forEach(function(b){
+    b.classList.toggle('locked',!activated);
+    var lock=b.querySelector('.icf-lock');
+    if(lock) lock.hidden=activated;
+  });
+  if(!activated&&(!$('icfPaneCalc').hidden||!$('icfPaneAi').hidden)) icfShowTab('model');
+}
 function icfShowTab(name){
+  if(!activated&&(name==='calc'||name==='ai')){
+    showPaywall(false,name==='ai'?'🤖 AI မေးရန်':'Calculator');
+    return;
+  }
   document.querySelectorAll('[data-icftab]').forEach(function(x){
     var on=x.dataset.icftab===name;
     x.classList.toggle('on',on);
@@ -3719,6 +3746,7 @@ function initCalc(){
   }).join('');
   document.querySelectorAll('[data-icfk]').forEach(function(b){
     b.addEventListener('click',function(){
+      if(!activated){showPaywall(false,'Calculator');return;}
       var k=b.dataset.icfk;
       if(k==='C') calcExpr='';
       else if(k==='⌫') calcExpr=calcExpr.slice(0,-1);
@@ -3854,6 +3882,10 @@ function icfAiAnswer(qRaw){
   var q=String(qRaw||'').trim();
   if(!q) return 'မေးခွန်း ရိုက်ပေးပါ။ ဥပမာ "Galaxy A10 CPU ဘာလဲ"';
   var l=q.toLowerCase(),codes=icfCodes(q),field=icfFieldOf(q);
+  if(/(ဈေး|စျေး|price|ဘယ်လောက်|ကုန်ကျ)/.test(l)&&/(emmc|ufs|cpu|ic|ဘုတ်|board|memory)/.test(l)){
+    if(!activated) return '🔒 eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ ကြည့်နိုင်ပါတယ် — အခမဲ့ မပြပါဘူး။ အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပါတယ်။';
+    return 'IC ဈေးနှုန်းစာရင်းကို A3tech / IC Finder App ထဲက Paid အပိုင်းမှာ ကြည့်နိုင်ပါတယ်။ ဒီ Website AI ထဲမှာတော့ IC ဈေးစာရင်း မပါသေးပါဘူး — လိုချင်တဲ့ IC နံပါတ်ကို Telegram / Viber (09669292623) ကနေ ဆိုင်ကို မေးနိုင်ပါတယ်။';
+  }
   var wantsSub=/အစားထိုး|substitute|အစားသုံး|group/.test(l);
   var wantsReverse=/ဘယ်\s*model|which model|သုံးတဲ့|သုံးထား|မှာသုံး|တွေမှာသုံး|used in|using/.test(l);
   if(/^(hi|hello|မင်္ဂလာပါ|ဟိုင်း|help|အကူအညီ)/.test(l))
@@ -3912,6 +3944,7 @@ function initAi(){
   function aiAsk(q){
     q=String(q||'').trim();
     if(!q) return;
+    if(!activated){showPaywall(false,'🤖 AI မေးရန်');return;}
     if(!flushPendingSearch()) return;
     if(!consumeSearch('ai|'+(++aiAskSeq)+'|'+icfNorm(q))) return;
     aiAdd(q,true);aiInput.value='';
