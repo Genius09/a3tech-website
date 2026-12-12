@@ -2188,6 +2188,14 @@
     return words.slice(0,2).map(function(w){ return w.charAt(0).toUpperCase(); }).join('');
   }
   window.imgFallback = function(el){
+    /* First retry the photo file itself (assets/<filename>) -- only if
+       that also fails do we show the initials placeholder. */
+    var file = el.getAttribute('data-imgfile');
+    if (file && !el.getAttribute('data-retried')){
+      el.setAttribute('data-retried','1');
+      el.src = 'assets/' + file;
+      return;
+    }
     var d = document.createElement('div');
     d.className = 'product-placeholder';
     d.setAttribute('aria-hidden','true');
@@ -2195,9 +2203,12 @@
     if (el.parentNode) el.parentNode.replaceChild(d, el);
   };
 
-  /* Product photos are embedded in this file (PRODUCT_IMGS above),
-     so cards render them directly -- no image requests to queue or
-     retry. imgFallback above only covers a photo that fails to decode. */
+  /* Product photos are embedded in this file (PRODUCT_IMGS above), so
+     cards render them directly and eagerly -- loading="lazy" must NOT
+     be used here: the bytes are already in the page, and some Android
+     browsers leave lazy data-URI images blank, which used to surface
+     as the initials placeholder (e.g. "BB") instead of the photo.
+     imgFallback retries assets/<filename> once before placeholder. */
 
   var SUB_LABELS = {
     'Wireless Earbuds':'ကြိုးမဲ့ နားကြပ် (Earbuds)', 'Wireless Headphone':'ခေါင်းစွပ် နားကြပ်',
@@ -2354,7 +2365,7 @@
       }).join('');
       var orderText = 'မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ ' + p.name + ' (KBZPay စာရင်း) အကြောင်း မေးချင်ပါတယ်။ ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါခင်ဗျာ။';
       return '<div class="compare-col">' +
-        (productImg(p) ? '<img src="' + productImg(p) + '" alt="' + esc(p.name) + '" decoding="async" />' : '') +
+        (productImg(p) ? '<img src="' + productImg(p) + '" alt="' + esc(p.name) + '" decoding="async" data-imgfile="' + esc(p.img || '') + '" data-initials="' + esc(initials(p.name)) + '" onerror="imgFallback(this)" />' : '') +
         '<span class="cc-cat">' + esc(CAT_LABELS[p.cat] || p.cat) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<div class="cc-price">' + esc(money(p._min)) + (productPrices(p).length > 1 ? ' မှစပြီး' : '') + '</div>' +
@@ -2377,7 +2388,7 @@
   function cardHtml(p){
     var imgSrc = productImg(p);
     var media = imgSrc
-      ? '<img src="' + imgSrc + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" data-initials="' + esc(initials(p.name)) + '" onerror="imgFallback(this)" />'
+      ? '<img src="' + imgSrc + '" alt="' + esc(p.name) + '" decoding="async" data-imgfile="' + esc(p.img || '') + '" data-initials="' + esc(initials(p.name)) + '" onerror="imgFallback(this)" />'
       : '<div class="product-placeholder" aria-hidden="true">' + esc(initials(p.name)) + '</div>';
     var variants = p.variants.map(function(v){
       return '<li><span class="v-name">' + esc(v[0]) + '</span><span class="v-price">' + esc(money(v[1])) + '</span></li>';
