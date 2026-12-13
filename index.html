@@ -1120,6 +1120,39 @@ border-radius:999px;padding:7px 14px;background:var(--chip);color:var(--brand);
 font-family:inherit;min-height:38px;
 }
 </style>
+<style id="a3-simple-ux">
+/* A3 simple UX: big clear buttons first, secondary folded below */
+.a3-simple{background:#071426;color:#fff;padding:22px 16px 18px}
+.a3-simple .a3s-in{max-width:980px;margin:0 auto}
+.a3-simple h2{font-size:26px;line-height:1.35;margin:0 0 4px;color:#fff}
+.a3-simple .a3s-sub{color:#bae6fd;margin:0 0 16px;font-size:16px}
+.a3s-who{font-size:14px;font-weight:700;letter-spacing:.04em;color:#38bdf8;margin:14px 0 8px;text-transform:uppercase}
+.a3s-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.a3s-grid{grid-template-columns:1fr 1fr}}
+.a3s-btn{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:76px;padding:14px 18px;border-radius:16px;background:#38bdf8;color:#071426;text-decoration:none;font-size:22px;font-weight:800;line-height:1.3}
+.a3s-btn small{font-size:15px;font-weight:600;opacity:.85}
+.a3s-btn.tech{background:#0b2239;color:#fff;border:2px solid #38bdf8}
+.a3s-btn.contact{background:#fff;color:#071426}
+.a3s-menu{margin-top:12px;background:#0b2239;border:1px solid #164e7a;border-radius:14px}
+.a3s-menu summary{min-height:56px;display:flex;align-items:center;padding:12px 16px;font-size:18px;font-weight:700;color:#e0f2fe;cursor:pointer;list-style:none}
+.a3s-menu summary::-webkit-details-marker{display:none}
+.a3s-menu summary:after{content:"▾";margin-left:auto;color:#38bdf8;font-size:22px}
+.a3s-menu[open] summary:after{content:"▴"}
+.a3s-links{display:grid;grid-template-columns:1fr;gap:8px;padding:0 12px 14px}
+@media(min-width:640px){.a3s-links{grid-template-columns:1fr 1fr}}
+.a3s-links a{min-height:56px;display:flex;align-items:center;padding:10px 14px;border-radius:12px;background:#071426;color:#e0f2fe;text-decoration:none;font-size:17px;border:1px solid #164e7a}
+.a3-fold{max-width:1180px;margin:14px auto;padding:0 16px}
+.a3-fold>summary{min-height:60px;display:flex;align-items:center;gap:8px;padding:12px 18px;background:#071426;color:#fff;border:2px solid #38bdf8;border-radius:14px;font-size:19px;font-weight:800;cursor:pointer;list-style:none}
+.a3-fold>summary::-webkit-details-marker{display:none}
+.a3-fold>summary:after{content:"ဖွင့်ကြည့်ရန် ▾";margin-left:auto;color:#38bdf8;font-size:15px;font-weight:700;white-space:nowrap}
+.a3-fold[open]>summary:after{content:"ပိတ်ရန် ▴"}
+/* declutter top + floating secondary */
+#aiFloat,#a3pBottomNav{display:none!important}
+#navLinks a[href="#download"],#navLinks a[href="#assistant"],#navLinks a[href="#faq"]{display:none!important}
+.hero-points{display:none!important}
+.btn,.nav-links a,button{min-height:56px}
+.bottom-nav a[href="#assistant"]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -1146,6 +1179,42 @@ font-family:inherit;min-height:38px;
 </header>
 
 <main id="top">
+<section class="a3-simple" id="a3-simple-home" aria-label="အဓိက မီနူး">
+<div class="a3s-in">
+<h2>ဘာလိုအပ်ပါသလဲ?</h2>
+<p class="a3s-sub">အောက်က ခလုတ်ကြီးတစ်ခုကို နှိပ်ပါ။</p>
+<div class="a3s-who">Customer များအတွက်</div>
+<div class="a3s-grid">
+<a class="a3s-btn" href="#catalog">ပစ္စည်းကြည့်ရန်<small>ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း</small></a>
+<a class="a3s-btn" href="#a3-topup">ငွေဖြည့်/ဝန်ဆောင်မှု<small>Top Up · ငွေပေးချေရန်</small></a>
+</div>
+<div class="a3s-who">Technician များအတွက်</div>
+<div class="a3s-grid">
+<a class="a3s-btn tech" href="#icfinder" data-icf-open>Technician IC Finder<small>IC ရှာရန် — Account ဖွင့်ပြီး အခမဲ့ စမ်းသုံးရန်</small></a>
+<a class="a3s-btn contact" href="#contact">ဆက်သွယ်ရန်<small>09669292623 · Telegram / Viber</small></a>
+</div>
+<details class="a3s-menu"><summary>အခြား ဝန်ဆောင်မှုများ</summary>
+<div class="a3s-links">
+<a href="#a3-orders">Wallet / Orders ကြည့်ရန်</a>
+<a href="#a3-news">News / သတင်း</a>
+<a href="#a3-profile">Profile / Login OTP</a>
+<a href="#a3-tools">2FA Tool</a>
+<a href="#zoom-pro">Zoom Pro License</a>
+<a href="#payment">ငွေပေးချေရန် QR</a>
+<a href="#assistant">AI ကို မေးရန်</a>
+<a href="#faq">အမေးများသော မေးခွန်းများ</a>
+<a href="#download">App Download လုပ်ရန်</a>
+<a href="#services">ပြင်ဆင်ရေး ဝန်ဆောင်မှုများ</a>
+</div></details>
+<details class="a3s-menu"><summary>Technician အတွက် အခြား</summary>
+<div class="a3s-links">
+<a href="#icfinder" data-icf-open>IC Finder ဖွင့်ရန်</a>
+<a href="#download">IC Finder App Download</a>
+<a href="#faq">အမေးများသော မေးခွန်းများ</a>
+<a href="tel:+959669292623">ဖုန်းဆက်ရန် — 09669292623</a>
+</div></details>
+</div></section>
+
 
 <!-- HERO -->
 <div class="hero">
@@ -4378,5 +4447,23 @@ aiInput.onkeydown=function(e){if(e.key==='Enter') aiAsk(aiInput.value);};
 })();
 </script>
 
+<script id="a3-simple-ux-js">
+(function(){
+var folds=[["download","App Download လုပ်ရန်"],["assistant","AI ကို မေးရန်"],["problems","ဖုန်းပြဿနာ စစ်ရန်"],["process","ပြင်ဆင်မှု လုပ်ဆောင်ပုံ"],["faq","အမေးများသော မေးခွန်းများ"],["a3-plus","ငွေဖြည့် / Wallet / Orders / News / Profile / 2FA"],["zoom-pro","Zoom Pro License ဝန်ဆောင်မှု"]];
+folds.forEach(function(f){var el=document.getElementById(f[0]);if(!el||el.closest(".a3-fold"))return;
+var d=document.createElement("details");d.className="a3-fold";d.id="fold-"+f[0];
+var sm=document.createElement("summary");sm.textContent=f[1];d.appendChild(sm);
+el.parentNode.insertBefore(d,el);d.appendChild(el);});
+/* catalog first after hero: primary destination, not buried under download/services */
+var cat=document.getElementById("catalog"),dl=document.getElementById("fold-download");
+if(cat&&dl&&cat.parentNode===dl.parentNode)cat.parentNode.insertBefore(cat,dl);
+function openFor(hash){if(!hash||hash.length<2)return null;var t;try{t=document.querySelector(hash)}catch(e){return null}
+if(!t)return null;var d=t.closest("details");while(d){d.open=true;d=d.parentElement?d.parentElement.closest("details"):null}return t}
+document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;
+var h=a.getAttribute("href");var t=openFor(h);if(t&&t.closest("details")){e.preventDefault();
+setTimeout(function(){t.scrollIntoView({behavior:"smooth",block:"start"})},30);}});
+if(location.hash){var t=openFor(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},60)}
+})();
+</script>
 </body>
 </html>
