@@ -5975,5 +5975,43 @@ var obs=new MutationObserver(function(muts){
 obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
 })();
 </script>
+
+<script>
+/* A3 visitor counter: anonymous aggregate count only.
+   Sends NO personal data (no name/phone/device/IP/UA/referrer).
+   Counts once per browser per day; other loads only read totals. */
+(function(){
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwHzoDdNCOpoo2AER3EuqRC4LXNhPTxEYASlDY7XSkvn23sB93QcgZBveCGvpwHrqmI/exec";
+  var KEY = "a3-visit-counted-date";
+  function yangonToday(){
+    try { return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Yangon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()); }
+    catch(e){ return new Date().toISOString().slice(0,10); }
+  }
+  var today = yangonToday(), counted = null;
+  try { counted = localStorage.getItem(KEY); } catch(e){}
+  var action = (counted === today) ? "visit_stats" : "visit";
+  var cb = "a3VisitCb" + Math.floor(Math.random()*1e9);
+  var done = false;
+  function render(d){
+    if(done || !d || !d.ok) return; done = true;
+    if(action === "visit"){ try { localStorage.setItem(KEY, today); } catch(e){} }
+    var foot = document.querySelector("footer .foot") || document.querySelector("footer");
+    if(!foot) return;
+    var el = document.createElement("div");
+    el.id = "a3-visit-counter";
+    el.style.cssText = "width:100%;text-align:center;font-size:.85em;opacity:.85;padding:8px 0 2px";
+    el.textContent = "ဝင်ကြည့်သူ · Visitors — ဒီနေ့/Today: " + Number(d.today||0).toLocaleString("en-US")
+      + " · စုစုပေါင်း/Total: " + Number(d.total||0).toLocaleString("en-US");
+    foot.appendChild(el);
+  }
+  window[cb] = function(d){ render(d); cleanup(); };
+  var sc = document.createElement("script");
+  function cleanup(){ try{ delete window[cb]; }catch(e){ window[cb]=undefined; } if(sc.parentNode) sc.parentNode.removeChild(sc); }
+  sc.onerror = function(){ cleanup(); }; /* counter offline (e.g. script not redeployed yet): stay silent */
+  sc.src = ENDPOINT + "?action=" + action + "&source=website&callback=" + cb;
+  document.body.appendChild(sc);
+  setTimeout(cleanup, 15000);
+})();
+</script>
 </body>
 </html>
