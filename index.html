@@ -5666,5 +5666,225 @@ function initAi(){
   if(location.hash && location.hash!=='#top') show(location.hash.slice(1),false);
 })();
 </script>
+<!-- A3 language switcher: မြန်မာ | EN (default Myanmar, persisted) -->
+<style>
+.a3-lang{display:inline-flex;align-items:center;gap:2px;margin-left:10px;padding:3px;border:1.5px solid var(--line,#d8e2ec);border-radius:999px;background:var(--surface,#fff);flex:none}
+.a3-lang button{border:0;background:transparent;padding:6px 12px;min-height:36px;border-radius:999px;font-weight:800;font-size:14px;color:var(--muted,#4d6070);cursor:pointer}
+.a3-lang button[aria-pressed="true"]{background:#12314c;color:#fff}
+.a3-lang .a3-lang-sep{color:var(--muted,#4d6070);font-weight:700}
+@media(max-width:820px){.a3-lang{margin-left:auto}.a3-lang button{padding:6px 9px;font-size:13px}.burger{margin-left:8px!important}}
+</style>
+<script>
+(function(){'use strict';
+var KEY='a3-lang';
+var lang='my'; try{ lang=localStorage.getItem(KEY)==='en'?'en':'my'; }catch(e){}
+var D={
+'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
+'ပစ္စည်းကြည့်ရန်':'Shop products','ငွေဖြည့် / ဝန်ဆောင်မှု':'Top Up / Services','ဆက်သွယ်ရန်':'Contact',
+'ရှာရန်':'Search','အားလုံး':'All','ဖုန်း':'Phones','နားကြပ်':'Earphones','ကြိုး':'Cables','ကားပစ္စည်း':'Car accessories',
+'နောက်ထပ် ☰':'More ☰','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
+'ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း':'Phones · Accessories · Prices','ဝန်ဆောင်မှု':'Services',
+'ဖုန်းပြင် · ငွေဖြည့် · Zoom Pro':'Repair · Top Up · Zoom Pro','ဖုန်း · Telegram · Viber':'Call · Telegram · Viber',
+'Technician များအတွက်':'For technicians','Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာရန်':'Create account · 50 free searches',
+'ဖုန်းဆက်ရန် နှိပ်ပါ':'Tap to call','ဆက်သွယ်ရန် နှိပ်ပါ':'Tap to contact','ဖုန်းဆက်ရန်':'Call now',
+'ပစ္စည်း ရှာရန် — BW29, နားကြပ်':'Search products — BW29, earphones',
+'ရှာရန် — ပစ္စည်း · ဝန်ဆောင်မှု · IC Model':'Search — products · services · IC models',
+'ပစ္စည်း ရှာရန်':'Search products','မီနူး ဖွင့်ရန်':'Open menu','အမျိုးအစား အမြန်ရွေးရန်':'Quick categories',
+'ဖုန်းများ':'Phones','နားကြပ် / အသံပစ္စည်း':'Earphones / Audio','အားသွင်းကြိုး':'Charging cables',
+'ကားဆက်စပ်ပစ္စည်း':'Car accessories','Gadget များ':'Gadgets','၅ သိန်းအောက် ဖုန်း':'Phones under 500,000 Ks',
+'ဖုန်းပြင်ရန်':'Phone repair','အမြန်ရွေးရန် —':'Quick picks —',
+'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း — တစ်နေရာတည်း':'Phones · Repair · Accessories — all in one place',
+'စမတ်ဖုန်း':'Smartphones','ဝယ်ဖို့ဖြစ်ဖြစ်၊ ပြင်ဖို့ဖြစ်ဖြစ်':'Buy or repair —','ရှိပါတယ်':'is here for you',
+'Telegram ဖြင့် မေးရန်':'Ask on Telegram','မေးမြန်းစာ ပြင်ဆင်ရန်':'Prepare an enquiry',
+'မပြင်ခင် ဈေးနှုန်း အတည်ပြုပေးသည်':'Price confirmed before repair',
+'ပြဿနာကို နားလည်လွယ်အောင် ရှင်းပြသည်':'Problems explained clearly',
+'ပြင်ပြီးနောက် စမ်းသပ် စစ်ဆေးပေးသည်':'Tested after repair',
+'App Download လုပ်ရန်':'Download the apps','Customer များအတွက် — အခမဲ့':'For customers — free',
+'ဖုန်းပြင်ဆရာ (Technician) များအတွက်':'For phone technicians','၇ ရက် အခမဲ့ စမ်းသုံး':'7-day free trial',
+'ကျွန်တော်တို့ ဝန်ဆောင်မှုများ':'Our services','အသစ် + Second':'New + Second-hand',
+'စမတ်ဖုန်း အသစ် / Second ဝယ်ယူရန်':'Buy new / second-hand smartphones',
+'ဖုန်းအသစ် အမျိုးမျိုး':'Wide range of new phones','Second ဖုန်း အမျိုးမျိုး':'Wide range of second-hand phones',
+'ပြင်ဆင်ရေး':'Repair service','ဆက်စပ်ပစ္စည်း':'Accessories','ဖုန်းဆက်စပ်ပစ္စည်းများ':'Phone accessories',
+'ဖုန်းအသစ် မေးမြန်းရန်':'Ask about new phones','Second ဖုန်း မေးမြန်းရန်':'Ask about second-hand phones',
+'ပြင်ဆင်ရန် မေးမြန်းရန်':'Ask about repair','ဆက်စပ်ပစ္စည်း မေးမြန်းရန်':'Ask about accessories',
+'Zoom Pro License ဝယ်ယူနိုင်ပါပြီ':'Zoom Pro License now available','၁ လ':'1 month','၃ လ':'3 months','၁ နှစ်':'1 year',
+'မနက် 9 နာရီ မှ ည 10 နာရီ အတွင်း ဝယ်ယူရနိုင်ပါပြီ':'Available 9:00 AM – 10:00 PM',
+'ပစ္စည်းစာရင်းနှင့် ဈေးနှုန်း':'Product list & prices','စာရင်းအကျဉ်းချုပ်':'Catalog summary',
+'အမျိုးအစား ရွေးရန်':'Choose category','အမျိုးအစားခွဲ ရွေးရန်':'Choose subcategory',
+'ဈေးနှုန်း အပိုင်းအခြား':'Price range','ဈေးနှုန်းအားလုံး':'All prices','၁ သောင်းအောက်':'Under 10,000 Ks',
+'၁ – ၃ သောင်း':'10,000 – 30,000 Ks','၃ – ၆ သောင်း':'30,000 – 60,000 Ks','၆ သောင်း – ၁ သိန်း':'60,000 – 100,000 Ks',
+'၁ – ၅ သိန်း':'100,000 – 500,000 Ks','၅ သိန်းအထက်':'Over 500,000 Ks','စီရန်':'Sort by',
+'အကြံပြုထားသည့်အတိုင်း':'Recommended','ဈေးအနည်းဆုံးမှ':'Price: low to high','ဈေးအများဆုံးမှ':'Price: high to low',
+'နာမည်အလိုက်':'Name','နောက်ထပ် ပစ္စည်းများ ကြည့်ရန်':'Show more products','ရှာဖွေမှု ရှင်းရန်':'Clear search',
+'ဥပမာ — BW29, Type C ကြိုး, နားကြပ်, ၅ သောင်းအောက် နားကြပ်':'e.g. BW29, Type C cable, earphones, earphones under 50,000 Ks',
+'KBZPay ပစ္စည်း':'KBZPay products','မျိုး ရှာနိုင်ပါတယ်':'items to search','အမျိုးအစားခွဲ':'Variants','ခု':'options',
+'မျိုး · ဆက်စပ်ပစ္စည်း':'phones ·','ဈေးနှုန်းကို AI ကို မေးပါ':'Ask AI for prices','မေးရန်':'Ask','AI ကို မေးရန်':'Ask AI',
+'ဈေးနှုန်း · အမျိုးအစားခွဲ · မှာယူနည်း မေးနိုင်ပါတယ်':'Ask about prices, variants & ordering',
+'ဥပမာ — BW29 ဈေးဘယ်လောက်လဲ':'e.g. How much is the BW29?','နမူနာမေးခွန်းများ':'Example questions',
+'BW29 ဈေးဘယ်လောက်လဲ?':'How much is BW29?','BX93 ကြိုး ဈေးဘယ်လောက်လဲ?':'How much is the BX93 cable?',
+'Civi 5 Pro ဈေးပြောပြပါ':'Civi 5 Pro price','၅ သိန်းအောက် ဖုန်း ဘာရှိလဲ?':'Phones under 500,000 Ks?',
+'အသက်သာဆုံး နားကြပ်':'Cheapest earphones','ပို့ဆောင်ခ / လာထုတ်ရန်':'Delivery / pickup',
+'Paid / Unpaid ကွာခြားချက်':'Paid vs Unpaid','၆ သောင်းအောက် နားကြပ်':'Earphones under 60,000 Ks',
+'အသက်သာဆုံး Type C ကြိုး':'Cheapest Type C cable','ကားအားသွင်းခေါင်း':'Car charger',
+'Zoom Pro License ဈေးနှုန်း':'Zoom Pro License prices',
+'သင့်ဖုန်းမှာ ဘာပြဿနာ ဖြစ်နေလဲ?':'What is wrong with your phone?','ဖုန်းမှန် ကွဲခြင်း':'Cracked screen',
+'Battery အားမခံခြင်း':'Battery drains fast','အားသွင်းမရခြင်း':'Not charging','ရေဝင်ခြင်း':'Water damage',
+'မျက်နှာပြင် မလာခြင်း':'No display','အသံ မကြားရခြင်း':'No sound','Camera မရခြင်း':'Camera not working',
+'ဖုန်း နှေးခြင်း':'Phone is slow','Software ပြဿနာ':'Software problem','ဖုန်း ပူလာခြင်း':'Phone overheating',
+'ပြင်ဆင်မှု လုပ်ဆောင်ပုံ':'How repair works','စစ်ဆေးခြင်း':'Inspection','ဈေးနှုန်း အတည်ပြုခြင်း':'Price confirmation',
+'ပြင်ဆင်ခြင်း':'Repair','စမ်းသပ်ပြီး အပ်နှံခြင်း':'Test & return',
+'IC Finder — ဖုန်းပြင်ဆရာများအတွက်':'IC Finder — for phone technicians','ဖွင့်ပွဲ Promotion':'Launch promotion',
+'Technician Account ဖွင့်ပြီးမှ IC ကြည့်နိုင်ပါတယ်':'Create a Technician Account to view ICs',
+'Technician Account ဖွင့်ပြီး အခမဲ့ ရှာရန်':'Create account & search free',
+'အမေးများသော မေးခွန်းများ':'Frequently asked questions',
+'ပြင်ဆင်ခ ဘယ်လောက် ကျမလဲ?':'How much will repair cost?','ပြင်တာ ဘယ်လောက် ကြာမလဲ?':'How long does repair take?',
+'ဖုန်းလာအပ်ရင် ဘာတွေ ယူလာရမလဲ?':'What should I bring with my phone?',
+'ကျွန်တော့် data တွေ ပျောက်သွားမလား?':'Will I lose my data?',
+'ဘယ်ဖုန်း ဝယ်ရမလဲ မသိဘူး၊ အကြံပေးနိုင်မလား?':'Not sure which phone to buy — can you advise?',
+'ဖုန်းအသစ်ရော second ရော ရနိုင်လား?':'Do you sell both new and second-hand phones?',
+'ကာဗာ၊ မှန်ကပ် စသည့် ဆက်စပ်ပစ္စည်းများ ရနိုင်လား?':'Do you sell cases, screen protectors and other accessories?',
+'ပစ္စည်းဈေးနှုန်း ဘယ်မှာ ကြည့်ရမလဲ?':'Where can I see product prices?',
+'ပို့ဆောင်ခ အခမဲ့လား? ဆိုင်မှာ လာထုတ်လို့ ရလား?':'Is delivery free? Can I pick up at the shop?',
+'ဝယ်ပြီးပစ္စည်း ပြန်လဲလို့ ရလား? အာမခံ ပါလား?':'Can I exchange a purchase? Is there a warranty?',
+'ငွေပေးချေမှုကို ဘယ်လိုလုပ်ရမလဲ?':'How do I pay?',
+'Zoom Pro License ဈေးနှုန်း ဘယ်လောက်လဲ? ဘယ်အချိန် ဝယ်လို့ရလဲ?':'Zoom Pro License prices & buying hours?',
+'IC Finder (Technician) ဈေးနှုန်း ဘယ်လောက်လဲ? အခမဲ့ စမ်းလို့ရလား?':'IC Finder pricing — is there a free trial?',
+'ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'Visit us / Contact us','စာပို့ / လိုက်ကြည့်ရန်':'Message / follow us',
+'ငွေပေးချေရန်':'Payment','AYA Pay (MMQR) ဖြင့် ငွေချေရန်':'Pay with AYA Pay (MMQR)',
+'QR ပုံ အကြီးကြည့်ရန်':'View QR larger','QR ပုံ သိမ်းရန်':'Save QR image',
+'Facebook စာမျက်နှာ ကြည့်ရန်':'View Facebook page','Telegram ဖြင့်ပို့ရန်':'Send via Telegram','Viber ဖြင့်ပို့ရန်':'Send via Viber',
+'Telegram ဖြင့် ပို့ရန်':'Send via Telegram','Viber ဖြင့် ပို့ရန်':'Send via Viber','မေးမြန်းစာ':'Enquiry',
+'ကျွန်ုပ်၏ Account':'My account','Order History — အော်ဒါ မှတ်တမ်း':'Order History',
+'Wallet ငွေဖြည့်ရန် — Top Up':'Wallet Top Up','သတင်း / ကြေညာချက်များ':'News / Announcements',
+'ပစ္စည်း နှိုင်းယှဉ်ရန်':'Compare products','နှိုင်းယှဉ်ကြည့်ရန်':'Compare','ရှင်းရန်':'Clear',
+'အသုံးဝင် Tool များ':'Useful tools','စာသားကို ကူးယူရန်':'Copy text','OTP ယူမယ်':'Get OTP',
+'အော်ဒါ မှတ်တမ်းထဲ ထည့်ရန်':'Add to order history','မှတ်တမ်း အားလုံး ဖျက်ရန်':'Delete all records',
+'Code ကူးယူရန်':'Copy code','အသစ်':'New','ကြေညာချက်':'Announcement',
+'✕ ပိတ်ရန်':'✕ Close','နောက်ထပ် မီနူး':'More menu','Wallet / Top Up ငွေဖြည့်ရန်':'Wallet / Top Up',
+'Orders — အော်ဒါ မှတ်တမ်း':'Orders — history','Profile — ကျွန်ုပ်၏ Account':'Profile — my account',
+'ငွေပေးချေရန် — QR':'Payment — QR','AI ကို ဈေးနှုန်း မေးရန်':'Ask AI for prices',
+'ပစ္စည်း':'Products','ဝန်ဆောင်မှု / IC / FAQ':'Services / IC / FAQ','မကြာသေးမီ ရှာခဲ့သည်':'Recent searches',
+'မကြာသေးမီ ရှာခဲ့သည် ရှင်းရန်':'Clear recent searches','အရှာများသော':'Popular searches','အားလုံး ရှင်းရန် ✕':'Clear all ✕',
+'👨‍🔧 Technician Account ဖွင့်ရန်':'👨‍🔧 Create Technician Account','🔐 Paid လိုင်စင် လိုအပ်ပါတယ်':'🔐 Paid licence required',
+'🔒 Paid လိုင်စင် လိုအပ်ပါတယ်':'🔒 Paid licence required','🔒 အခမဲ့ အကြိမ် ၅၀ ကုန်သွားပါပြီ':'🔒 Your 50 free searches are used up',
+'🔐 Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်':'🔐 Enter / buy a paid licence','IC ဈေးနှုန်းစာရင်း':'IC price list',
+'အသေးစိတ် အားလုံး':'Full details','ဆိုင်ကို ဆက်သွယ်ရန်':'Contact the shop',
+'Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာရန်':'Create account · 50 free searches','← နောက်သို့ ပြန်ရန်':'← Back','← နောက်သို့':'← Back',
+'🔐 Paid Code ရှိပြီးသား — Account မလိုဘဲ တိုက်ရိုက် သုံးရန်':'🔐 Already have a paid code — use it directly, no account needed',
+'Device ID ကူးယူရန်':'Copy Device ID','Activate လုပ်ရန်':'Activate','← အခမဲ့ ဆက်ရှာရန်':'← Continue free search',
+'Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်':'Enter / buy paid licence','ဖုန်း Model':'Phone model','IC နံပါတ်':'IC number',
+'IC ဈေးနှုန်း':'IC prices','🤖 AI မေးရန်':'🤖 Ask AI','★ အကြိုက်ဆုံးသာ':'★ Favourites only',
+'နောက်ထပ် Model များ ကြည့်ရန်':'Show more models','စကားပြော ရှင်းရန်':'Clear chat',
+'IC နံပါတ် ရှာရန်… ဥပမာ KMDP6001DA':'Search IC number… e.g. KMDP6001DA',
+'Model / Code / Chipset / IC ရှာရန်… ဥပမာ Samsung A10, MT6765':'Search model / code / chipset / IC… e.g. Samsung A10, MT6765',
+'ဈေးနှုန်း ရှာရန်… ဥပမာ 515A, Mi 512':'Search prices… e.g. 515A, Mi 512',
+'ဥပမာ Galaxy A10 CPU ဘာလဲ':'e.g. What CPU does Galaxy A10 use?',
+'IC ဈေးနှုန်းစာရင်း (Paid လိုင်စင် လိုအပ်ပါတယ်)':'IC price list (paid licence required)',
+'Calculator (Paid လိုင်စင် လိုအပ်ပါတယ်)':'Calculator (paid licence required)',
+'AI မေးရန် (Paid လိုင်စင် လိုအပ်ပါတယ်)':'Ask AI (paid licence required)',
+'Model ရှာရန်':'Search model','IC နံပါတ် ရှာရန်':'Search IC number','IC ဈေးနှုန်း ရှာရန်':'Search IC prices',
+'IC Finder AI ကို မေးရန်':'Ask IC Finder AI','Brand ရွေးရန်':'Choose brand','IC Group ရွေးရန်':'Choose IC group',
+'အပိုင်းအားလုံးမှာ ရှာရန်':'Search all fields','Model အမည်သာ':'Model name only','Model Code သာ':'Model code only',
+'Chipset သာ':'Chipset only','CPU IC သာ':'CPU IC only','eMMC / UFS သာ':'eMMC / UFS only','Power IC သာ':'Power IC only',
+'Charging IC သာ':'Charging IC only','Stencil သာ':'Stencil only','Test Point / ISP သာ':'Test Point / ISP only',
+'မှန်မကွဲ တူညီသော Model သာ':'Same-display models only','WiFi / BT IC သာ':'WiFi / BT IC only','RAM / Storage သာ':'RAM / Storage only',
+'ကူးယူရန်':'Copy','အကျဉ်းချုပ် အားလုံး ကူးယူရန်':'Copy full summary','အစားထိုး Memory IC ကြည့်ရန်':'View substitute memory ICs',
+'ဒီ CPU သုံးတဲ့ Model များ':'Models using this CPU','ဒီ eMMC/UFS သုံးတဲ့ Model များ':'Models using this eMMC/UFS',
+'IC နံပါတ် ကူးယူရန်':'Copy IC number','သုံးတဲ့ Model များ':'Models using it','ဖျက်ရန်':'Delete',
+'စာရင်း ကူးယူရန်':'Copy list','Account ပြင်ရန်':'Edit account','ရွေးထားတာတွေ ရှင်းရန်':'Clear selection',
+'AI ကို မေးကြည့်ရန်':'Ask AI','BW29 နားကြပ်':'BW29 earphones','နားကြပ် အားလုံး':'All earphones','Type C ကြိုး':'Type C cables',
+'✓ နှိုင်းယှဉ်ရန် ရွေးပြီး':'✓ Selected to compare','＋ နှိုင်းယှဉ်ရန်':'＋ Compare','နှိုင်းယှဉ်ရန်':'Compare',
+'Telegram မှာရန်':'Order on Telegram','KBZPay စာရင်း':'KBZPay list','Online စာရင်းတွင် ပါဝင်သည်':'Listed online',
+'မှစပြီး':'from','အမျိုးအစားခွဲ ရွေးပါ':'Choose a variant',
+'အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပါတယ် — ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို ၁ ကြိမ်အဖြစ် ရေတွက်ပါတယ်။ AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းက Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ်။ အကြိမ် ၅၀ ကုန်ရင် Paid လိုင်စင် ဝယ်မှ ဆက်ရှာလို့ ရပါမယ်။':
+'Free use covers Model / IC search only — each new search counts as 1. Ask AI, Calculator and IC prices (incl. eMMC / CPU / UFS) are for paid licence holders only. After 50 searches a paid licence is needed to keep searching.',
+'eMMC / CPU / UFS အပါအဝင် IC Group ဈေးနှုန်းနဲ့ ရည်ညွှန်း ဈေးနှုန်းစာရင်းက':'IC group prices and the reference price list (incl. eMMC / CPU / UFS) are for',
+'Paid လိုင်စင် ရှိသူသာ':'paid licence holders only','ကြည့်နိုင်ပါတယ် — အခမဲ့ မပြပါဘူး။ အခမဲ့ကတော့ Model / IC ရှာဖွေခြင်းသာ ရပါတယ်။':'— not shown for free. Free use covers Model / IC search only.',
+'🔒 eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ ကြည့်နိုင်ပါတယ် — အခမဲ့ မပြပါဘူး။ အခမဲ့က Model / IC ရှာဖွေခြင်းသာ ရပါတယ်။':
+'🔒 IC prices (incl. eMMC / CPU / UFS) are for paid licence holders only — not shown for free. Free use covers Model / IC search only.',
+'Calculator နဲ့ AI မေးရန် — Paid လိုင်စင် ရှိသူသာ':'Calculator & Ask AI — paid licence only',
+'eMMC / CPU / UFS ဈေးနှုန်း — Paid လိုင်စင် ရှိသူသာ (အခမဲ့ မပြပါ)':'eMMC / CPU / UFS prices — paid licence only (hidden for free)',
+'🔒 AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS ဈေးနှုန်း —':'🔒 Ask AI, Calculator & eMMC / CPU / UFS prices —',
+'ငွေဖြည့်ရန်':'Top up','သတင်း':'News','ပစ္စည်းစာရင်း':'Product list','IC Finder အပိုင်း':'IC Finder section',
+'Zoom Pro License ဝန်ဆောင်မှု':'Zoom Pro License service','AYA Pay MMQR (ငွေပေးချေရန် အပိုင်း)':'AYA Pay MMQR (payment section)',
+'Telegram ဖြင့် Code တောင်းရန်':'Request code on Telegram','အော်ဒါအားလုံး Telegram ဖြင့် ဆိုင်ကို ပို့ရန်':'Send all orders to shop on Telegram',
+'Telegram ဖြင့် ဆိုင်ကို အကြောင်းကြားရန်':'Notify shop on Telegram','မေးမြန်းစာ ဆက်ဖြည့်ရန် ↓':'Continue enquiry ↓',
+'ဥပမာ — ကိုအောင်':'e.g. Ko Aung','ဥပမာ — iPhone 12, Samsung Galaxy A55, ကာဗာ':'e.g. iPhone 12, Samsung Galaxy A55, case',
+'ပြဿနာ သို့မဟုတ် လိုချင်တာကို ရေးပေးပါ':'Describe the problem or what you need',
+'Email (မကြာခင် ရပါမယ်)':'Email (coming soon)','ဥပမာ — Borofone BW29 နားကြပ်':'e.g. Borofone BW29 earphones',
+'ဥပမာ — ကိုအောင် · 09xxxxxxxxx':'e.g. Ko Aung · 09xxxxxxxxx',
+'ဥပမာ — A3 Tech (ဆိုင်မရှိရင် ကိုယ့်နာမည် ထည့်ပါ)':'e.g. A3 Tech (or your name if no shop)',
+'Secret key ထည့်ပါ — ဥပမာ JBSWY3DPEHPK3PXP':'Enter secret key — e.g. JBSWY3DPEHPK3PXP',
+'ရှာတဲ့ပစ္စည်း မတွေ့ပါဘူး။':'No products found.',
+'တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့':
+'Building 5 / Room 10, Zizawar Housing & Than Thu Mar Road, Ward 15 / Zizawar Road, Yangon',
+'A³ TECHNOLOGY ပင်မစာမျက်နှာ':'A³ TECHNOLOGY home'
+};
+var R={}; Object.keys(D).forEach(function(k){ if(!(D[k] in R)) R[D[k]]=k; });
+var PAT=[
+ [/^နောက်ထပ် ([\d,]+) မျိုး ကြည့်ရန် \(ကျန် ([\d,]+) မျိုး\)$/,'Show $1 more ($2 remaining)'],[/^Show ([\d,]+) more \(([\d,]+) remaining\)$/,'နောက်ထပ် $1 မျိုး ကြည့်ရန် (ကျန် $2 မျိုး)'],
+ [/^ပစ္စည်း ([\d,]+) မျိုး တွေ့ပါတယ် · အခု ([\d,]+) မျိုး ပြထားပါတယ်$/,'$1 products found · showing $2 now'],[/^([\d,]+) products found · showing ([\d,]+) now$/,'ပစ္စည်း $1 မျိုး တွေ့ပါတယ် · အခု $2 မျိုး ပြထားပါတယ်'],
+ [/^နောက်ထပ် ([\d,]+) မျိုး ကြည့်ရန်$/,'Show $1 more products'],[/^Show ([\d,]+) more products$/,'နောက်ထပ် $1 မျိုး ကြည့်ရန်'],
+ [/^နောက်ထပ် ([\d,]+) မျိုး$/,'$1 more'],[/^([\d,]+) more$/,'နောက်ထပ် $1 မျိုး'],
+ [/^အခမဲ့ ကျန် ([၀-၉\d]+) ကြိမ် — Model အမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code ရိုက်ရှာပါ။ Brand ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။$/,'$1 free searches left — type a model name, model code, chipset or IC code. You can also pick a brand.'],
+ [/^([၀-၉\d]+) free searches left — type a model name, model code, chipset or IC code\. You can also pick a brand\.$/,'အခမဲ့ ကျန် $1 ကြိမ် — Model အမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code ရိုက်ရှာပါ။ Brand ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။'],
+ [/^အခမဲ့ ကျန် ([၀-၉\d]+) ကြိမ် — IC နံပါတ် ရိုက်ရှာပါ။ Group ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။$/,'$1 free searches left — type an IC number. You can also pick a group.'],
+ [/^([၀-၉\d]+) free searches left — type an IC number\. You can also pick a group\.$/,'အခမဲ့ ကျန် $1 ကြိမ် — IC နံပါတ် ရိုက်ရှာပါ။ Group ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။'],
+ [/^← အခမဲ့ ဆက်ရှာရန် \(ကျန် ([၀-၉\d]+) ကြိမ်\)$/,'← Continue free search ($1 left)'],
+ [/^← Continue free search \(([၀-၉\d]+) left\)$/,'← အခမဲ့ ဆက်ရှာရန် (ကျန် $1 ကြိမ်)'],
+ [/^ပစ္စည်း ([\d,]+) မျိုး တွေ့ပါတယ်$/,'$1 products found'],[/^([\d,]+) products found$/,'ပစ္စည်း $1 မျိုး တွေ့ပါတယ်'],
+ [/^အမျိုးအစားခွဲ ([\d]+) ခု$/,'$1 variants'],[/^([\d]+) variants$/,'အမျိုးအစားခွဲ $1 ခု'],
+ [/^Brand အားလုံး ([\d]+)$/,'All brands ($1)'],[/^All brands \(([\d]+)\)$/,'Brand အားလုံး $1'],
+ [/^Group အားလုံး ([\d]+)$/,'All groups ($1)'],[/^All groups \(([\d]+)\)$/,'Group အားလုံး $1'],];
+function tr(s,toEn){
+  var map=toEn?D:R, t=s.trim();
+  if(map[t]) return s.replace(t,map[t]);
+  for(var i=0;i<PAT.length;i++){ var re=PAT[i][0]; if(toEn=== (i%2===0) && re.test(t)) return s.replace(t,t.replace(re,PAT[i][1])); }
+  return s;
+}
+var applying=false;
+function walk(root,toEn){
+  if(!root) return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentElement; if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||p.closest('.a3-lang')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;}});
+  var nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(function(n){ var v=tr(n.nodeValue,toEn); if(v!==n.nodeValue) n.nodeValue=v; });
+  var els=root.querySelectorAll?root.querySelectorAll('[placeholder],[aria-label],[title]'):[];
+  els.forEach(function(el){ if(el.closest&&el.closest('.a3-lang'))return;
+    ['placeholder','aria-label','title'].forEach(function(a){ if(el.hasAttribute(a)){var v=tr(el.getAttribute(a),toEn); if(v!==el.getAttribute(a)) el.setAttribute(a,v);} }); });
+}
+function apply(){
+  applying=true;
+  document.documentElement.lang=(lang==='en'?'en':'my');
+  document.title=tr(document.title,lang==='en');
+  walk(document.body,lang==='en');
+  document.querySelectorAll('.a3-lang button').forEach(function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang)); });
+  applying=false;
+}
+function setLang(l){ lang=(l==='en'?'en':'my'); try{localStorage.setItem(KEY,lang);}catch(e){} apply(); }
+var sw=document.createElement('div'); sw.className='a3-lang'; sw.setAttribute('role','group'); sw.setAttribute('aria-label','Language / ဘာသာစကား');
+sw.innerHTML='<button type="button" data-lang="my">မြန်မာ</button><span class="a3-lang-sep">|</span><button type="button" data-lang="en">EN</button>';
+sw.addEventListener('click',function(e){ var b=e.target.closest('button[data-lang]'); if(b) setLang(b.getAttribute('data-lang')); });
+var nav=document.querySelector('header .nav'), burger=document.getElementById('burger');
+if(nav){ if(burger) nav.insertBefore(sw,burger); else nav.appendChild(sw); }
+else document.body.insertBefore(sw,document.body.firstChild);
+window.A3_LANG={get:function(){return lang;},set:setLang};
+apply();
+var obs=new MutationObserver(function(muts){
+  if(applying) return; applying=true;
+  muts.forEach(function(m){
+    if(m.type==='characterData'){ var v=tr(m.target.nodeValue,lang==='en'); if(v!==m.target.nodeValue) m.target.nodeValue=v; }
+    else if(m.type==='attributes'){ var el=m.target,a=m.attributeName;
+      if(el.hasAttribute&&el.hasAttribute(a)){var v2=tr(el.getAttribute(a),lang==='en'); if(v2!==el.getAttribute(a)) el.setAttribute(a,v2);} }
+    else m.addedNodes.forEach(function(n){ if(n.nodeType===3){var v3=tr(n.nodeValue,lang==='en'); if(v3!==n.nodeValue)n.nodeValue=v3;}
+      else if(n.nodeType===1) walk(n,lang==='en'); });
+  });
+  applying=false;
+});
+obs.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+})();
+</script>
 </body>
 </html>
