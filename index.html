@@ -1079,6 +1079,89 @@
   /* ---------- IC Finder ease-of-use ---------- */
   .icf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
   #icfGroupChips[hidden]{display:none}
+
+  /* ---------- Technician top: search first, everything else compact ---------- */
+  .icf-promo{grid-template-columns:1fr;padding:26px;gap:0}
+  @media (max-width:900px){ .icf-promo{padding:22px 18px} }
+  .icf-brand-line{font-size:13px;font-weight:800;letter-spacing:.1em;color:#fdba74}
+  .icf-promo h2{font-size:25px;margin:4px 0 4px}
+  .icf-promo .icf-promo-sub{font-size:15px}
+  .icf-promo-search{display:flex;gap:8px;margin:16px 0 10px}
+  .icf-promo-search input{
+    flex:1;min-width:0;min-height:58px;border-radius:999px;border:2px solid #fdba74;
+    padding:14px 20px;font-size:17px;background:#fff;color:#111827;width:100%;
+  }
+  .icf-promo-search input:focus{outline:3px solid rgba(249,115,22,.55);outline-offset:1px}
+  .icf-promo-search button{
+    flex:none;border:0;border-radius:999px;background:#ea580c;color:#fff;
+    padding:0 24px;min-height:58px;font-size:16px;font-weight:800;cursor:pointer;
+  }
+  .icf-promo-chips{
+    display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .icf-promo-chips::-webkit-scrollbar{display:none}
+  .icf-promo-chips button{
+    flex:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);
+    color:#fff;border-radius:999px;padding:7px 14px;min-height:40px;
+    font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;
+  }
+  .icf-stats{margin-top:8px;gap:8px}
+  .icf-stats span{padding:6px 12px;font-size:13px;border-radius:999px}
+  .icf-stats b{font-size:15px}
+  .icf-promo .icf-promo-actions{margin-top:14px}
+  .icf-promo-more{margin-top:16px;border-top:1px solid rgba(255,255,255,.18);padding-top:6px}
+  .icf-promo-more>summary{cursor:pointer;font-weight:800;color:#fff;padding:10px 0;font-size:15px}
+  .icf-gift-banner{
+    background:linear-gradient(135deg,rgba(249,115,22,.28),rgba(234,88,12,.16));
+    border:1.5px solid rgba(253,186,116,.75);border-radius:14px;
+    padding:12px 15px;margin:14px 0 4px;color:#fff;
+  }
+  .icf-gift-banner b{display:block;font-size:16px;line-height:1.65}
+  .icf-gift-banner span{display:block;font-size:12.5px;opacity:.88;line-height:1.7;margin-top:2px}
+  .icf-lic-card .icf-gift-banner{color:var(--ink);margin:0 0 14px}
+  .icf-lic-card .icf-gift-banner span{color:var(--muted);opacity:1}
+  .icf-promo-more .icf-features{margin-top:14px}
+  .icf-activate-box{padding:18px;margin-top:16px}
+  .icf-head{padding:8px 14px}
+  .icf-head h2{font-size:17px}
+  .icf-head .icf-head-brand{font-size:12px;opacity:.85;font-weight:700;white-space:nowrap}
+  .icf-head button{min-height:40px;padding:7px 12px}
+  #icfAcct{padding:8px 16px 0;font-size:13px}
+  .icf-body{padding-top:10px}
+  .icf-free-bar{
+    display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;
+    padding:8px 12px;margin-bottom:10px;border-radius:12px;
+  }
+  .icf-free-bar[hidden]{display:none}
+  .icf-free-top{gap:6px 10px}
+  .icf-free-top b{font-size:14.5px}
+  .icf-free-track{flex:1 1 70px;height:6px;margin:0}
+  .icf-free-note{display:none}
+  .icf-free-actions{margin-top:0;margin-left:auto}
+  .icf-free-actions button{padding:7px 13px;min-height:40px;font-size:13.5px;border-radius:999px}
+  .icf-tabs{flex-wrap:nowrap;overflow-x:auto;gap:7px;margin-bottom:10px;padding-bottom:4px;scrollbar-width:none}
+  .icf-tabs::-webkit-scrollbar{display:none}
+  .icf-tabs button{flex:1 0 auto;padding:8px 14px;min-height:42px;font-size:14px;border-radius:999px;white-space:nowrap}
+  #icfQ,#icfIcQ{
+    min-height:58px;border-radius:999px;border:2px solid rgba(249,115,22,.65);
+    padding:14px 20px;font-size:17px;margin-bottom:10px;
+    box-shadow:0 6px 18px rgba(124,45,18,.10);
+  }
+  .icf-field-row{grid-template-columns:1fr 168px;gap:8px;align-items:start}
+  .icf-field-row select{min-height:44px;border-radius:999px;padding:9px 12px;font-size:14px}
+  @media (max-width:560px){ .icf-field-row{grid-template-columns:1fr} .icf-field-row select{margin-top:-4px} }
+  .icf-chips{
+    flex-wrap:nowrap;overflow-x:auto;gap:7px;margin-bottom:9px;padding-bottom:4px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .icf-chips::-webkit-scrollbar{display:none}
+  .icf-chips button{flex:none;padding:6px 12px;min-height:38px;font-size:13.5px;white-space:nowrap}
+  .icf-chips .chip-count{font-size:11px}
+  .icf-recents{margin-bottom:8px}
+  .icf-toolbar{gap:7px;margin-bottom:9px}
+  .icf-toolbar button{padding:6px 12px;min-height:38px;font-size:13.5px}
+
   .icf-chips button{
     border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
     border-radius:999px;padding:8px 15px;min-height:44px;font-weight:700;font-size:14.5px;cursor:pointer;
@@ -2017,15 +2100,37 @@
     <div class="wrap">
       <div class="icf-promo">
         <div>
-          <span class="kicker">Technician Tool</span>
+          <div class="icf-brand-line">AAA TECH · Ko Ye Htut</div>
           <h2>IC Finder — ဖုန်းပြင်ဆရာများအတွက်</h2>
-          <p>Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပါတယ်။ IC နံပါတ် tab မှာ WiFi / BT IC၊ Network IC၊ OVP IC၊ Power IC၊ Backlight / Display IC၊ Charger IC၊ CPU၊ Memory / eMMC / UFS၊ Audio IC၊ Baseband / Modem IC၊ Stencil စတဲ့ အမျိုးအစားအလိုက် IC 846 လုံးနဲ့ မှန်မကွဲ (Tempered Glass) တူညီသော Model တွေကို ရှာနိုင်ပါတယ်။ IC နံပါတ် အတိအကျ ရိုက်ရှာရင် အဲဒီ IC သုံးထားတဲ့ တူညီသော Model တွေကို ပြပေးပါတယ်။ မြန်မာလို AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းကတော့ Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ် — အခမဲ့က IC ရှာဖွေခြင်းသာ ရပါမယ်။</p>
+          <p class="icf-promo-sub">Model / IC နံပါတ် ရိုက်ရှာလိုက်ပါ — WiFi · Network · OVP · မှန်မကွဲ တူညီသော Model တွေပါ ပြပေးပါမယ်။</p>
+          <form class="icf-promo-search" id="icfPromoForm" role="search">
+            <input type="search" id="icfPromoQ" placeholder="Model / IC နံပါတ် / WiFi / OVP / မှန်မကွဲ ရှာရန်…" aria-label="IC Finder မှာ ရှာရန်" autocomplete="off" />
+            <button type="submit">ရှာရန်</button>
+          </form>
+          <div class="icf-promo-chips" aria-label="IC အမျိုးအစား အမြန်ရွေးရန်">
+            <button type="button" data-icf-promo-cat="WiFi IC">WiFi IC</button>
+            <button type="button" data-icf-promo-cat="Network IC">Network IC</button>
+            <button type="button" data-icf-promo-cat="OVP IC">OVP IC</button>
+            <button type="button" data-icf-promo-cat="Power IC">Power IC</button>
+            <button type="button" data-icf-promo-cat="Tempered Glass">မှန်မကွဲ</button>
+            <button type="button" data-icf-promo-cat="Memory IC">Memory IC</button>
+            <button type="button" data-icf-promo-cat="CPU">CPU</button>
+            <button type="button" data-icf-promo-cat="Audio IC">Audio IC</button>
+            <button type="button" data-icf-promo-cat="Stencil">Stencil</button>
+          </div>
           <div class="icf-stats" aria-label="IC Finder စာရင်းအကျဉ်းချုပ်">
             <span><b>704</b> Model</span>
             <span><b>846</b> IC</span>
             <span><b>AI</b> မြန်မာလို မေးရန်</span>
             <span><b>50</b> အခမဲ့ ရှာဖွေခွင့်</span>
           </div>
+          <div class="icf-promo-actions">
+            <button class="btn btn-icf" type="button" data-icf-open>Technician Account ဖွင့်ပြီး အခမဲ့ ရှာရန်</button>
+            <a class="btn btn-ghost" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram ဖြင့် Code တောင်းရန်</a>
+          </div>
+          <details class="icf-promo-more">
+            <summary>အသေးစိတ် · Promotion ဈေးနှုန်းများ · အသုံးပြုနည်း</summary>
+            <p style="margin-top:8px">Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပါတယ်။ IC နံပါတ် tab မှာ WiFi / BT IC၊ Network IC၊ OVP IC၊ Power IC၊ Backlight / Display IC၊ Charger IC၊ CPU၊ Memory / eMMC / UFS၊ Audio IC၊ Baseband / Modem IC၊ Stencil စတဲ့ အမျိုးအစားအလိုက် IC 846 လုံးနဲ့ မှန်မကွဲ (Tempered Glass) တူညီသော Model တွေကို ရှာနိုင်ပါတယ်။ IC နံပါတ် အတိအကျ ရိုက်ရှာရင် အဲဒီ IC သုံးထားတဲ့ တူညီသော Model တွေကို ပြပေးပါတယ်။ မြန်မာလို AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းကတော့ Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ် — အခမဲ့က IC ရှာဖွေခြင်းသာ ရပါမယ်။</p>
           <ul class="icf-features">
             <li>အသစ်ထွက် Model များအပါအဝင် Samsung၊ Xiaomi/Redmi/Poco၊ Oppo/Realme၊ Vivo၊ Tecno/Infinix၊ Huawei/Honor နှင့် iPhone</li>
             <li>IC နံပါတ်ဖြင့် ရှာရင် အဲဒီ IC သုံးထားတဲ့ Model တွေ ပြပေးခြင်း</li>
@@ -2034,6 +2139,7 @@
             <li>Calculator နဲ့ AI မေးရန် — Paid လိုင်စင် ရှိသူသာ</li>
             <li>eMMC / CPU / UFS ဈေးနှုန်း — Paid လိုင်စင် ရှိသူသာ (အခမဲ့ မပြပါ)</li>
           </ul>
+          <div class="icf-gift-banner"><b>🎁 Promotion — ၃ လ တစ်ကောင့်ဝယ်၊ ၃ လ တစ်ကောင့် လက်ဆောင်</b><span>အချိန်အကန့်အသတ် ရှိပါတယ် · လက်ဆောင်အကောင့်သည် ဖုန်းတစ်လုံးအတွက်သာ · ငွေအဖြစ် ပြန်လဲ၍ မရပါ</span></div>
           <div class="icf-price-head">
             <h3>ဖွင့်ပွဲ Promotion</h3>
             <span class="icf-promo-tag">ပထမဆုံး ၁ လ</span>
@@ -2049,19 +2155,16 @@
             <li><span class="plan">Lifetime</span><s>၂၅၀,၀၀၀ ကျပ်</s><span class="off">-20%</span><span class="now">၁၉၉,၀၀၀ ကျပ်</span></li>
           </ul>
           <p class="icf-price-note">Paid လိုင်စင် သက်တမ်းအတွင်း အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါတယ်။ Package တစ်ခုက Device တစ်ခုအတွက်သာ အလုပ်လုပ်ပါတယ်။ ငွေချေရန် <a href="#payment" style="color:#fdba74;font-weight:800">AYA Pay MMQR (ငွေပေးချေရန် အပိုင်း)</a> ကို သုံးနိုင်ပါတယ် — ငွေချေပြီးရင် screenshot နဲ့အတူ Device ID ကို Telegram / Viber ကနေ ပို့ပေးပါ။</p>
-        </div>
-        <div class="icf-activate-box">
+          <div class="icf-activate-box">
           <h3>Technician Account ဖွင့်ပြီးမှ IC ကြည့်နိုင်ပါတယ်</h3>
           <ol>
             <li><b>Technician Account ဖွင့်ပြီး အခမဲ့ ရှာရန်</b> ကို နှိပ်ပြီး နာမည်၊ ဖုန်းနံပါတ်၊ ဆိုင်နာမည် ဖြည့်ကာ account အရင် ဖွင့်ပါ — ဖွင့်ပြီးမှ Model / IC ကို <b>အကြိမ် ၅၀</b> အခမဲ့ ရှာနိုင်ပါတယ် (ရှာဖွေခြင်းသာ — AI၊ Calculator နဲ့ IC ဈေးနှုန်းတွေ မပါပါ)။ ကျန်အကြိမ်ရေကို IC Finder ထဲမှာ ပြပေးထားပါမယ်။ <b>Paid Code ရှိပြီးသားဆိုရင် account မလိုဘဲ</b> Code တိုက်ရိုက် ထည့်ပြီး သုံးနိုင်ပါတယ်။</li>
             <li>အကြိမ် ၅၀ ကုန်သွားရင် ဆက်ရှာဖို့ Paid လိုင်စင် လိုပါမယ်။ ပေါ်လာတဲ့ <b>Device ID</b> ကို ဆိုင်သို့ Telegram / Viber ဖြင့် ပို့ပြီး Activation Code တောင်းယူပါ။</li>
             <li>ရလာတဲ့ Code ကို ထည့်လိုက်ရင် လိုင်စင် သက်တမ်းအတွင်း <b>အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ</b> သုံးနိုင်ပါမယ်။ Code တစ်ခုက သတ်မှတ်ထားတဲ့ Device တစ်ခုအတွက်သာ အလုပ်လုပ်ပါတယ်။</li>
           </ol>
-          <div class="icf-promo-actions">
-            <button class="btn btn-icf" type="button" data-icf-open>Technician Account ဖွင့်ပြီး အခမဲ့ ရှာရန်</button>
-            <a class="btn btn-ghost" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram ဖြင့် Code တောင်းရန်</a>
-          </div>
           <p class="icf-promo-note">ပစ္စည်းစာရင်း၊ ဈေးနှုန်းနှင့် customer AI ကတော့ အခမဲ့ ဆက်သုံးနိုင်ပါတယ်။ IC Finder အခမဲ့က Technician Account ဖွင့်ပြီးမှ Model / IC ရှာဖွေခြင်းသာ အကြိမ် ၅၀ ရပြီး AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်းတွေက Paid လိုင်စင် ရှိသူသာ မြင်ရပါမယ်။ အကြိမ် ၅၀ ကျော်ရင် ဆက်ရှာဖို့လည်း Paid လိုင်စင် လိုအပ်ပါတယ်။</p>
+        </div>
+          </details>
         </div>
       </div>
     </div>
@@ -2300,7 +2403,7 @@
         </div>
         <div class="a3x-grid2">
           <div class="a3x-box">
-            <div class="aaa-login-brand" style="text-align:center;margin:0 0 14px"><div style="font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:15px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
+            <div class="aaa-login-brand" style="text-align:center;margin:0 0 8px"><div style="font-size:18px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:13px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
         <h3>Login OTP</h3>
             <p>Account ဖွင့်ပြီး OTP ဖြင့် Login ဝင်တဲ့ စနစ်ကို မကြာခင် ထည့်ပေးပါမယ်။ လက်ရှိမှာ ဒီ Website က <b>backend server မရှိသေးတဲ့အတွက်</b> OTP ပို့ပေးလို့ မရသေးပါ — ဒါကြောင့် Password ကိုလည်း လုံးဝ မတောင်းပါဘူး။</p>
             <div class="a3x-otp-row">
@@ -2555,13 +2658,14 @@
 <div id="icfWrap" role="dialog" aria-modal="true" aria-label="IC Finder" aria-hidden="true">
   <div class="icf-head">
     <h2>🔧 IC Finder</h2>
+    <span class="icf-head-brand">AAA TECH · Ko Ye Htut</span>
     <button id="icfClose" type="button">✕ ပိတ်ရန်</button>
   </div>
   <div id="icfAcct" hidden></div>
   <div class="icf-body">
     <div id="icfReg" hidden>
       <form class="icf-lic-card icf-reg-card" id="icfRegForm" novalidate>
-        <div class="aaa-login-brand" style="text-align:center;margin:0 0 14px"><div style="font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:15px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
+        <div class="aaa-login-brand" style="text-align:center;margin:0 0 8px"><div style="font-size:18px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:13px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
         <h3 id="regTitle">👨‍🔧 Technician Account ဖွင့်ရန်</h3>
         <p>IC Finder ကို ကြည့်ဖို့ Technician Account အရင် ဖွင့်ပေးပါ။ Account ဖွင့်ပြီးရင် Model / IC ကို <b>အကြိမ် ၅၀ အခမဲ့</b> ရှာနိုင်ပါတယ်။</p>
         <ul class="icf-reg-points">
@@ -2584,9 +2688,10 @@
     </div>
     <div id="icfLic">
       <div class="icf-lic-card">
-        <div class="aaa-login-brand" style="text-align:center;margin:0 0 14px"><div style="font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:15px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
+        <div class="aaa-login-brand" style="text-align:center;margin:0 0 8px"><div style="font-size:18px;font-weight:900;letter-spacing:.04em;line-height:1.2">AAA TECH</div><div style="font-size:13px;font-weight:700;opacity:.85;line-height:1.3">Ko Ye Htut</div></div>
         <h3 id="licTitle">🔐 Paid လိုင်စင် လိုအပ်ပါတယ်</h3>
         <p id="licIntro">အခမဲ့ အကြိမ် ၅၀ ကုန်သွားပါပြီ။ ဆက်ရှာရန် Paid လိုင်စင် ဝယ်ယူပြီး Activation Code ထည့်ပေးပါ။ Package ရွေးပြီး အောက်ပါ Device ID ကို ဆိုင်သို့ ပို့ပေးပါ — Code ပြန်ပို့ပေးပါမယ်။ Code ထည့်ပြီးရင် လိုင်စင် သက်တမ်းအတွင်း အကြိမ်အကန့်အသတ်မရှိ function အပြည့်စုံ သုံးနိုင်ပါမယ်။</p>
+        <div class="icf-gift-banner"><b>🎁 Promotion — ၃ လ တစ်ကောင့်ဝယ်၊ ၃ လ တစ်ကောင့် လက်ဆောင်</b><span>အချိန်အကန့်အသတ် ရှိပါတယ် · လက်ဆောင်အကောင့်သည် ဖုန်းတစ်လုံးအတွက်သာ · ငွေအဖြစ် ပြန်လဲ၍ မရပါ</span></div>
         <p class="icf-plan-label">ဖွင့်ပွဲ Promotion (ပထမဆုံး ၁ လ) — Package ရွေးပါ</p>
         <div class="icf-plans" role="group" aria-label="IC Finder package ရွေးရန်">
           <button type="button" class="icf-plan" data-plan="၃၀ ရက် — ဖွင့်ပွဲ Promotion ၉,၉၀၀ ကျပ်" aria-pressed="true">
@@ -2643,9 +2748,8 @@
         <button type="button" data-icftab="ai" class="locked" aria-pressed="false" aria-label="AI မေးရန် (Paid လိုင်စင် လိုအပ်ပါတယ်)">🤖 AI မေးရန်<span class="icf-lock" aria-hidden="true"> 🔒</span></button>
       </div>
       <div id="icfPaneModel">
-        <div class="icf-recents" id="icfRecents" hidden></div>
         <div class="icf-field-row">
-          <input type="search" id="icfQ" placeholder="Model / Code / Chipset / IC ရှာရန်… ဥပမာ Samsung A10, MT6765" aria-label="Model ရှာရန်" autocomplete="off" />
+          <input type="search" id="icfQ" placeholder="Model / IC နံပါတ် / WiFi / OVP / မှန်မကွဲ ရှာရန်…" aria-label="Model / IC ရှာရန်" autocomplete="off" />
           <select id="icfField" aria-label="ရှာမည့်အပိုင်း ရွေးရန်">
             <option value="">အပိုင်းအားလုံးမှာ ရှာရန်</option>
             <option value="2">Model အမည်သာ</option>
@@ -2667,6 +2771,7 @@
             <option value="18">RAM / Storage သာ</option>
           </select>
         </div>
+        <div class="icf-recents" id="icfRecents" hidden></div>
         <div class="icf-chips" id="icfBrandChips" aria-label="Brand ရွေးရန်"></div>
         <div class="icf-toolbar">
           <button type="button" id="icfFavToggle" aria-pressed="false">★ အကြိုက်ဆုံးသာ</button>
@@ -2677,7 +2782,7 @@
         <button class="icf-more" type="button" id="icfMore" hidden>နောက်ထပ် Model များ ကြည့်ရန်</button>
       </div>
       <div id="icfPaneIc" hidden>
-        <input type="search" id="icfIcQ" placeholder="IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ MT6631N, wifi, ovp, မှန်မကွဲ" aria-label="IC နံပါတ် / မှန်မကွဲ ရှာရန်" autocomplete="off" />
+        <input type="search" id="icfIcQ" placeholder="Model / IC နံပါတ် / WiFi / OVP / မှန်မကွဲ ရှာရန်…" aria-label="IC နံပါတ် / မှန်မကွဲ ရှာရန်" autocomplete="off" />
         <div class="icf-chips" id="icfCatChips" aria-label="IC အမျိုးအစား ရွေးရန်"></div>
         <div class="icf-chips" id="icfGroupChips" aria-label="IC Group ရွေးရန်"></div>
         <div class="icf-count" id="icfIcCount" aria-live="polite"></div>
@@ -4166,6 +4271,7 @@ function enterFree(){
   renderFreeAcct();
   $('icfWrap').scrollTop=0;
   updateFreeUI();renderModels();renderIcs();
+  icfApplyPendingRoute();
   return true;
 }
 var LBL={Brand:'Brand',Series:'Series',Model_Name:'Model အမည်',Model_Code:'Model Code',Chipset:'Chipset',Release_Year:'ထုတ်သည့်နှစ်',Storage_Type:'Storage အမျိုးအစား',Main_PMIC_IC:'Main PMIC (Power IC)',Charging_IC:'Charging IC',Tempered_Glass_Model:'မှန်မကွဲ တူညီသော Model',Test_Point_ISP:'Test Point / ISP',WiFi_BT_IC:'WiFi / BT IC',Network_RF_IC:'Network RF IC',Backlight_Display_IC:'Backlight / Display IC',Audio_IC:'Audio IC',OVP_IC:'OVP IC',CPU_IC_Code:'CPU IC Code',eMMC_UFS_IC_Code:'eMMC / UFS IC Code',RAM_Storage_GB:'RAM / Storage',CPU_Stencil_Code:'CPU Stencil Code',Baseband_Modem_IC:'Baseband / Modem IC'};
@@ -4345,6 +4451,7 @@ function doActivate(code,btn){
     deactivate();
   });
   if(!booted){initData(D);booted=true;}else{renderModels();renderIcs();}
+  icfApplyPendingRoute();
   $('icfWrap').scrollTop=0;
   if(window.innerWidth>820) setTimeout(function(){$('icfQ').focus({preventScroll:true});},80);
 }
@@ -5116,7 +5223,11 @@ $('icfQ').addEventListener('input',function(){
   renderModels();
 });
 $('icfQ').addEventListener('keydown',function(e){
-  if(e.key==='Enter'){e.preventDefault();flushPendingSearch();}
+  if(e.key!=='Enter') return;
+  e.preventDefault();
+  var q=this.value.trim();
+  if(q&&icfRouteWorthy(q)){icfRouteSearch(q,'');return;}
+  flushPendingSearch();
 });
 $('icfField').addEventListener('change',function(){
   icfShown=60;cancelPendingSearch();
@@ -5356,6 +5467,81 @@ $('icfGroupChips').addEventListener('click',function(e){
   icfIcExpand=null; icfIcShown=60; renderGroupChips(); renderIcs();
 });
 $('icfIcMore').addEventListener('click',function(){icfIcShown+=60;renderIcs();});
+
+// ---- one big search: route Model / IC number / WiFi / OVP / glass ----
+var icfPendingRoute=null;
+function icfExactPartCat(q){
+  if(!ALL_ICS.length||/\s/.test(q)) return '';
+  var qc=icfCompact(q);if(qc.length<5) return '';
+  for(var i=0;i<ALL_ICS.length;i++){
+    var e=ALL_ICS[i];
+    if(icfCompact(e.part)===qc&&
+       ['WiFi IC','Network IC','OVP IC','Power IC','Charger IC','Display IC','Audio IC','Baseband IC'].indexOf(e.cat)>=0)
+      return e.cat;
+  }
+  return '';
+}
+function icfRouteWorthy(q){
+  if(icfGlassKeyword(q)) return true;
+  if(/^(wifi|wi-fi|wlan|ovp|network|network ic|audio|audio ic|baseband|modem|stencil|power ic|pmic|backlight|display ic|charger ic|charging ic|memory ic)$/i.test(q)) return true;
+  if(/\b(wifi|wi-fi|wlan|ovp|network ic|audio ic|baseband)\b/i.test(q)) return true;
+  return !!icfExactPartCat(q);
+}
+function icfRouteSearch(q,cat){
+  q=String(q||'').trim();
+  cancelPendingSearch();
+  if(cat){
+    icfShowTab('ic');
+    icfGroupSel='';icfCatSel=cat;renderGroupChips();renderCatChips();
+    $('icfIcQ').value=q;
+    if(!consumeSearch('i|'+icfNorm(q)+'|'+(cat==='Memory IC'?icfGroupSel:'')+'|'+cat)) return false;
+    icfIcExpand=null;icfIcShown=60;renderIcs();
+    $('icfWrap').scrollTop=0;
+    return true;
+  }
+  if(icfGlassKeyword(q)) return icfRouteSearch(q,'Tempered Glass');
+  var isIc=icfRouteWorthy(q)||
+    (/^[a-z]{1,4}[- ]?\d{3,}/i.test(q)&&!/galaxy|iphone|redmi|samsung|oppo|vivo|tecno|infinix|huawei|honor/i.test(q));
+  if(isIc){
+    icfShowTab('ic');
+    icfGroupSel='';icfCatSel='';renderGroupChips();renderCatChips();
+    $('icfIcQ').value=q;
+    if(!consumeSearch('i|'+icfNorm(q)+'||')) return false;
+    icfIcExpand=null;icfIcShown=60;renderIcs();
+  }else{
+    icfShowTab('model');
+    $('icfQ').value=q;$('icfField').value='';
+    if(q&&!consumeSearch('m|'+icfNorm(q)+'||'+icfBrandSel)) return false;
+    icfShown=60;renderModels();
+  }
+  $('icfWrap').scrollTop=0;
+  return true;
+}
+function icfApplyPendingRoute(){
+  if(!icfPendingRoute) return;
+  var r=icfPendingRoute;icfPendingRoute=null;
+  icfRouteSearch(r.q,r.cat);
+}
+function icfOpenRoute(q,cat){
+  icfPendingRoute={q:String(q||'').trim(),cat:cat||''};
+  openPanel();
+  // Paid users land straight on the main panel; free users get the route
+  // applied by enterFree() after registration / free entry.
+  if(activated) icfApplyPendingRoute();
+}
+(function(){
+  var form=$('icfPromoForm'),input=$('icfPromoQ');
+  if(form&&input) form.addEventListener('submit',function(e){
+    e.preventDefault();
+    icfOpenRoute(input.value,'');
+  });
+  document.querySelectorAll('[data-icf-promo-cat]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      icfOpenRoute('',btn.getAttribute('data-icf-promo-cat'));
+    });
+  });
+})();
+
 // calculator (safe parser, no eval)
 function calcEval(src){
   var pos=0;
@@ -6399,6 +6585,13 @@ var D={
 'IC နံပါတ် ရှာရန်… ဥပမာ KMDP6001DA':'Search IC number… e.g. KMDP6001DA',
 'IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ MT6631N, wifi, ovp, မှန်မကွဲ':'Search IC number / category… e.g. MT6631N, wifi, ovp, tempered glass',
 'IC နံပါတ် / မှန်မကွဲ ရှာရန်':'Search IC number / tempered glass',
+'Model / IC နံပါတ် / WiFi / OVP / မှန်မကွဲ ရှာရန်…':'Search model / IC number / WiFi / OVP / tempered glass…',
+'IC Finder မှာ ရှာရန်':'Search in IC Finder','Model / IC ရှာရန်':'Search model / IC',
+'Model / IC နံပါတ် ရိုက်ရှာလိုက်ပါ — WiFi · Network · OVP · မှန်မကွဲ တူညီသော Model တွေပါ ပြပေးပါမယ်။':'Type a model or IC number — same WiFi · Network · OVP · tempered-glass models included.',
+'အသေးစိတ် · Promotion ဈေးနှုန်းများ · အသုံးပြုနည်း':'Details · Promotion prices · How to use',
+'IC အမျိုးအစား အမြန်ရွေးရန်':'Quick IC categories',
+'🎁 Promotion — ၃ လ တစ်ကောင့်ဝယ်၊ ၃ လ တစ်ကောင့် လက်ဆောင်':'🎁 Promotion — Buy a 3-month account, get a 3-month account free',
+'အချိန်အကန့်အသတ် ရှိပါတယ် · လက်ဆောင်အကောင့်သည် ဖုန်းတစ်လုံးအတွက်သာ · ငွေအဖြစ် ပြန်လဲ၍ မရပါ':'Limited time only · Gift account is for one phone only · Cannot be exchanged for cash',
 'Tempered Glass / မှန်မကွဲ':'Tempered Glass','မှန်မကွဲ တူညီသော Model':'Same tempered-glass models',
 'မှန်မကွဲ (Tempered Glass)':'Tempered glass','Model အသေးစိတ်':'Model details',
 'မှန်မကွဲ စာရင်း ကူးယူရန်':'Copy tempered-glass list',
