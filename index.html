@@ -1078,6 +1078,7 @@
 
   /* ---------- IC Finder ease-of-use ---------- */
   .icf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  #icfGroupChips[hidden]{display:none}
   .icf-chips button{
     border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
     border-radius:999px;padding:8px 15px;min-height:44px;font-weight:700;font-size:14.5px;cursor:pointer;
@@ -2018,17 +2019,18 @@
         <div>
           <span class="kicker">Technician Tool</span>
           <h2>IC Finder — ဖုန်းပြင်ဆရာများအတွက်</h2>
-          <p>Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပါတယ်။ IC နံပါတ် tab မှာ Power IC၊ Network IC၊ Backlight / Display IC၊ CPU၊ Charger IC စတဲ့ အမျိုးအစားအလိုက် IC 774 လုံးကို ရှာနိုင်ပါတယ်။ မြန်မာလို AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းကတော့ Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ် — အခမဲ့က IC ရှာဖွေခြင်းသာ ရပါမယ်။</p>
+          <p>Model နာမည်၊ Model Code၊ Chipset ဒါမှမဟုတ် IC Code နဲ့ ရှာပြီး CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အသေးစိတ်ကို ကြည့်နိုင်ပါတယ်။ CPU/eMMC တူညီတဲ့ Model တွေနဲ့ Memory IC အစားထိုးသုံးနိုင်တဲ့ Group တွေကိုလည်း ပြပေးပါတယ်။ IC နံပါတ် tab မှာ WiFi / BT IC၊ Network IC၊ OVP IC၊ Power IC၊ Backlight / Display IC၊ Charger IC၊ CPU၊ Memory / eMMC / UFS၊ Audio IC၊ Baseband / Modem IC၊ Stencil စတဲ့ အမျိုးအစားအလိုက် IC 846 လုံးနဲ့ မှန်မကွဲ (Tempered Glass) တူညီသော Model တွေကို ရှာနိုင်ပါတယ်။ IC နံပါတ် အတိအကျ ရိုက်ရှာရင် အဲဒီ IC သုံးထားတဲ့ တူညီသော Model တွေကို ပြပေးပါတယ်။ မြန်မာလို AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS အပါအဝင် IC ဈေးနှုန်း မေးမြန်းခြင်းကတော့ Paid လိုင်စင် ရှိသူသာ သုံးနိုင်ပါတယ် — အခမဲ့က IC ရှာဖွေခြင်းသာ ရပါမယ်။</p>
           <div class="icf-stats" aria-label="IC Finder စာရင်းအကျဉ်းချုပ်">
             <span><b>704</b> Model</span>
-            <span><b>774</b> IC</span>
+            <span><b>846</b> IC</span>
             <span><b>AI</b> မြန်မာလို မေးရန်</span>
             <span><b>50</b> အခမဲ့ ရှာဖွေခွင့်</span>
           </div>
           <ul class="icf-features">
             <li>အသစ်ထွက် Model များအပါအဝင် Samsung၊ Xiaomi/Redmi/Poco၊ Oppo/Realme၊ Vivo၊ Tecno/Infinix၊ Huawei/Honor နှင့် iPhone</li>
             <li>IC နံပါတ်ဖြင့် ရှာရင် အဲဒီ IC သုံးထားတဲ့ Model တွေ ပြပေးခြင်း</li>
-            <li>Power IC · Network IC · Backlight / Display IC · CPU · Charger IC အမျိုးအစားအလိုက် ရှာနိုင်ခြင်း</li>
+            <li>WiFi / BT IC · Network IC · OVP IC · Power IC · Backlight / Display IC · Charger IC · CPU · Memory / eMMC / UFS · Audio IC · Baseband / Modem IC · Stencil အမျိုးအစားအလိုက် ရှာနိုင်ခြင်း</li>
+            <li>မှန်မကွဲ (Tempered Glass) တူညီသော Model များ ရှာနိုင်ခြင်း — Model နာမည် ဒါမှမဟုတ် မှန်မကွဲ စာရင်းနဲ့ ရှာပါ</li>
             <li>Calculator နဲ့ AI မေးရန် — Paid လိုင်စင် ရှိသူသာ</li>
             <li>eMMC / CPU / UFS ဈေးနှုန်း — Paid လိုင်စင် ရှိသူသာ (အခမဲ့ မပြပါ)</li>
           </ul>
@@ -2675,7 +2677,7 @@
         <button class="icf-more" type="button" id="icfMore" hidden>နောက်ထပ် Model များ ကြည့်ရန်</button>
       </div>
       <div id="icfPaneIc" hidden>
-        <input type="search" id="icfIcQ" placeholder="IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ KMDP6001DA, power ic, backlight" aria-label="IC နံပါတ် ရှာရန်" autocomplete="off" />
+        <input type="search" id="icfIcQ" placeholder="IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ MT6631N, wifi, ovp, မှန်မကွဲ" aria-label="IC နံပါတ် / မှန်မကွဲ ရှာရန်" autocomplete="off" />
         <div class="icf-chips" id="icfCatChips" aria-label="IC အမျိုးအစား ရွေးရန်"></div>
         <div class="icf-chips" id="icfGroupChips" aria-label="IC Group ရွေးရန်"></div>
         <div class="icf-count" id="icfIcCount" aria-live="polite"></div>
@@ -3566,6 +3568,15 @@
           {label:'Viber — 09669292623', href:'viber://add?number=959669292623'}
         ] };
     }
+    // WiFi / Network / OVP IC and tempered-glass compatibility live in the
+    // technician IC Finder: guide there without revealing IC details/prices.
+    var icGuideT = normalize(q);
+    if (/(wifi|wi-fi|wlan|ovp|network ic|baseband|audio ic|ဝိုင်ဖိုင်)/.test(icGuideT) ||
+        (/(tempered glass|မှန်မကွဲ|မှန်ကပ်)/.test(icGuideT) && /(တူညီ|same|compatible|ဘယ်|model|ရှာ|glass|ဈေး|စျေး)/.test(icGuideT)) ||
+        (/glass/.test(icGuideT) && /(same|compatible|model|တူညီ)/.test(icGuideT))) {
+      return { text:'WiFi IC၊ Network IC၊ OVP IC စတဲ့ IC နံပါတ်တွေနဲ့ မှန်မကွဲ (Tempered Glass) တူညီသော Model တွေကို Technician IC Finder မှာ ရှာနိုင်ပါတယ်ခင်ဗျာ။\nTechnician Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာနိုင်ပြီး၊ အမျိုးအစား (WiFi / Network / OVP / မှန်မကွဲ) ရွေးပြီးဖြစ်စေ IC နံပါတ် အတိအကျ ရိုက်ရှာပြီးဖြစ်စေ တူညီတဲ့ Model တွေကို ကြည့်နိုင်ပါတယ်။\nမှန်မကွဲ ပစ္စည်း ဈေးနှုန်းနဲ့ ရှိမရှိကတော့ ဆိုင်မှာ အတည်ပြုပေးပါ။',
+        actions:[{label:'IC Finder အပိုင်းသို့', href:'#icfinder'}].concat(orderActions('မှန်မကွဲ / IC မေးရန်')) };
+    }
     var faq = faqAnswer(q);
     var hasModelCode = /[a-z]+[0-9]+/i.test(q);
     if (faq && !hasModelCode) return { text: faq, actions: orderActions('ပစ္စည်းမှာယူခြင်း') };
@@ -4345,7 +4356,7 @@ function deactivate(){
   updateFreeUI();
   if(hasTechAcct()&&freeRemaining()>0&&booted){enterFree();return;}
   booted=false;F=null;M=null;I=null;
-  icfBrandSel='';icfGroupSel='';icfShown=60;icfFavOnly=false;
+  icfBrandSel='';icfGroupSel='';icfCatSel='';icfShown=60;icfFavOnly=false;GLASS=[];GLASS_SAME=[];
   icfFavs={};icfRecents=[];icfIcExpand=null;icfCopyTexts=[];
   $('icfMain').hidden=true;
   $('icfLic').hidden=false;
@@ -4433,14 +4444,20 @@ function renderBrandChips(){
     }).join('');
 }
 // ---- IC category search: aggregate IC codes from the model records ----
-// The grouped list (I) only holds the owner's 169 memory ICs; Power /
-// Network / Backlight-Display / CPU / Charger / WiFi / Audio / OVP codes
-// live in the model records. Derive one searchable entry per distinct
-// code per IC field (same compound-code parsing as the all-in-one app),
-// with the models using that exact code as its compatible models.
+// The grouped list (I) only holds the owner's 169 memory ICs; WiFi /
+// Network / OVP / Power / Backlight-Display / Charger / CPU / Audio /
+// Baseband / Stencil codes live in the model records. Derive one
+// searchable entry per distinct code per IC field (same compound-code
+// parsing as the all-in-one app), with the models using that exact code
+// as its compatible models. Every category gets its own explicit chip
+// (WiFi / OVP / Audio / Baseband are never hidden inside "Other"), plus
+// a Tempered Glass / မှန်မကွဲ chip backed by the glass field below.
 // Read-only views over the model data: no prices here — the price
 // catalog stays the 169 grouped memory ICs in the paid price tab.
-var ICF_CATS=['Memory IC','CPU','eMMC','UFS','Power IC','Network IC','Charger IC','Display IC','Other'];
+var ICF_CATS=['WiFi IC','Network IC','OVP IC','Power IC','Display IC','Charger IC','CPU','Memory IC','eMMC','UFS','Audio IC','Baseband IC','Stencil','Tempered Glass'];
+var ICF_CAT_LABELS={'WiFi IC':'WiFi / BT IC','Display IC':'Backlight / Display IC','Baseband IC':'Baseband / Modem IC','Tempered Glass':'Tempered Glass / မှန်မကွဲ'};
+function icfCatLabel(c){return ICF_CAT_LABELS[c]||c;}
+function icfUsable(v){return !!v&&!/^(tbc|n\/?a|none|unknown|-|—)$/i.test(String(v).trim());}
 var ALL_ICS=[];
 function icfSplitCompound(value){
   var segs=[],depth=0,cur='';
@@ -4454,7 +4471,7 @@ function icfSplitCompound(value){
   segs.push(cur); return segs;
 }
 var ICF_GENERIC={tbc:1,unknown:1,na:1,none:1,integrated:1,integratedinsoc:1,
-  integrated5gmodem:1,integratedmodem:1};
+  integrated5gmodem:1,integratedmodem:1,'5g':1,'4g':1,lte:1,satellite:1,insoc:1};
 function icfCleanSegment(segment,field){
   var raw=segment.trim(); if(!raw) return [];
   if(/\(\s*exact\s+tbc\s*\)/i.test(raw)) return [];
@@ -4490,9 +4507,9 @@ var ICF_DERIVED_FIELDS=[
   {idx:7,field:'main_pmic_ic',cat:function(){return 'Power IC';},
    desc:'Main PMIC — Power IC',kw:'power pmic main pmic ပါဝါ'},
   {idx:12,field:'network_rf_ic',cat:function(){return 'Network IC';},
-   desc:'Network RF IC',kw:'network rf pa transceiver ကွန်ရက်'},
-  {idx:20,field:'baseband_modem_ic',cat:function(){return 'Network IC';},
-   desc:'Baseband / Modem IC',kw:'network baseband modem ကွန်ရက်'},
+   desc:'Network RF IC',kw:'network network ic rf pa transceiver ကွန်ရက်'},
+  {idx:20,field:'baseband_modem_ic',cat:function(){return 'Baseband IC';},
+   desc:'Baseband / Modem IC',kw:'baseband modem network ကွန်ရက် မိုဒမ်'},
   {idx:13,field:'backlight_display_ic',cat:function(){return 'Display IC';},
    desc:'Backlight / Display IC (blacklight)',kw:'backlight blacklight display မျက်နှာပြင် အလင်း'},
   {idx:8,field:'charging_ic',cat:function(){return 'Charger IC';},
@@ -4502,12 +4519,14 @@ var ICF_DERIVED_FIELDS=[
   {idx:17,field:'emmc_ufs_ic_code',
    cat:function(r){return /ufs/i.test(r[6])?'UFS':(/emmc/i.test(r[6])?'eMMC':'Memory IC');},
    desc:'eMMC/UFS Storage IC',kw:'emmc ufs memory storage nvme'},
-  {idx:11,field:'wifi_bt_ic',cat:function(){return 'Other';},
-   desc:'WiFi / Bluetooth IC',kw:'wifi wi-fi bluetooth bt'},
-  {idx:14,field:'audio_ic',cat:function(){return 'Other';},
-   desc:'Audio IC',kw:'audio codec speaker amp အသံ'},
-  {idx:15,field:'ovp_ic',cat:function(){return 'Other';},
-   desc:'OVP IC',kw:'ovp overvoltage protection'}
+  {idx:11,field:'wifi_bt_ic',cat:function(){return 'WiFi IC';},
+   desc:'WiFi / Bluetooth IC',kw:'wifi wi-fi wlan bluetooth bt ဝိုင်ဖိုင်'},
+  {idx:14,field:'audio_ic',cat:function(){return 'Audio IC';},
+   desc:'Audio IC',kw:'audio codec speaker amp အသံ စပီကာ'},
+  {idx:15,field:'ovp_ic',cat:function(){return 'OVP IC';},
+   desc:'OVP IC',kw:'ovp overvoltage over-voltage protection'},
+  {idx:19,field:'cpu_stencil_code',cat:function(){return 'Stencil';},
+   desc:'CPU Stencil',kw:'stencil cpu stencil ဇကာ ခဲလောင်း'}
 ];
 function buildAllIcs(){
   var existingKeys={},byKey={},order=[];
@@ -4515,6 +4534,9 @@ function buildAllIcs(){
   M.forEach(function(row,mi){
     ICF_DERIVED_FIELDS.forEach(function(spec){
       var value=row[spec.idx]; if(!value) return;
+      if(spec.field==='baseband_modem_ic') value=String(value)
+        .replace(/\bintegrated\b/gi,' ').replace(/\bin\s+soc\b/gi,' ')
+        .replace(/\bmodem\b/gi,' ');
       var cat=spec.cat(row);
       icfParseCodes(value,spec.field).forEach(function(code){
         var key=cat+'|'+icfCompact(code);
@@ -4552,16 +4574,186 @@ function buildAllIcs(){
     return a.part<b.part?-1:(a.part>b.part?1:0);
   });
 }
+
+// ---- Tempered Glass / မှန်မကွဲ compatibility ----
+// Field 9 (Tempered_Glass_Model) lists, per model, the models sharing
+// the same tempered glass (e.g. "A10 / A20 / A30 / A50 / M10 / M20").
+// Tokens are resolved back to model records conservatively: same brand
+// first, then the same brand family (Oppo/Realme, Redmi/Poco/Xiaomi,
+// Tecno/Infinix/itel, Vivo/iQOO, Huawei/Honor), then an explicitly
+// brand-named token. Ambiguous shorthand (a Samsung "A52" token must
+// not link to an Oppo A52 record) is left unlinked — the glass list
+// text itself is always shown, nothing is invented. Links are made
+// reciprocal so both models show each other.
+var GLASS=[],GLASS_SAME=[];
+function icfGlassTokens(value){
+  return icfSplitCompound(String(value||'')).map(function(s){return s.trim();})
+    .filter(Boolean);
+}
+function icfGlassNorm(s){return icfNorm(String(s||'').replace(/\+/g,' plus '));}
+function icfGlassKeyword(q){
+  return /tempered|glass|screen\s*protector|မှန်မကွဲ|မှန်ကပ်|မှန်(?!ကွဲ)/i.test(String(q||''));
+}
+var ICF_GLASS_FAMILIES=[['oppo','realme'],['redmi','poco','xiaomi'],
+  ['tecno','infinix','itel'],['vivo','iqoo'],['huawei','honor']];
+function icfGlassFamily(brand){
+  var b=String(brand||'').toLowerCase();
+  for(var i=0;i<ICF_GLASS_FAMILIES.length;i++)
+    if(ICF_GLASS_FAMILIES[i].indexOf(b)>=0) return ICF_GLASS_FAMILIES[i];
+  return [b];
+}
+function icfGlassVariants(r){
+  var out={},parts=icfSplitCompound(r[2]),cands=[r[2]].concat(parts);
+  var brand=String(r[0]||'').toLowerCase();
+  var prefixes=[brand,'galaxy','iphone','redmi','poco','oppo','realme','vivo',
+    'tecno','infinix','huawei','honor','xiaomi','samsung','apple','iqoo','narzo','spark','hot','note'];
+  function add(n){
+    if(!n||n.length<2) return;
+    if(/^(4g|5g|pro|max|plus|lite|ultra|mini|fe)$/.test(n)) return;
+    out[n]=1;
+  }
+  cands.forEach(function(c){
+    var n=icfGlassNorm(String(c).replace(/\([^)]*\)/g,' '));
+    add(n);
+    prefixes.forEach(function(p){
+      if(n.indexOf(p+' ')===0) add(n.slice(p.length+1));
+    });
+    if(n&&n.indexOf(brand)!==0) add(brand+' '+n);
+  });
+  if(parts.length>1){
+    var first=icfGlassNorm(String(parts[0]).replace(/\([^)]*\)/g,' ')).split(' ')[0];
+    if(first) parts.slice(1).forEach(function(c){
+      var n=icfGlassNorm(String(c).replace(/\([^)]*\)/g,' '));
+      if(n) add(first+' '+n);
+    });
+  }
+  if(/se \(2nd/i.test(r[2])){out['se 2020']=1;out['iphone se 2020']=1;}
+  if(/se \(3rd/i.test(r[2])){out['se 2022']=1;out['iphone se 2022']=1;}
+  return Object.keys(out);
+}
+function buildGlass(){
+  var varmap={};
+  M.forEach(function(r,i){
+    icfGlassVariants(r).forEach(function(v){
+      (varmap[v]=varmap[v]||[]).push(i);
+    });
+  });
+  var seriesWords={galaxy:1,iphone:1,redmi:1,poco:1,oppo:1,realme:1,vivo:1,
+    tecno:1,infinix:1,huawei:1,honor:1,xiaomi:1,samsung:1,apple:1,iqoo:1,narzo:1,itel:1};
+  function resolve(token,src){
+    var main=String(token).replace(/\([^)]*\)/g,' ')
+      .replace(/\b(flat|uv glass|flexible film|cover|anti reflective|rounded corners|micro curved|curved|similar size)\b/gi,' ')
+      .trim();
+    var n=icfGlassNorm(main);
+    if(!n||/^(flat|uv|glass|film|cover|4g|5g)$/.test(n)) return -1;
+    var cands=varmap[n]||[];
+    if(!cands.length){
+      var prefs=[String(M[src][0]).toLowerCase(),'galaxy','iphone','redmi','poco',
+        'realme','oppo','vivo','iqoo','tecno','infinix','honor','huawei','xiaomi','narzo'];
+      var fam0=icfGlassFamily(M[src][0]);
+      for(var p=0;p<prefs.length;p++){
+        var c=(varmap[prefs[p]+' '+n]||[]).filter(function(i){
+          return fam0.indexOf(String(M[i][0]).toLowerCase())>=0;
+        });
+        if(c.length){cands=c;break;}
+      }
+    }
+    if(!cands.length) return -1;
+    var same=cands.filter(function(i){return M[i][0]===M[src][0];});
+    if(same.length===1) return same[0];
+    if(same.length>1) return -1;
+    var fam=icfGlassFamily(M[src][0]);
+    var famC=cands.filter(function(i){
+      return fam.indexOf(String(M[i][0]).toLowerCase())>=0;
+    });
+    if(famC.length===1) return famC[0];
+    if(famC.length>1) return -1;
+    if(seriesWords[n.split(' ')[0]]&&cands.length===1) return cands[0];
+    return -1;
+  }
+  var edges=M.map(function(){return {};});
+  M.forEach(function(r,i){
+    if(!icfUsable(r[9])) return;
+    icfGlassTokens(r[9]).forEach(function(tok){
+      var j=resolve(tok,i);
+      if(j>=0&&j!==i) edges[i][j]=1;
+    });
+  });
+  GLASS_SAME=edges.map(function(e){return Object.keys(e).map(Number);});
+  GLASS_SAME.forEach(function(list,i){
+    list.forEach(function(j){
+      if(GLASS_SAME[j].indexOf(i)<0) GLASS_SAME[j].push(i);
+    });
+  });
+  GLASS_SAME.forEach(function(list){
+    list.sort(function(a,b){
+      if(M[a][0]!==M[b][0]) return M[a][0]<M[b][0]?-1:1;
+      return M[a][2]<M[b][2]?-1:(M[a][2]>M[b][2]?1:0);
+    });
+  });
+  GLASS=M.map(function(r,i){
+    return {mi:i,brand:r[0],name:r[2],value:r[9]||'',
+      tokens:icfGlassTokens(r[9]),same:GLASS_SAME[i]||[]};
+  });
+}
+function icfSearchGlass(q){
+  var rest=String(q||'')
+    .replace(/tempered\s*glass|tempered|glass|screen\s*protector|protector|မှန်မကွဲ|မှန်ကပ်|မှန်/gi,' ');
+  var qn=icfGlassNorm(rest),qt=qn?qn.split(' '):[],out=[];
+  for(var i=0;i<GLASS.length;i++){
+    var g=GLASS[i];
+    if(!qt.length){out.push({g:g,score:g.same.length});continue;}
+    var nameN=icfGlassNorm(g.brand+' '+g.name),valN=icfGlassNorm(g.value);
+    var sameNames=g.same.map(function(k){return M[k][0]+' '+M[k][2];}).join(' ');
+    var hay=nameN+' '+valN+' '+icfGlassNorm(sameNames),ok=true;
+    for(var t=0;t<qt.length;t++) if(hay.indexOf(qt[t])<0){ok=false;break;}
+    if(!ok) continue;
+    var score=0;
+    if(nameN===qn||icfGlassNorm(g.name)===qn) score+=300;
+    else if(nameN.indexOf(qn)>=0) score+=160;
+    var tokNorms=g.tokens.map(function(x){return icfGlassNorm(x);});
+    qt.forEach(function(tok){
+      if(tokNorms.indexOf(tok)>=0) score+=60;
+      else if(valN.indexOf(tok)>=0) score+=25;
+      if(icfGlassNorm(g.brand)===tok) score+=10;
+    });
+    score+=Math.min(g.same.length,10);
+    out.push({g:g,score:score});
+  }
+  out.sort(function(a,b){
+    if(b.score!==a.score) return b.score-a.score;
+    if(a.g.brand!==b.g.brand) return a.g.brand<b.g.brand?-1:1;
+    return a.g.name<b.g.name?-1:(a.g.name>b.g.name?1:0);
+  });
+  return out.map(function(x){return x.g;});
+}
+function icfGlassChipsHtml(same,attr){
+  return '<div class="icf-xref-chips">'+same.map(function(k){
+    var m=M[k];
+    return '<button type="button" '+attr+'="'+k+'" aria-label="'+esc(icfName(m))+'"><span>'+
+      esc(m[0])+'</span> '+esc(m[2])+'</button>';
+  }).join('')+'</div>';
+}
+function icfGlassXrefHtml(i){
+  var same=(GLASS[i]&&GLASS[i].same)||[];
+  var head='<h5><span>မှန်မကွဲ တူညီသော Model</span> ('+same.length+')</h5>';
+  if(!same.length) return '<div class="icf-xref">'+head+
+    '<div class="none">ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။</div></div>';
+  return '<div class="icf-xref">'+head+
+    icfGlassChipsHtml(same,'data-icf-glass-xref')+'</div>';
+}
 function renderCatChips(){
   var counts={};
   ALL_ICS.forEach(function(e){counts[e.cat]=(counts[e.cat]||0)+1;});
+  counts['Tempered Glass']=GLASS.length;
   $('icfCatChips').innerHTML=
     '<button type="button" data-icf-cat="" aria-pressed="'+(icfCatSel==='')+'">IC အားလုံး<span class="chip-count">'+ALL_ICS.length+'</span></button>'+
     ICF_CATS.filter(function(c){return counts[c];}).map(function(c){
-      var label=(c==='Display IC')?'Display / Backlight IC':c;
       return '<button type="button" data-icf-cat="'+esc(c)+'" aria-pressed="'+(icfCatSel===c)+'">'+
-        esc(label)+'<span class="chip-count">'+counts[c]+'</span></button>';
+        esc(icfCatLabel(c))+'<span class="chip-count">'+counts[c]+'</span></button>';
     }).join('');
+  // Memory group chips only make sense for All / Memory IC.
+  $('icfGroupChips').hidden=!!(icfCatSel&&icfCatSel!=='Memory IC');
 }
 function renderGroupChips(){
   var counts={};
@@ -4586,8 +4778,8 @@ function renderRecents(){
 }
 function initData(D){
   F=D.f;M=D.m;I=D.i;
-  buildAllIcs();
-  renderBrandChips();renderCatChips();renderGroupChips();renderRecents();
+  buildAllIcs();buildGlass();
+  renderBrandChips();renderGroupChips();renderCatChips();renderRecents();
   renderModels();renderIcs();initCalc();initAi();
 }
 function icfSearchModels(q,brand,field,favOnly){
@@ -4597,14 +4789,24 @@ function icfSearchModels(q,brand,field,favOnly){
     if(brand&&r[0]!==brand) continue;
     if(favOnly&&!icfFavs[i]) continue;
     if(!qt.length){out.push({i:i,score:0});continue;}
-    var kw=(r[7]?' power ic pmic main pmic ပါဝါ':'')+(r[8]?' charging ic charger ic အားသွင်း':'')+
-      (r[12]?' network ic rf pa ကွန်ရက်':'')+(r[20]?' network ic baseband modem ကွန်ရက်':'')+
-      (r[13]?' backlight ic blacklight display ic မျက်နှာပြင် အလင်း':'')+
-      (r[16]?' cpu ic processor':'')+(r[4]?' chipset cpu':'')+
-      (r[17]?' emmc ufs memory storage ic':'')+(r[11]?' wifi bluetooth bt ic':'')+
-      (r[14]?' audio ic':'')+(r[15]?' ovp ic':'');
-    var hay=field!==''&&field!=null?icfNorm(r[field]):icfNorm(r.join(' ')+kw);
-    var hayCompact=icfCompact(field!==''&&field!=null?r[field]:r.join(' ')+kw);
+    var kw=(icfUsable(r[7])?' power ic pmic main pmic ပါဝါ':'')+(icfUsable(r[8])?' charging ic charger ic အားသွင်း':'')+
+      (icfUsable(r[12])?' network ic rf pa ကွန်ရက်':'')+(icfUsable(r[20])?' baseband modem network ic ကွန်ရက်':'')+
+      (icfUsable(r[13])?' backlight ic blacklight display ic မျက်နှာပြင် အလင်း':'')+
+      (icfUsable(r[16])?' cpu ic processor':'')+(icfUsable(r[4])?' chipset cpu':'')+
+      (icfUsable(r[17])?' emmc ufs memory storage ic':'')+
+      (icfUsable(r[11])?' wifi wi-fi wlan bluetooth bt ic ဝိုင်ဖိုင်':'')+
+      (icfUsable(r[14])?' audio ic အသံ':'')+(icfUsable(r[15])?' ovp ic overvoltage':'')+
+      (icfUsable(r[19])?' stencil cpu stencil ဇကာ':'')+
+      (icfUsable(r[9])?' tempered glass မှန်မကွဲ မှန်ကပ် မှန်':'');
+    var fieldKw={4:'chipset cpu',7:'power ic pmic ပါဝါ',8:'charging charger ic အားသွင်း',
+      9:'tempered glass မှန်မကွဲ မှန်ကပ် မှန်',10:'test point isp',
+      11:'wifi wi-fi wlan bluetooth bt ic ဝိုင်ဖိုင်',12:'network ic rf ကွန်ရက်',
+      13:'backlight blacklight display ic',14:'audio ic အသံ',15:'ovp ic overvoltage',
+      16:'cpu ic',17:'emmc ufs memory ic',19:'stencil ဇကာ',20:'baseband modem network ic'};
+    var fieldHay=field!==''&&field!=null
+      ? String(r[field]||'')+(icfUsable(r[field])?' '+(fieldKw[field]||''):'') : null;
+    var hay=fieldHay!=null?icfNorm(fieldHay):icfNorm(r.join(' ')+kw);
+    var hayCompact=icfCompact(fieldHay!=null?fieldHay:r.join(' ')+kw);
     var ok=true;
     for(var t=0;t<qt.length;t++){
       var tok=qt[t],tokC=icfCompact(tok);
@@ -4621,6 +4823,13 @@ function icfSearchModels(q,brand,field,favOnly){
       if(icfNorm(r[3]).split(' ').indexOf(tok)>=0) score+=60;
       if(icfNorm(r[0])===tok) score+=8;
     });
+    if(icfGlassKeyword(q)){
+      var gToks=icfGlassTokens(r[9]).map(function(x){return icfGlassNorm(x);});
+      qt.forEach(function(tok){
+        if(gToks.indexOf(tok)>=0) score+=45;
+      });
+      if(GLASS[i]&&GLASS[i].same.length) score+=Math.min(GLASS[i].same.length,6);
+    }
     out.push({i:i,score:score});
   }
   out.sort(function(a,b){
@@ -4771,6 +4980,7 @@ function showModel(i){
   var summaryFields=[[4,'Chipset'],[16,'CPU IC'],[17,'eMMC / UFS'],[7,'Power IC (PMIC)'],
     [8,'Charging IC'],[12,'Network RF IC'],[20,'Baseband / Modem IC'],
     [13,'Backlight / Display IC'],[11,'WiFi / BT IC'],[14,'Audio IC'],[15,'OVP IC'],
+    [9,'မှန်မကွဲ (Tempered Glass)'],
     [19,'CPU Stencil'],[10,'Test Point / ISP'],[18,'RAM / Storage']];
   var sumItems=summaryFields.filter(function(p){return r[p[0]];}).map(function(p){
     return '<div class="icf-sum-item"><div class="k">'+esc(p[1])+'</div>'+
@@ -4783,6 +4993,15 @@ function showModel(i){
   if(r[17]) actions+='<button type="button" class="soft" data-icf-goto-ic="'+esc(icfFirstCode(r[17]))+'">အစားထိုး Memory IC ကြည့်ရန်</button>';
   if(r[16]) actions+='<button type="button" class="soft" data-icf-goto-model="16" data-icf-code="'+esc(icfFirstCode(r[16]))+'">ဒီ CPU သုံးတဲ့ Model များ</button>';
   if(r[17]) actions+='<button type="button" class="soft" data-icf-goto-model="17" data-icf-code="'+esc(icfFirstCode(r[17]))+'">ဒီ eMMC/UFS သုံးတဲ့ Model များ</button>';
+  [[11,'wifi_bt_ic','WiFi IC တူညီသော Model များ'],[12,'network_rf_ic','Network IC တူညီသော Model များ'],
+   [15,'ovp_ic','OVP IC တူညီသော Model များ']].forEach(function(p){
+    if(!icfUsable(r[p[0]])) return;
+    var code=icfParseCodes(r[p[0]],p[1])[0];
+    if(code) actions+='<button type="button" class="soft" data-icf-goto-model="'+p[0]+
+      '" data-icf-code="'+esc(code)+'">'+p[2]+'</button>';
+  });
+  if(icfUsable(r[9])) actions+='<button type="button" class="soft" data-icf-goto-glass="'+
+    esc(r[2])+'">မှန်မကွဲ တူညီသော Model များ</button>';
   var html='<div class="icf-summary"><h3>'+esc(icfName(r))+'</h3>'+
     '<div class="is-code">'+esc([r[3],r[4],r[5]].filter(Boolean).join(' · '))+'</div>'+
     '<div class="icf-sum-grid">'+sumItems+'</div>'+
@@ -4792,7 +5011,8 @@ function showModel(i){
     '<span class="warn">သတိ — အစားမထိုးခင် board number / board revision နဲ့ IC marking အတိအကျ တူမတူ အရင် စစ်ဆေးပါ။ Model တူပေမယ့် board revision ကွဲရင် IC ကွဲနိုင်ပါတယ်။</span></div>';
   html+=F.map(function(f,j){
     if(!r[j]) return '';
-    var xref=icfIsXrefField(f)?icfXrefHtml(j,r[j],i):'';
+    var xref=f==='Tempered_Glass_Model'?icfGlassXrefHtml(i)
+      :(icfIsXrefField(f)?icfXrefHtml(j,r[j],i):'');
     return '<div class="icf-row"><div class="k">'+esc(LBL[f]||f)+'</div>'+
       '<div><div class="v"><span>'+esc(r[j])+'</span>'+copyBtn(r[j])+'</div>'+xref+'</div></div>';
   }).join('');
@@ -4864,6 +5084,27 @@ function showModel(i){
       $('icfWrap').scrollTop=0;
     });
   });
+  $('icfDBody').querySelectorAll('[data-icf-glass-xref]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=+btn.getAttribute('data-icf-glass-xref');
+      cancelPendingSearch();
+      if(!icfXrefSeen[k]&&!consumeSearch('m|xref|'+k+'|glass')) return;
+      showModel(k);
+    });
+  });
+  var gotoGlass=$('icfDBody').querySelector('[data-icf-goto-glass]');
+  if(gotoGlass) gotoGlass.addEventListener('click',function(){
+    var name=gotoGlass.getAttribute('data-icf-goto-glass');
+    cancelPendingSearch();
+    if(!consumeSearch('i|'+icfNorm(name)+'|Tempered Glass')) return;
+    detail.classList.remove('open');
+    detail.setAttribute('aria-hidden','true');
+    icfShowTab('ic');
+    icfGroupSel='';icfCatSel='Tempered Glass';renderGroupChips();renderCatChips();
+    $('icfIcQ').value=name;
+    icfIcExpand=null;icfIcShown=60;renderIcs();
+    $('icfWrap').scrollTop=0;
+  });
 }
 $('icfQ').addEventListener('input',function(){
   icfShown=60;
@@ -4917,7 +5158,7 @@ function icfSearchIcs(q,group,cat){
     if(group&&!(e.grouped&&e.group===group)) continue;
     if(!qt.length){out.push({e:e,score:0});continue;}
     var modelNames=e.models.map(function(mi){return M[mi][2];}).join(' ');
-    var hayRaw=e.part+' '+e.cat+' '+(e.cat==='Display IC'?'backlight blacklight ':'')+
+    var hayRaw=e.part+' '+e.cat+' '+icfCatLabel(e.cat)+' '+(e.cat==='Display IC'?'backlight blacklight ':'')+
       e.desc+' '+e.kw+' '+(e.group?'group '+e.group:'')+' '+
       Object.keys(e.brands).join(' ')+' '+modelNames;
     var hay=icfNorm(hayRaw),hayC=icfCompact(hayRaw),ok=true;
@@ -4927,10 +5168,28 @@ function icfSearchIcs(q,group,cat){
     }
     if(!ok) continue;
     var partC=icfCompact(e.part),qC=icfCompact(q),score=0;
-    if(partC===qC) score+=300;
-    else if(qC&&partC.indexOf(qC)===0) score+=160;
-    else if(qC&&partC.indexOf(qC)>=0) score+=100;
-    if(icfNorm(e.cat)===qn||icfNorm(e.desc).indexOf(qn)>=0) score+=60;
+    // A pure category query (wifi / ovp / network…) browses by how many
+    // models use each part, not by parts whose name contains the word.
+    var catQuery=/^(wifi|wi fi|wlan|ovp|network|network ic|audio|audio ic|baseband|modem|stencil|power ic|pmic|backlight|display ic|charger ic|charging ic|cpu|memory ic|emmc|ufs)$/.test(qn)||
+      /^(ဝိုင်ဖိုင်|ကွန်ရက်|အသံ|ဇကာ|ပါဝါ)$/.test(qn);
+    if(partC===qC) score+=400;
+    else if(!catQuery&&qC&&partC.indexOf(qC)===0) score+=160;
+    else if(!catQuery&&qC&&partC.indexOf(qC)>=0) score+=100;
+    qt.forEach(function(tok){
+      var tokC=icfCompact(tok);
+      if(tokC&&tokC===partC) score+=380;
+      else if(tokC.length>=4&&partC.indexOf(tokC)===0) score+=120;
+    });
+    // Category keywords rank their own category first (wifi/ovp/network…).
+    var catKw=[['WiFi IC',/\b(wifi|wi fi|wlan)\b|ဝိုင်ဖိုင်/],['OVP IC',/\bovp\b|overvoltage/],
+      ['Network IC',/\bnetwork\b|ကွန်ရက်/],['Baseband IC',/\b(baseband|modem)\b/],
+      ['Audio IC',/\baudio\b|အသံ/],['Stencil',/\bstencil\b|ဇကာ/],
+      ['Power IC',/\b(power|pmic)\b|ပါဝါ/],['Display IC',/\b(backlight|blacklight|display)\b/],
+      ['Charger IC',/\b(charger|charging)\b/],['CPU',/\bcpu\b/],
+      ['Memory IC',/\b(memory|emmc|ufs)\b/],['eMMC',/\bemmc\b/],['UFS',/\bufs\b/]];
+    catKw.forEach(function(p){ if(e.cat===p[0]&&p[1].test(qn)) score+=90; });
+    if(e.cat==='Baseband IC'&&/\bnetwork\b|ကွန်ရက်/.test(qn)) score+=35;
+    if(!catQuery&&(icfNorm(e.cat)===qn||icfNorm(e.desc).indexOf(qn)>=0)) score+=60;
     if(e.grouped) score+=5;
     score+=Math.min(e.models.length,20);
     out.push({e:e,score:score});
@@ -4939,22 +5198,59 @@ function icfSearchIcs(q,group,cat){
     if(b.score!==a.score) return b.score-a.score;
     var d=ICF_CATS.indexOf(a.e.cat)-ICF_CATS.indexOf(b.e.cat);
     if(d) return d;
+    if(b.e.models.length!==a.e.models.length) return b.e.models.length-a.e.models.length;
     return a.e.part<b.e.part?-1:(a.e.part>b.e.part?1:0);
   });
   return out.map(function(x){return x.e;});
 }
+function renderGlassList(){
+  var all=icfSearchGlass($('icfIcQ').value.trim());
+  var out=all.slice(0,icfIcShown);
+  $('icfIcCount').textContent='မှန်မကွဲ Model '+GLASS.length+' မျိုးထဲက '+all.length+' မျိုး တွေ့ပါတယ်'+
+    (all.length>out.length?' · အခု '+out.length+' မျိုး ပြထားပါတယ်':'')+
+    ' — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်';
+  $('icfIcList').innerHTML=out.map(function(g){
+    var sameHtml=g.same.length
+      ? '<div class="icf-xref"><h5><span>မှန်မကွဲ တူညီသော Model</span> ('+g.same.length+')</h5>'+
+        icfGlassChipsHtml(g.same,'data-icf-glass-model')+'</div>'
+      : '<div class="icf-xref"><div class="none">ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။</div></div>';
+    return '<div class="icf-card"><span class="icf-tag">Tempered Glass / မှန်မကွဲ</span><b>'+
+      esc(icfName(M[g.mi]))+'</b>'+
+      '<div class="icf-sub"><span>မှန်မကွဲ တူညီသော Model</span>: '+esc(g.value)+'</div>'+
+      sameHtml+
+      '<div class="icf-ic-actions">'+
+      '<button type="button" data-icf-glass-model="'+g.mi+'">Model အသေးစိတ်</button>'+
+      '<button type="button" data-icf-glass-copy="'+esc(g.value)+'">မှန်မကွဲ စာရင်း ကူးယူရန်</button>'+
+      '</div></div>';
+  }).join('')||'<div class="icf-card">မတွေ့ပါ — Model နာမည် ဒါမှမဟုတ် မှန်မကွဲ စာရင်းထဲက Model နာမည် ရိုက်ရှာကြည့်ပါ။ ဥပမာ — Galaxy A10 မှန်မကွဲ</div>';
+  var more=$('icfIcMore');
+  more.hidden=all.length<=out.length;
+  if(!more.hidden) more.textContent='နောက်ထပ် '+Math.min(60,all.length-out.length)+
+    ' မျိုး ကြည့်ရန် (ကျန် '+(all.length-out.length)+' မျိုး)';
+  $('icfIcList').querySelectorAll('[data-icf-glass-model]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      showModel(+btn.getAttribute('data-icf-glass-model'));
+    });
+  });
+  $('icfIcList').querySelectorAll('[data-icf-glass-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      icfCopy(btn.getAttribute('data-icf-glass-copy'),btn);
+    });
+  });
+}
 function renderIcs(){
   if(!I||!ALL_ICS.length) return;
+  if(icfCatSel==='Tempered Glass'){renderGlassList();return;}
   if(!activated&&!$('icfIcQ').value.trim()&&!icfGroupSel&&!icfCatSel){
-    $('icfIcCount').textContent='အခမဲ့ ကျန် '+mmNum(freeRemaining())+' ကြိမ် — IC နံပါတ် ဒါမှမဟုတ် အမျိုးအစား (power ic, network, backlight) ရိုက်ရှာပါ။ အမျိုးအစား ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။';
-    $('icfIcList').innerHTML='<div class="icf-card">ဥပမာ — <b>KMDP6001DA</b>၊ <b>power ic</b>၊ <b>network</b>၊ <b>backlight</b> လို့ ရိုက်ရှာကြည့်ပါ။ Memory IC Group တူရင် အစားထိုးသုံးနိုင်ပါတယ်။ ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို အခမဲ့ အကြိမ်ထဲက ၁ ကြိမ် ရေတွက်ပါတယ်။</div>';
+    $('icfIcCount').textContent='အခမဲ့ ကျန် '+mmNum(freeRemaining())+' ကြိမ် — IC နံပါတ် ဒါမှမဟုတ် အမျိုးအစား (wifi, network, ovp, မှန်မကွဲ) ရိုက်ရှာပါ။ အမျိုးအစား ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။';
+    $('icfIcList').innerHTML='<div class="icf-card">ဥပမာ — <b>MT6631N</b>၊ <b>wifi</b>၊ <b>network</b>၊ <b>ovp</b>၊ <b>မှန်မကွဲ</b> လို့ ရိုက်ရှာကြည့်ပါ။ IC နံပါတ် အတိအကျ ရိုက်ရင် တူညီတဲ့ Model တွေ ပြပေးပြီး၊ Memory IC Group တူရင် အစားထိုးသုံးနိုင်ပါတယ်။ ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို အခမဲ့ အကြိမ်ထဲက ၁ ကြိမ် ရေတွက်ပါတယ်။</div>';
     $('icfIcMore').hidden=true;
     return;
   }
   var all=icfSearchIcs($('icfIcQ').value.trim(),icfGroupSel,icfCatSel);
   var out=all.slice(0,icfIcShown);
   $('icfIcCount').textContent='IC '+ALL_ICS.length+' လုံးထဲက '+all.length+' လုံး တွေ့ပါတယ်'+
-    (icfCatSel?' · '+icfCatSel:'')+
+    (icfCatSel?' · '+icfCatLabel(icfCatSel):'')+
     (all.length>out.length?' · အခု '+out.length+' လုံး ပြထားပါတယ်':'')+
     ' — Group တူတဲ့ Memory IC တွေ အစားထိုးသုံးနိုင်ပါတယ်';
   $('icfIcList').innerHTML=out.map(function(e){
@@ -4982,7 +5278,7 @@ function renderIcs(){
       '<div class="icf-sub">သုံးထားသော Model '+e.models.length+' မျိုး — '+
         esc(e.models.slice(0,6).map(function(mi){return M[mi][2];}).join('၊ '))+
         (e.models.length>6?' …':'')+'</div>':'';
-    return '<div class="icf-card"><span class="icf-tag">'+esc(e.cat==='Display IC'?'Display / Backlight IC':e.cat)+'</span>'+
+    return '<div class="icf-card"><span class="icf-tag">'+esc(icfCatLabel(e.cat))+'</span>'+
       (e.grouped?'<span class="icf-tag">Group '+esc(e.group)+'</span>':'')+'<b>'+esc(e.part)+'</b>'+
       '<div class="icf-sub">'+esc(e.desc+(brandText?' · '+brandText:'')+(e.sub?' · '+e.sub:''))+'</div>'+
       compat+
@@ -4991,7 +5287,7 @@ function renderIcs(){
       (e.grouped?'<button type="button" data-icf-ic-expand="sub" data-icf-ic-key="'+esc(key)+'">အစားထိုး IC များ</button>':'')+
       '<button type="button" data-icf-ic-expand="models" data-icf-ic-key="'+esc(key)+'">သုံးတဲ့ Model များ</button>'+
       '</div>'+expandHtml+'</div>';
-  }).join('')||'<div class="icf-card">မတွေ့ပါ — IC နံပါတ် အစပိုင်းလောက်ပဲ ရိုက်ရှာကြည့်ပါ၊ ဒါမှမဟုတ် power ic / network / backlight လို့ အမျိုးအစား ရိုက်ရှာပါ။</div>';
+  }).join('')||'<div class="icf-card">မတွေ့ပါ — IC နံပါတ် အစပိုင်းလောက်ပဲ ရိုက်ရှာကြည့်ပါ၊ ဒါမှမဟုတ် wifi / network / ovp / မှန်မကွဲ လို့ အမျိုးအစား ရိုက်ရှာပါ။</div>';
   var more=$('icfIcMore');
   more.hidden=all.length<=out.length;
   if(!more.hidden) more.textContent='နောက်ထပ် '+Math.min(60,all.length-out.length)+
@@ -5021,6 +5317,9 @@ function renderIcs(){
 $('icfIcQ').addEventListener('input',function(){
   icfIcExpand=null; icfIcShown=60;
   var q=this.value.trim();
+  if(q&&icfGlassKeyword(q)&&icfCatSel!=='Tempered Glass'){
+    icfCatSel='Tempered Glass';icfGroupSel='';renderGroupChips();renderCatChips();
+  }
   if(!q){cancelPendingSearch();lastCountedKey='';renderIcs();return;}
   var key='i|'+icfNorm(q)+'|'+icfGroupSel+'|'+icfCatSel;
   if(searchBlocked(key)){showPaywall(true);return;}
@@ -5140,13 +5439,13 @@ function initCalc(){
 var ICF_FIELDS=[
  [19,'CPU Stencil Code',['stencil','ဇကာ','ခဲလောင်း']],
  [10,'Test Point / ISP',['test point','testpoint','isp','တက်စ်ပွိုင့်','တက်စပွိုင့်']],
- [9,'မှန်မကွဲ တူညီသော Model',['tempered','glass','မှန်မကွဲ']],
+ [9,'မှန်မကွဲ တူညီသော Model',['tempered glass','tempered','glass','screen protector','မှန်မကွဲ','မှန်ကပ်','မှန်']],
  [8,'Charging IC',['charging','charger','အားသွင်း','ချာဂျင်']],
  [7,'Main PMIC (Power IC)',['pmic','power','ပါဝါ']],
- [11,'WiFi / BT IC',['wifi','wi-fi','bluetooth','ဝိုင်ဖိုင်']],
+ [11,'WiFi / BT IC',['wifi','wi-fi','wlan','bluetooth','ဝိုင်ဖိုင်']],
  [13,'Backlight / Display IC',['backlight','blacklight','display','မျက်နှာပြင်','ဒစ်စပလေး']],
  [14,'Audio IC',['audio','speaker','အသံ','စပီကာ']],
- [15,'OVP IC',['ovp']],
+ [15,'OVP IC',['ovp','overvoltage']],
  [12,'Network RF IC',['network','rf ic','ကွန်ရက်','အင်တင်နာ']],
  [20,'Baseband / Modem IC',['baseband','modem','မိုဒမ်']],
  [17,'eMMC / UFS IC Code',['emmc','ufs','memory','မမ်မိုရီ','မှတ်ဉာဏ်']],
@@ -5196,7 +5495,7 @@ function icfCodes(q){
 function icfName(r){return r[2].toLowerCase().indexOf(r[0].toLowerCase())===0?r[2]:r[0]+' '+r[2];}
 function icfModelSummary(r){
   var lines=[icfName(r)+(r[3]?' ('+r[3]+')':'')];
-  [[4,'Chipset'],[16,'CPU'],[17,'eMMC/UFS'],[7,'Power IC (PMIC)'],[8,'Charging IC'],[12,'Network RF IC'],[13,'Backlight / Display IC'],[19,'Stencil'],[10,'Test Point/ISP'],[18,'RAM/Storage']].forEach(function(p){
+  [[4,'Chipset'],[16,'CPU'],[17,'eMMC/UFS'],[7,'Power IC (PMIC)'],[8,'Charging IC'],[12,'Network RF IC'],[20,'Baseband / Modem IC'],[13,'Backlight / Display IC'],[11,'WiFi / BT IC'],[14,'Audio IC'],[15,'OVP IC'],[9,'မှန်မကွဲ တူညီသော Model'],[19,'Stencil'],[10,'Test Point/ISP'],[18,'RAM/Storage']].forEach(function(p){
     if(r[p[0]]) lines.push('• '+p[1]+': '+r[p[0]]);
   });
   lines.push('အသေးစိတ် ထပ်သိချင်ရင် "'+r[2]+' WiFi IC" လိုမျိုး မေးနိုင်ပါတယ်။');
@@ -5212,9 +5511,11 @@ function icfSubstitute(code){
       return icfCompact(r[1]).slice(-6)===cc.slice(-6)||icfCompact(r[1]).indexOf(cc.slice(0,6))>=0;
     }).slice(0,6);
     var derived=ALL_ICS.filter(function(e){return icfCompact(e.part)===cc;});
-    var msg=code+' က Memory IC စာရင်း ၁၆၉ လုံးထဲမှာ တိုက်ရိုက် မပါပါဘူး။';
-    if(derived.length) msg+='\nဒါပေမယ့် '+derived.map(function(e){
-      return e.cat+' အဖြစ် Model '+e.models.length+' မျိုးမှာ သုံးထားပါတယ်'+
+    var msg=derived.length
+      ? code+' က '+derived.map(function(e){return icfCatLabel(e.cat);}).join(' / ')+' ပါ။'
+      : code+' က Memory IC စာရင်း ၁၆၉ လုံးထဲမှာ တိုက်ရိုက် မပါပါဘူး။';
+    if(derived.length) msg+='\n'+derived.map(function(e){
+      return 'Model '+e.models.length+' မျိုးမှာ သုံးထားပါတယ်'+
         (e.models.length?' ('+e.models.slice(0,6).map(function(mi){return M[mi][2];}).join('၊ ')+')':'');
     }).join('\n');
     if(users) msg+='\nဒါပေမယ့် eMMC/UFS အဖြစ် Model '+users+' မျိုးမှာ သုံးထားပါတယ်။';
@@ -5235,7 +5536,7 @@ function icfSubstitute(code){
   return out.join('\n');
 }
 function icfReverse(code){
-  var cc=icfCompact(code),idx=[16,17,7,8,11,12,13,14,15,20],hits=[];
+  var cc=icfCompact(code),idx=[16,17,7,8,11,12,13,14,15,20,19],hits=[];
   M.forEach(function(r){
     var where=[];
     idx.forEach(function(j){
@@ -5266,7 +5567,7 @@ function icfAiAnswer(qRaw){
   var wantsSub=/အစားထိုး|substitute|အစားသုံး|group/.test(l);
   var wantsReverse=/ဘယ်\s*model|which model|သုံးတဲ့|သုံးထား|မှာသုံး|တွေမှာသုံး|used in|using/.test(l);
   if(/^(hi|hello|မင်္ဂလာပါ|ဟိုင်း|help|အကူအညီ)/.test(l))
-    return 'မင်္ဂလာပါ။ IC Finder AI ပါ။ Model '+M.length+' မျိုးနဲ့ IC '+ALL_ICS.length+' လုံး (Memory IC '+I.length+' လုံး အပါအဝင်) data ထဲက ဖြေပေးနိုင်ပါတယ်။\nဥပမာ မေးနိုင်ပါတယ်:\n• Galaxy A10 CPU ဘာလဲ\n• MT6765 ဘယ် model တွေမှာသုံးလဲ\n• KMDP6001DA အစားထိုး\n• Redmi 9A';
+    return 'မင်္ဂလာပါ။ IC Finder AI ပါ။ Model '+M.length+' မျိုးနဲ့ IC '+ALL_ICS.length+' လုံး (Memory IC '+I.length+' လုံး အပါအဝင်) data ထဲက ဖြေပေးနိုင်ပါတယ်။\nဥပမာ မေးနိုင်ပါတယ်:\n• Galaxy A10 WiFi IC ဘာလဲ\n• Galaxy A10 မှန်မကွဲ တူညီတဲ့ model\n• MT6631N ဘယ် model တွေမှာသုံးလဲ\n• KMDP6001DA အစားထိုး';
   var brandHit=null,brandList=[];
   M.forEach(function(r){if(brandList.indexOf(r[0])<0) brandList.push(r[0]);});
   brandList.forEach(function(b){if(l.indexOf(b.toLowerCase())>=0) brandHit=b;});
@@ -5281,6 +5582,25 @@ function icfAiAnswer(qRaw){
   if(wantsSub&&codes.length) return icfSubstitute(codes[0]);
   if(wantsSub&&!codes.length) return 'အစားထိုး သိချင်တဲ့ Memory IC နံပါတ် ရိုက်ပေးပါ။ ဥပမာ "KMDP6001DA အစားထိုး"';
   var models=icfFindModels(q);
+  if(field&&!models.length&&!codes.length){
+    var catByField={11:'WiFi IC',15:'OVP IC',12:'Network IC',20:'Baseband IC',
+      14:'Audio IC',13:'Display IC',7:'Power IC',8:'Charger IC',16:'CPU',
+      17:'Memory IC',19:'Stencil'};
+    if(field[0]===9){
+      var multi=GLASS.filter(function(g){return g.same.length;});
+      return 'မှန်မကွဲ (Tempered Glass) စာရင်းမှာ Model '+GLASS.length+' မျိုး ပါပြီး၊ တူညီသော Model ချိတ်ဆက်ထားတာ '+multi.length+' မျိုး ရှိပါတယ်။\nModel နာမည်နဲ့ မေးရင် တူညီတဲ့ Model တွေ ဖြေပေးပါမယ်။ ဥပမာ — "Galaxy A10 မှန်မကွဲ တူညီတဲ့ model"\nဒါမှမဟုတ် IC နံပါတ် tab မှာ Tempered Glass / မှန်မကွဲ အမျိုးအစား ရွေးရှာနိုင်ပါတယ်။';
+    }
+    var catName=catByField[field[0]];
+    if(catName){
+      var entries=ALL_ICS.filter(function(e){return e.cat===catName;})
+        .sort(function(a,b){return b.models.length-a.models.length;});
+      return icfCatLabel(catName)+' '+entries.length+' လုံး ရှိပါတယ်။ သုံးတဲ့ Model အများဆုံး နမူနာတွေ —\n'+
+        entries.slice(0,8).map(function(e){
+          return '• '+e.part+' — Model '+e.models.length+' မျိုး';
+        }).join('\n')+
+        '\nIC နံပါတ် အတိအကျ မေးရင် တူညီတဲ့ Model တွေ ဖြေပေးပါမယ်။';
+    }
+  }
   if(codes.length&&(wantsReverse||!models.length||!field)){
     if(!(models.length&&field&&!wantsReverse)) return icfReverse(codes[0]);
   }
@@ -5296,8 +5616,23 @@ function icfAiAnswer(qRaw){
     var r=M[models[0].i];
     if(field){
       var v=r[field[0]];
-      if(!v) return icfName(r)+' ရဲ့ '+field[1]+' data က စာရင်းထဲမှာ မပါပါဘူး။';
-      return icfName(r)+(r[3]?' ('+r[3]+')':'')+' ရဲ့ '+field[1]+' က:\n'+v;
+      if(!v||!icfUsable(v)) return icfName(r)+' ရဲ့ '+field[1]+' data က စာရင်းထဲမှာ မပါပါဘူး (TBC)။';
+      var ans=icfName(r)+(r[3]?' ('+r[3]+')':'')+' ရဲ့ '+field[1]+' က:\n'+v;
+      if(field[0]===9){
+        var same=(GLASS[models[0].i]&&GLASS[models[0].i].same)||[];
+        ans+=same.length
+          ? '\n\nမှန်မကွဲ တူညီသော Model '+same.length+' မျိုး —\n'+
+            same.map(function(k){return '• '+icfName(M[k]);}).join('\n')
+          : '\n\nချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က စာရင်းအတိုင်း စစ်ပါ။';
+      }else if(icfIsXrefField(F[field[0]])){
+        icfIcCodes(v).slice(0,3).forEach(function(code){
+          var others=icfXrefModels(field[0],code,models[0].i);
+          if(others.length) ans+='\n\n'+code+' တူညီသော တခြား Model '+others.length+' မျိုး — '+
+            others.slice(0,8).map(function(k){return icfName(M[k]);}).join('၊ ')+
+            (others.length>8?' …':'');
+        });
+      }
+      return ans;
     }
     return icfModelSummary(r);
   }
@@ -5332,7 +5667,7 @@ function initAi(){
   }
   greet();
   $('icfAiClear').onclick=function(){aiMsgs.innerHTML='';greet();};
-  ['Galaxy A10 CPU ဘာလဲ','MT6765 ဘယ် model တွေမှာသုံးလဲ','KMDP6001DA အစားထိုး','Redmi 9A','Galaxy A10 Charging IC','Redmi 9A Power IC','515A ဈေးဘယ်လောက်','Samsung model ဘယ်နှစ်မျိုးရှိလဲ'].forEach(function(c){
+  ['Galaxy A10 WiFi IC ဘာလဲ','Galaxy A10 မှန်မကွဲ တူညီတဲ့ model','MT6631N ဘယ် model တွေမှာသုံးလဲ','KMDP6001DA အစားထိုး','Galaxy A10 OVP IC','Redmi 9A Network IC','515A ဈေးဘယ်လောက်','Samsung model ဘယ်နှစ်မျိုးရှိလဲ'].forEach(function(c){
     var b=document.createElement('button');
     b.type='button';b.textContent=c;
     b.addEventListener('click',function(){aiAsk(c);});
@@ -5891,15 +6226,18 @@ function initAi(){
     var label=el.textContent.trim();
     if(label) A3_INDEX.push({t:'သတင်း',label:label,sub:'',go:'news',kw:label});
   });
-  var IC_KW=['samsung','galaxy','iphone','xiaomi','redmi','poco','oppo','realme','vivo','tecno','infinix','huawei','honor','cpu','emmc','ufs','chipset','stencil','power ic','charging ic','charger ic','network ic','network','backlight','blacklight','display ic','memory ic','pmic','ic finder','ic model','test point','isp'];
-  var IC_CAT_RE=/power\s*ic|network|backlight|blacklight|display\s*ic|charg(er|ing)\s*ic|memory\s*ic|pmic/i;
+  var IC_KW=['samsung','galaxy','iphone','xiaomi','redmi','poco','oppo','realme','vivo','tecno','infinix','huawei','honor','cpu','emmc','ufs','chipset','stencil','power ic','charging ic','charger ic','network ic','network','backlight','blacklight','display ic','memory ic','pmic','ic finder','ic model','test point','isp','wifi','wi-fi','wlan','ovp','audio ic','baseband','modem','tempered','glass','မှန်မကွဲ','မှန်ကပ်','ကွန်ရက်','ဝိုင်ဖိုင်'];
+  var IC_CAT_RE=/power\s*ic|network|backlight|blacklight|display\s*ic|charg(er|ing)\s*ic|memory\s*ic|pmic|wifi|wi-fi|wlan|ovp|audio\s*ic|baseband|modem|tempered|glass|မှန်မကွဲ|မှန်ကပ်|stencil/i;
+  var IC_GLASS_RE=/tempered|glass|မှန်မကွဲ|မှန်ကပ်/i;
   function a3Extras(q){
     var low=q.toLowerCase(); var out=[];
     A3_INDEX.forEach(function(e){
       if((e.label+' '+e.kw).toLowerCase().indexOf(low)!==-1) out.push(e);
     });
     var isIc=IC_KW.some(function(k){return low.indexOf(k)!==-1;})||/^[a-z]{1,4}[- ]?\d{2,}/i.test(q);
-    if(isIc) out.push({t:'IC Model',label:(IC_CAT_RE.test(q)?'IC ရှာရန် — ':'IC Model ရှာရန် — ')+q,sub:'Technician Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀',icf:IC_CAT_RE.test(q)?'ic':'model',kw:''});
+    if(isIc) out.push({t:'IC Model',
+      label:(IC_GLASS_RE.test(q)?'မှန်မကွဲ တူညီသော Model ရှာရန် — ':(IC_CAT_RE.test(q)?'IC ရှာရန် — ':'IC Model ရှာရန် — '))+q,
+      sub:'Technician Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀',icf:IC_CAT_RE.test(q)?'ic':'model',kw:''});
     return out.slice(0,5);
   }
   if(heroInput){
@@ -6059,7 +6397,17 @@ var D={
 'IC ဈေးနှုန်း':'IC prices','🤖 AI မေးရန်':'🤖 Ask AI','★ အကြိုက်ဆုံးသာ':'★ Favourites only',
 'နောက်ထပ် Model များ ကြည့်ရန်':'Show more models','စကားပြော ရှင်းရန်':'Clear chat',
 'IC နံပါတ် ရှာရန်… ဥပမာ KMDP6001DA':'Search IC number… e.g. KMDP6001DA',
-'IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ KMDP6001DA, power ic, backlight':'Search IC number / category… e.g. KMDP6001DA, power ic, backlight',
+'IC နံပါတ် / အမျိုးအစား ရှာရန်… ဥပမာ MT6631N, wifi, ovp, မှန်မကွဲ':'Search IC number / category… e.g. MT6631N, wifi, ovp, tempered glass',
+'IC နံပါတ် / မှန်မကွဲ ရှာရန်':'Search IC number / tempered glass',
+'Tempered Glass / မှန်မကွဲ':'Tempered Glass','မှန်မကွဲ တူညီသော Model':'Same tempered-glass models',
+'မှန်မကွဲ (Tempered Glass)':'Tempered glass','Model အသေးစိတ်':'Model details',
+'မှန်မကွဲ စာရင်း ကူးယူရန်':'Copy tempered-glass list',
+'WiFi IC တူညီသော Model များ':'Models with the same WiFi IC',
+'Network IC တူညီသော Model များ':'Models with the same Network IC',
+'OVP IC တူညီသော Model များ':'Models with the same OVP IC',
+'မှန်မကွဲ တူညီသော Model များ':'Models with the same tempered glass',
+'ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။':'No linked other model found — check against the tempered-glass list above.',
+'WiFi / Network / OVP IC · မှန်မကွဲ တူညီသော Model များ ရှာနိုင်ခြင်း':'Search WiFi / Network / OVP ICs and same tempered-glass models',
 'IC အမျိုးအစား ရွေးရန်':'Choose IC category','IC အားလုံး':'All ICs','နောက်ထပ် IC များ ကြည့်ရန်':'Show more ICs',
 'Network RF IC သာ':'Network RF IC only','Baseband / Modem IC သာ':'Baseband / Modem IC only',
 'Backlight / Display IC သာ':'Backlight / Display IC only','Audio IC သာ':'Audio IC only','OVP IC သာ':'OVP IC only',
@@ -6075,7 +6423,7 @@ var D={
 'အပိုင်းအားလုံးမှာ ရှာရန်':'Search all fields','Model အမည်သာ':'Model name only','Model Code သာ':'Model code only',
 'Chipset သာ':'Chipset only','CPU IC သာ':'CPU IC only','eMMC / UFS သာ':'eMMC / UFS only','Power IC သာ':'Power IC only',
 'Charging IC သာ':'Charging IC only','Stencil သာ':'Stencil only','Test Point / ISP သာ':'Test Point / ISP only',
-'မှန်မကွဲ တူညီသော Model သာ':'Same-display models only','WiFi / BT IC သာ':'WiFi / BT IC only','RAM / Storage သာ':'RAM / Storage only',
+'မှန်မကွဲ တူညီသော Model သာ':'Same tempered-glass models only','WiFi / BT IC သာ':'WiFi / BT IC only','RAM / Storage သာ':'RAM / Storage only',
 'ကူးယူရန်':'Copy','အကျဉ်းချုပ် အားလုံး ကူးယူရန်':'Copy full summary','အစားထိုး Memory IC ကြည့်ရန်':'View substitute memory ICs',
 'ဒီ CPU သုံးတဲ့ Model များ':'Models using this CPU','ဒီ eMMC/UFS သုံးတဲ့ Model များ':'Models using this eMMC/UFS',
 'IC နံပါတ် ကူးယူရန်':'Copy IC number','သုံးတဲ့ Model များ':'Models using it','ဖျက်ရန်':'Delete',
@@ -6135,7 +6483,17 @@ var PAT=[
  [/^နောက်ထပ် ([\d]+) လုံး ကြည့်ရန် \(ကျန် ([\d]+) လုံး\)$/,'Show $1 more ICs ($2 remaining)'],
  [/^Show ([\d]+) more ICs \(([\d]+) remaining\)$/,'နောက်ထပ် $1 လုံး ကြည့်ရန် (ကျန် $2 လုံး)'],
  [/^သုံးထားသော Model ([\d]+) မျိုး — (.*)$/,'Used in $1 models — $2'],
- [/^Used in ([\d]+) models — (.*)$/,'သုံးထားသော Model $1 မျိုး — $2'],];
+ [/^Used in ([\d]+) models — (.*)$/,'သုံးထားသော Model $1 မျိုး — $2'],
+ [/^မှန်မကွဲ Model ([\d]+) မျိုးထဲက ([\d]+) မျိုး တွေ့ပါတယ် · အခု ([\d]+) မျိုး ပြထားပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်$/,'$2 of $1 tempered-glass models found · showing $3 now — tap a model for details'],
+ [/^([\d]+) of ([\d]+) tempered-glass models found · showing ([\d]+) now — tap a model for details$/,'မှန်မကွဲ Model $2 မျိုးထဲက $1 မျိုး တွေ့ပါတယ် · အခု $3 မျိုး ပြထားပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်'],
+ [/^မှန်မကွဲ Model ([\d]+) မျိုးထဲက ([\d]+) မျိုး တွေ့ပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်$/,'$2 of $1 tempered-glass models found — tap a model for details'],
+ [/^([\d]+) of ([\d]+) tempered-glass models found — tap a model for details$/,'မှန်မကွဲ Model $2 မျိုးထဲက $1 မျိုး တွေ့ပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်'],
+ [/^ · အခု ([\d]+) မျိုး ပြထားပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်$/,' · showing $1 now — tap a model for details'],
+ [/^ · showing ([\d]+) now — tap a model for details$/,' · အခု $1 မျိုး ပြထားပါတယ် — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်'],
+ [/^ — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်$/,' — tap a model for details'],
+ [/^ — tap a model for details$/,' — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်'],
+ [/^အခမဲ့ ကျန် ([၀-၉\d]+) ကြိမ် — IC နံပါတ် ဒါမှမဟုတ် အမျိုးအစား \(wifi, network, ovp, မှန်မကွဲ\) ရိုက်ရှာပါ။ အမျိုးအစား ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။$/,'$1 free searches left — type an IC number or category (wifi, network, ovp, tempered glass). You can also pick a category.'],
+ [/^([၀-၉\d]+) free searches left — type an IC number or category \(wifi, network, ovp, tempered glass\)\. You can also pick a category\.$/,'အခမဲ့ ကျန် $1 ကြိမ် — IC နံပါတ် ဒါမှမဟုတ် အမျိုးအစား (wifi, network, ovp, မှန်မကွဲ) ရိုက်ရှာပါ။ အမျိုးအစား ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။'],];
 function tr(s,toEn){
   var map=toEn?D:R, t=s.trim();
   if(map[t]) return s.replace(t,map[t]);
