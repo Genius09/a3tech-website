@@ -1153,6 +1153,18 @@
   .icf-detail-actions button.soft{background:rgba(249,115,22,.14);color:#c2410c}
   @media (prefers-color-scheme: dark){ .icf-detail-actions button.soft{color:#fdba74} }
   .icf-row .v{display:flex;align-items:flex-start;gap:9px;justify-content:space-between}
+  .icf-row-main{flex:1;min-width:0}
+  .icf-xref{margin-top:9px;border-top:1px dashed var(--line);padding-top:9px}
+  .icf-xref-note{background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.45);border-radius:13px;padding:12px 14px;margin:0 0 14px;line-height:1.7;font-size:14.5px}
+  .icf-xref-note .warn{display:block;margin-top:5px;color:#c2410c;font-weight:700}
+  @media (prefers-color-scheme: dark){ .icf-xref-note .warn{color:#fdba74} }
+  .icf-xref h5{margin:0 0 7px;font-size:13.5px;line-height:1.6;color:#c2410c}
+  @media (prefers-color-scheme: dark){ .icf-xref h5{color:#fdba74} }
+  .icf-xref .none{font-size:13px;color:var(--muted)}
+  .icf-xref-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .icf-xref-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:40px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:"Archivo","Noto Sans Myanmar",sans-serif;overflow-wrap:anywhere;text-align:left}
+  .icf-xref-chips button:hover{border-color:#ea580c;color:#c2410c}
+  .icf-xref-chips button.more{border-color:rgba(249,115,22,.55);color:#c2410c;background:rgba(249,115,22,.1)}
   .icf-row .v .icf-copy-btn{margin-top:0;flex:none}
   .msg-actions button{
     border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:13.5px;
@@ -4530,9 +4542,74 @@ function icfFirstCode(value){
   if(codes.length) return codes[0];
   return String(value||'').split(/[\/+,()]/)[0].trim();
 }
+
+// ---- IC cross-reference: same IC number in other models ----
+// Every IC field in the data is covered (Power/PMIC, Charging, Network RF,
+// WiFi/BT, Display/Backlight, Audio, OVP, CPU, eMMC/UFS, Baseband/Modem,
+// plus Chipset and CPU Stencil); the field list is derived from the data
+// header so a future IC field is picked up automatically.
+var icfXrefSeen={};
+function icfIsXrefField(name){
+  return /(^|_)IC(_|$)/.test(name||'')||name==='Chipset'||name==='CPU_Stencil_Code';
+}
+var ICF_XREF_STOP={TBC:1,NA:1,NONE:1,UNKNOWN:1,INTEGRATED:1,MODEM:1,BGA:1,UFS:1,EMMC:1,
+  LPDDR:1,LPDDR3:1,LPDDR4:1,LPDDR4X:1,LPDDR5:1,SDR:1,DDR:1,GB:1,ISP:1,TEST:1,POINT:1};
+function icfIcCodes(value){
+  var s=String(value||'').trim();
+  if(!s||/^(tbc|n\/?a|none|unknown|-|—)$/i.test(s)) return [];
+  // Drop parenthetical descriptors such as "(BGA 254 uMCP)" / "(UFS 3.1)".
+  s=s.replace(/\([^)]*\)/g,' ');
+  var out=[],seen={};
+  // Compound values: "MT6366W / MT6368P", "A+B", "A, B", "A & B", "A or B".
+  s.split(/[\/+,;&|]|\bor\b/i).forEach(function(part){
+    var hits=part.match(/[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*/g)||[];
+    hits.forEach(function(h){
+      var code=h.replace(/_/g,'-'),compact=icfCompact(code);
+      if(compact.length<3||!/[0-9]/.test(code)||!/[A-Za-z]/.test(code)) return;
+      if(ICF_XREF_STOP[compact.toUpperCase()]) return;
+      if(/^(BGA|UFS|EMMC|LPDDR|DDR)[0-9]/.test(compact.toUpperCase())) return;
+      if(seen[compact]) return;
+      seen[compact]=1;out.push(code);
+    });
+  });
+  return out;
+}
+function icfXrefModels(fieldIdx,code,selfIdx){
+  var want=icfCompact(code),out=[];
+  for(var k=0;k<M.length;k++){
+    if(k===selfIdx) continue;
+    var codes=icfIcCodes(M[k][fieldIdx]);
+    for(var c=0;c<codes.length;c++){
+      if(icfCompact(codes[c])===want){out.push(k);break;}
+    }
+  }
+  return out;
+}
+function icfXrefHtml(fieldIdx,value,selfIdx){
+  var codes=icfIcCodes(value);
+  if(!codes.length) return '';
+  var blocks=codes.map(function(code){
+    var others=icfXrefModels(fieldIdx,code,selfIdx);
+    var head='<h5>'+esc(code)+' — <span>နံပတ်တူ သုံးထားသော တခြား Model</span> ('+others.length+')</h5>';
+    if(!others.length) return '<div class="icf-xref">'+head+
+      '<div class="none">ဒီနံပတ်တူ သုံးထားတဲ့ တခြား Model မတွေ့ပါ။</div></div>';
+    var chips=others.slice(0,12).map(function(k){
+      var m=M[k];
+      return '<button type="button" data-icf-xref-model="'+k+'" data-icf-xref-code="'+esc(code)+
+        '" aria-label="'+esc(icfName(m))+'"><span>'+esc(m[0])+'</span> '+esc(m[2])+
+        (m[3]?' <span>('+esc(m[3].split('/')[0].trim())+')</span>':'')+'</button>';
+    }).join('');
+    if(others.length>12) chips+='<button type="button" class="more" data-icf-xref-more="'+fieldIdx+
+      '" data-icf-xref-code="'+esc(code)+'"><span>နောက်ထပ်</span> '+(others.length-12)+
+      ' <span>မျိုး အားလုံး ကြည့်ရန်</span></button>';
+    return '<div class="icf-xref">'+head+'<div class="icf-xref-chips">'+chips+'</div></div>';
+  }).join('');
+  return blocks;
+}
 function showModel(i){
   if(!flushPendingSearch()) return;
   var r=M[i];
+  icfXrefSeen[i]=true;
   icfRecents=[i].concat(icfRecents.filter(function(x){return x!==i;})).slice(0,8);
   renderRecents();
   $('icfDTitle').textContent=r[2];
@@ -4560,38 +4637,45 @@ function showModel(i){
     '<div class="icf-sum-grid">'+sumItems+'</div>'+
     '<div class="icf-detail-actions">'+actions+'</div></div>';
   html+='<h3 style="margin:4px 0 8px">အသေးစိတ် အားလုံး</h3>';
+  html+='<div class="icf-xref-note"><span>နံပတ်တူ IC ကို ဒီ model တွေမှာ အသုံးပြုထားပြီး အစားထိုး သုံးလို့ရပါတယ်</span>'+
+    '<span class="warn">သတိ — အစားမထိုးခင် board number / board revision နဲ့ IC marking အတိအကျ တူမတူ အရင် စစ်ဆေးပါ။ Model တူပေမယ့် board revision ကွဲရင် IC ကွဲနိုင်ပါတယ်။</span></div>';
   html+=F.map(function(f,j){
-    return r[j]?'<div class="icf-row"><div class="k">'+esc(LBL[f]||f)+'</div>'+
-      '<div class="v"><span>'+esc(r[j])+'</span>'+copyBtn(r[j])+'</div></div>':'';
+    if(!r[j]) return '';
+    var xref=icfIsXrefField(f)?icfXrefHtml(j,r[j],i):'';
+    return '<div class="icf-row"><div class="k">'+esc(LBL[f]||f)+'</div>'+
+      '<div><div class="v"><span>'+esc(r[j])+'</span>'+copyBtn(r[j])+'</div>'+xref+'</div></div>';
   }).join('');
-  var shown={};shown[i]=true;
-  [[16,'CPU တူညီသော Model များ'],[17,'eMMC / UFS တူညီသော Model များ']].forEach(function(sec){
-    var mine=tokens(r[sec[0]]),sim=[];
-    if(mine.length){
-      for(var k=0;k<M.length&&sim.length<20;k++){
-        if(shown[k]) continue;
-        var theirs=tokens(M[k][sec[0]]);
-        var shared=theirs.filter(function(t){return mine.indexOf(t)>=0;})[0];
-        if(shared){sim.push({k:k,shared:shared});shown[k]=true;}
-      }
-    }
-    if(sim.length){
-      html+='<h3 style="margin:20px 0 10px">'+esc(sec[1])+' ('+sim.length+')</h3>'+
-        sim.map(function(x){
-          var m=M[x.k];
-          return '<div class="icf-card" data-icfm="'+x.k+'" role="button" tabindex="0">'+
-            '<span class="icf-tag">'+esc(m[0])+'</span><b>'+esc(m[2])+'</b>'+
-            '<div class="icf-sub">တူညီသော IC: '+esc(x.shared)+'<br>CPU: '+esc(m[16])+
-            '<br>eMMC/UFS: '+esc(m[17])+'</div></div>';
-        }).join('');
-    }
-  });
   $('icfDBody').innerHTML=html;
   var detail=$('icfDetail');
   detail.classList.add('open');
   detail.setAttribute('aria-hidden','false');
   detail.scrollTop=0;
   bindModelCards($('icfDBody'));
+  $('icfDBody').querySelectorAll('[data-icf-xref-model]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var k=+btn.getAttribute('data-icf-xref-model');
+      cancelPendingSearch();
+      // A cross-reference jump to a new model counts as one free search;
+      // revisiting a model already opened in this session does not recount.
+      if(!icfXrefSeen[k]&&!consumeSearch('m|xref|'+k+'|'+icfNorm(btn.getAttribute('data-icf-xref-code')))) return;
+      showModel(k);
+    });
+  });
+  $('icfDBody').querySelectorAll('[data-icf-xref-more]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      cancelPendingSearch();
+      if(!consumeSearch('m|'+icfNorm(btn.getAttribute('data-icf-xref-code'))+'|'+btn.getAttribute('data-icf-xref-more')+'|')) return;
+      detail.classList.remove('open');
+      detail.setAttribute('aria-hidden','true');
+      icfShowTab('model');
+      icfBrandSel='';renderBrandChips();
+      icfFavOnly=false;$('icfFavToggle').setAttribute('aria-pressed','false');
+      $('icfField').value=btn.getAttribute('data-icf-xref-more');
+      $('icfQ').value=btn.getAttribute('data-icf-xref-code');
+      icfShown=60;renderModels();
+      $('icfWrap').scrollTop=0;
+    });
+  });
   $('icfDBody').querySelectorAll('[data-icf-copy]').forEach(function(btn){
     btn.addEventListener('click',function(){
       icfCopy(icfCopyTexts[+btn.getAttribute('data-icf-copy')],btn);
@@ -5818,6 +5902,11 @@ var D={
 'ရှာတဲ့ပစ္စည်း မတွေ့ပါဘူး။':'No products found.',
 'တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့':
 'Building 5 / Room 10, Zizawar Housing & Than Thu Mar Road, Ward 15 / Zizawar Road, Yangon',
+'နံပတ်တူ IC ကို ဒီ model တွေမှာ အသုံးပြုထားပြီး အစားထိုး သုံးလို့ရပါတယ်':'The same IC number is used in these models, so it can be used as a replacement',
+'သတိ — အစားမထိုးခင် board number / board revision နဲ့ IC marking အတိအကျ တူမတူ အရင် စစ်ဆေးပါ။ Model တူပေမယ့် board revision ကွဲရင် IC ကွဲနိုင်ပါတယ်။':'Caution — before replacing, check the board number / board revision and exact IC marking match. The same model can use a different IC on a different board revision.',
+'နံပတ်တူ သုံးထားသော တခြား Model':'Other models using the same number',
+'ဒီနံပတ်တူ သုံးထားတဲ့ တခြား Model မတွေ့ပါ။':'No other model using this same number was found.',
+'နောက်ထပ်':'Show','မျိုး အားလုံး ကြည့်ရန်':'more models',
 'A³ TECHNOLOGY ပင်မစာမျက်နှာ':'A³ TECHNOLOGY home'
 };
 var R={}; Object.keys(D).forEach(function(k){ if(!(D[k] in R)) R[D[k]]=k; });
