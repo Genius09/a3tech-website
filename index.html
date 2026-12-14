@@ -4,6 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<!-- A3-PWA: iPhone/iPad installable web app (Add to Home Screen) -->
+<meta name="theme-color" content="#0f2f58" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="AAA TECH" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/jpeg;base64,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" />
+
 <link rel="icon" href="data:image/jpeg;base64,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" />
 <title>A³ TECHNOLOGY — ဖုန်း ရောင်း/ပြင်နှင့် ဆက်စပ်ပစ္စည်းများ</title>
 <meta name="description" content="A³ TECHNOLOGY — စမတ်ဖုန်း အသစ်နှင့် second အရောင်း၊ ပြင်ဆင်ရေး၊ ဖုန်းဆက်စပ်ပစ္စည်းများနှင့် technician များအတွက် Technician Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာနိုင်သော IC Finder။ တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့။ ဆက်သွယ်ရန် 09420203446, 09261654778, 09669292623" />
@@ -1672,6 +1682,46 @@
     .hs-phone{margin:14px 0 0;font-size:27px}
   }
 </style>
+<!-- A3-RESPONSIVE: auto-adapt to phone/tablet/desktop screens -->
+<style>
+html,body{overflow-x:clip;max-width:100%}
+img,video,svg{max-width:100%}
+.hs-search input,.hero-search input{min-width:0}
+@media(max-width:820px){
+  input,select,textarea{font-size:16px}
+  .icf-chips button,.quick-chips button,.hs-chips button,.icf-tabs button,.a3-lang button{min-height:44px}
+  .a3-upd{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .a3-upd-x{width:44px;height:44px}
+  .nav{gap:8px}
+}
+@media(max-width:620px){
+  .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-card .body{padding:14px}
+  .dl-card{padding:22px 18px}
+  .icf-price-list li{flex-wrap:wrap}
+}
+@media(max-width:380px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .logo-mark{width:38px;height:38px}
+  .logo-text b{font-size:15px}
+  .a3-lang button{padding:6px 7px}
+  .home-simple .hero-search button{padding:12px 16px}
+  .hs-search button{padding-left:14px;padding-right:14px}
+  .a3-ios-steps{grid-template-columns:1fr}
+}
+@media(max-width:340px){
+  .product-grid{grid-template-columns:1fr}
+  .a3x-wallet-pill{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .bottom-nav a{min-height:48px}
+  .home-simple{padding-top:10px}
+  .hs-btn{min-height:60px}
+  .hs-logo{width:48px;height:48px}
+  .a3-upd-card{max-height:94dvh}
+  .a3-upd{max-height:70dvh;overflow:auto}
+}
+</style>
 </head>
 <body>
 
@@ -1798,11 +1848,34 @@
   <section id="download">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Android App</span>
+        <span class="kicker">Android App · iPhone</span>
         <h2>App Download လုပ်ရန်</h2>
         <p>ဖုန်းထဲမှာ App ထည့်ထားရင် ပစ္စည်းဈေးနှုန်းနဲ့ IC အချက်အလက်တွေကို အချိန်မရွေး အလွယ်တကူ ကြည့်နိုင်ပါတယ်။ အောက်က ခလုတ်ကို နှိပ်ပြီး download လုပ်လိုက်ပါ။</p>
       </div>
-      <div class="dl-grid">
+      <!-- A3-PWA iPhone install guide -->
+<style>
+.a3-ios-card{background:linear-gradient(135deg,#0f2f58,#12314c);color:#f2f6ff;border-radius:var(--radius,20px);box-shadow:var(--shadow);padding:26px;margin-bottom:22px}
+.a3-ios-card h3{margin:0 0 8px;font-size:21px}
+.a3-ios-card p{margin:0 0 12px;color:#c3d2e8}
+.a3-ios-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;padding:0;list-style:none;counter-reset:a3ios}
+.a3-ios-steps li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;min-height:48px}
+.a3-ios-steps b{display:block;color:#ffb020;margin-bottom:4px}
+.a3-ios-en{font-size:14px;color:#a9bcd6!important}
+.a3-ios-card.is-ios{outline:3px solid #ffb020}
+@media(max-width:640px){.a3-ios-steps{grid-template-columns:1fr 1fr}.a3-ios-card{padding:20px 16px}}
+</style>
+<div class="a3-ios-card" id="a3IosCard">
+  <h3>🍎 iPhone / iPad မှာ App လို သုံးရန်</h3>
+  <p>iPhone အတွက် App Store ကနေ ဒေါင်းစရာ မလိုပါဘူး။ ဒီ Website ကိုပဲ Home Screen မှာ ထည့်ထားရင် AAA TECH App လို ဖွင့်သုံးနိုင်ပါတယ် — IC Finder၊ ရှာဖွေမှုနဲ့ Promotion အကုန် အတူတူပါပဲ။</p>
+  <ol class="a3-ios-steps">
+    <li><b>အဆင့် ၁</b>Safari နဲ့ ဒီ Website ကို ဖွင့်ပါ</li>
+    <li><b>အဆင့် ၂</b>အောက်က Share ခလုတ် (⬆️) ကို နှိပ်ပါ</li>
+    <li><b>အဆင့် ၃</b>“Add to Home Screen” ကို ရွေးပါ</li>
+    <li><b>အဆင့် ၄</b>“Add” ကို နှိပ်ပါ — ပြီးပါပြီ ✓</li>
+  </ol>
+  <p class="a3-ios-en">iPhone / iPad: open this site in Safari → Share → Add to Home Screen → Add. Then open AAA TECH from the Home Screen icon, just like an app.</p>
+</div>
+<div class="dl-grid">
         <div class="dl-card">
           <span class="dl-who">Customer များအတွက် — အခမဲ့</span>
           <h3><span class="latin">A3tech App</span></h3>
@@ -1818,7 +1891,7 @@
           <a class="btn btn-icf" data-a3-dl="icfinder" href="https://github.com/Genius09/a3tech-website/releases/download/V3.3/A3-IC-Finder-v1.11.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3 IC Finder Download</a>
         </div>
       </div>
-      <p class="dl-note"><b>Install လုပ်နည်း —</b> Download ပြီးရင် ဖိုင်ကို နှိပ်ပြီး <b>Install</b> ကို ရွေးပါ။ ဖုန်းက “Install unknown apps” ခွင့်ပြုချက် တောင်းလာရင် <b>Allow</b> ကို နှိပ်ပေးပါ။ ဒီ App နှစ်ခုက <b>Android ဖုန်းများအတွက်သာ</b> ဖြစ်ပါတယ်။</p>
+      <p class="dl-note"><b>Install လုပ်နည်း —</b> Download ပြီးရင် ဖိုင်ကို နှိပ်ပြီး <b>Install</b> ကို ရွေးပါ။ ဖုန်းက “Install unknown apps” ခွင့်ပြုချက် တောင်းလာရင် <b>Allow</b> ကို နှိပ်ပေးပါ။ ဒီ APK နှစ်ခုက <b>Android ဖုန်းများအတွက်သာ</b> ဖြစ်ပါတယ်။ <b>iPhone / iPad</b> သုံးသူများက အပေါ်က လမ်းညွှန်အတိုင်း Home Screen မှာ ထည့်ပြီး App လို သုံးနိုင်ပါတယ်။</p>
     </div>
   </section>
 
@@ -6889,6 +6962,27 @@ function load(){
     xhr.send();}}
 window.A3AppUpdate={baseline:BASE,parseFeed:parseFeed,newerApps:newerApps,handle:handle};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+})();
+</script>
+<!-- A3-PWA: iOS detection + service worker registration -->
+<script>
+(function(){'use strict';
+var ua=navigator.userAgent||'';
+var isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(isIOS){
+  var card=document.getElementById('a3IosCard');
+  if(card){card.classList.add('is-ios');
+    var grid=document.querySelector('#download .dl-grid');
+    if(grid&&card.parentNode)card.parentNode.insertBefore(card,grid);}
+  document.querySelectorAll('#download .dl-card a[href$=".apk"],#download .dl-card a[data-a3-dl]').forEach(function(a){
+    if(!/Android/.test(a.textContent))a.textContent=a.textContent.trim()+' (Android အတွက်သာ)';
+  });
+}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io$/.test(location.hostname)){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+  });
+}
 })();
 </script>
 </body>
