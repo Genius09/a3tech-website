@@ -7888,6 +7888,58 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 </script>
 
 
+<!-- A3Tech announcement ticker / subtitle bar -->
+<style>
+.a3tick{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#0b1e4b,#123a8f);color:#fff;font-size:12px;line-height:1.4;padding:6px 10px;box-sizing:border-box}
+.a3tick .a3tick-badge{flex:0 0 auto;background:#f5c542;color:#0b1e4b;font-weight:800;font-size:10px;border-radius:999px;padding:2px 8px}
+.a3tick .a3tick-view{flex:1 1 auto;overflow:hidden;white-space:nowrap;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.a3tick .a3tick-track{display:inline-block;white-space:nowrap;animation:a3tickmove 36s linear infinite;will-change:transform}
+.a3tick.paused .a3tick-track{animation-play-state:paused}
+.a3tick .a3tick-track span{margin-right:44px}
+.a3tick .a3tick-x{flex:0 0 auto;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:26px;height:26px;font-size:14px;line-height:1;cursor:pointer}
+@keyframes a3tickmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.a3tick .a3tick-track{animation:none}}
+</style>
+<script>
+(function(){
+ try{if(sessionStorage.getItem('a3tickClosed')==='1')return}catch(e){}
+ var DEF=['🎉 IC Finder — 3 လ ဝယ်ရင် 3 လ အခမဲ့ (Buy 3 Get 3 Free)',
+ '🔑 CapCut Pro Private — 10,500 Ks · 28 ရက် · 2 Devices',
+ '🎨 Figma Pro Edu Premium — 28,000 Ks / 3 လ',
+ '💻 Zoom Pro — 100P 19,000 Ks / 1 လ',
+ '💳 ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ',
+ '📞 ဆက်သွယ်ရန် 09669292623 · Telegram/Viber @athreetech',
+ '🔧 ဖုန်းပြင်ဆင်မှု အခြေအနေကို Tracking Code နဲ့ စစ်နိုင်ပါတယ်'];
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ var bar=document.createElement('div');bar.className='a3tick';bar.setAttribute('role','marquee');
+ function render(items){
+  var clean=(items||[]).map(function(x){return String(x||'').trim()}).filter(Boolean).slice(0,12);
+  if(!clean.length)clean=DEF;
+  var half=clean.map(function(t){return '<span>'+esc(t)+'</span>'}).join('');
+  bar.innerHTML='<span class="a3tick-badge">📣 ကြေညာချက်</span>'
+   +'<div class="a3tick-view"><div class="a3tick-track">'+half+half+'</div></div>'
+   +'<button class="a3tick-x" aria-label="ပိတ်ရန်">×</button>';
+  var track=bar.querySelector('.a3tick-track');
+  track.style.animationDuration=Math.max(24,clean.join(' ').length/4)+'s';
+ }
+ render(DEF);
+ bar.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('.a3tick-x')){
+   bar.remove();try{sessionStorage.setItem('a3tickClosed','1')}catch(err){}return;}
+  bar.classList.toggle('paused');
+ });
+ function init(){document.body.insertBefore(bar,document.body.firstChild);
+  try{var url='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='+encodeURIComponent("select A,B where A='tickerText'");
+   fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(text){
+    var m=String(text||'').match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
+    var data=JSON.parse(m?m[1]:text),rows=(data.table&&data.table.rows)||[],fresh='';
+    rows.forEach(function(r){var c=r&&r.c;if(c&&c[0]&&c[0].v==='tickerText'&&c[1]&&c[1].v!=null)fresh=String(c[1].v)});
+    if(fresh.trim())render(fresh.split(/\s*\|\s*|\n+/));
+   }).catch(function(){});}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 
 </html>
