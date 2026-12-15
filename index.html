@@ -7804,6 +7804,78 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
   });
 })();
 </script>
+
+<!-- A3 Ad Slots v1: ကြော်ငြာ / Ad space (feed row adBanners) -->
+<style>
+.a3ad{max-width:980px;margin:14px auto;padding:0 14px;box-sizing:border-box}
+.a3ad-card{position:relative;display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0b1e4b,#123a8f 55%,#0e7c86);color:#fff;border-radius:16px;padding:14px 44px 14px 16px;text-decoration:none;box-shadow:0 6px 20px rgba(11,30,75,.25);overflow:hidden}
+.a3ad-card img{width:72px;height:72px;object-fit:cover;border-radius:12px;flex:0 0 auto;background:#fff2}
+.a3ad-tag{position:absolute;top:8px;left:12px;font-size:10px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px}
+.a3ad-title{font-weight:800;font-size:17px;line-height:1.35;margin-top:14px}
+.a3ad-sub{font-size:13px;opacity:.92;line-height:1.45}
+.a3ad-cta{margin-top:6px;display:inline-block;background:#f5c542;color:#0b1e4b;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+.a3ad-x{position:absolute;top:6px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff2b;color:#fff;font-size:18px;cursor:pointer}
+.a3ad-dots{text-align:center;margin-top:6px}.a3ad-dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b9c4dd;margin:0 3px}.a3ad-dots i.on{background:#123a8f}
+.a3ad-with{max-width:980px;margin:14px auto;padding:0 14px;box-sizing:border-box}
+.a3ad-with a{display:block;text-align:center;border:2px dashed #123a8f55;color:#123a8f;background:#f5c54222;border-radius:16px;padding:14px;text-decoration:none;font-weight:700;line-height:1.6}
+@media(max-width:560px){.a3ad-card img{width:56px;height:56px}.a3ad-title{font-size:15px}}
+</style>
+<script>
+(function(){
+ var DEF=[
+  {title:'A3 IC Finder — 850+ Models',sub:'CPU / eMMC / UFS / Power IC ရှာရန် · 7 ရက် Free Trial',link:'https://genius09.github.io/a3tech-website/',img:'',cta:'အခုစမ်းရန်'},
+  {title:'Digital License ရပါပြီ',sub:'CapCut Pro 10,500 Ks · Figma Pro Edu 28,000 Ks · Zoom Pro',link:'#digital-license',img:'',cta:'ကြည့်ရန်'},
+  {title:'A3 Website & App Builder',sub:'ကိုယ်ပိုင်ဆိုင် Website/App ကို 7 ရက် Free Trial နဲ့ စတင်ပါ',link:'https://a3-website-app-builder.a3techmm.workers.dev/',img:'',cta:'Free Trial'}];
+ var ads=DEF.slice(),slots=[];
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function snoozed(){try{return Date.now()<+(localStorage.getItem('a3AdSnooze')||0)}catch(e){return false}}
+ function active(a){var t=new Date().toISOString().slice(0,10);
+  if(a.active===false)return false;
+  if(a.from&&t<a.from)return false; if(a.to&&t>a.to)return false;
+  return !!(a.title||a.img)}
+ function render(){
+  var list=ads.filter(active); if(!list.length)list=DEF;
+  slots.forEach(function(slot,si){
+   if(snoozed()){slot.style.display='none';return} slot.style.display='';
+   var i=(slot._i||0)%list.length,a=list[i];
+   var link=/^(https:\/\/|#|\/)/.test(a.link||'')?a.link:'https://t.me/athreetech';
+   slot.innerHTML='<a class="a3ad-card" href="'+esc(link)+'" target="_blank" rel="noopener">'
+    +(a.img&&/^https:\/\//.test(a.img)?'<img src="'+esc(a.img)+'" alt="">':'')
+    +'<span class="a3ad-tag">ကြော်ငြာ · Ad</span><span><span class="a3ad-title">'+esc(a.title||'')+'</span>'
+    +'<span class="a3ad-sub" style="display:block">'+esc(a.sub||'')+'</span>'
+    +'<span class="a3ad-cta">'+esc(a.cta||'ကြည့်ရန်')+' ›</span></span></a>'
+    +'<button class="a3ad-x" aria-label="Close ad">×</button>'
+    +(list.length>1?'<div class="a3ad-dots">'+list.map(function(_,d){return '<i class="'+(d===i?'on':'')+'"></i>'}).join('')+'</div>':'');
+   slot.querySelector('.a3ad-x').onclick=function(ev){ev.preventDefault();ev.stopPropagation();
+    try{localStorage.setItem('a3AdSnooze',String(Date.now()+86400000))}catch(e){}
+    slots.forEach(function(s){s.style.display='none'})};
+  });}
+ function slotAfter(el){if(!el)return;var d=document.createElement('div');d.className='a3ad';d._i=slots.length;
+  el.parentNode.insertBefore(d,el.nextSibling);slots.push(d)}
+ function slotBefore(el){if(!el)return;var d=document.createElement('div');d.className='a3ad';d._i=slots.length;
+  el.parentNode.insertBefore(d,el);slots.push(d)}
+ function init(){
+  slotAfter(document.querySelector('.hero-search-wrap')||document.querySelector('.a3home-main'));
+  slotBefore(document.getElementById('catalog'));
+  slotBefore(document.getElementById('digital-license'));
+  var lic=document.getElementById('digital-license')||document.getElementById('catalog');
+  if(lic){var w=document.createElement('div');w.className='a3ad-with';
+   w.innerHTML='<a href="https://t.me/athreetech" target="_blank" rel="noopener">📣 ဒီနေရာမှာ ကြော်ငြာထည့်ချင်ပါသလား?<br><small>Advertise with us — Telegram @athreetech · 09669292623</small></a>';
+   lic.parentNode.insertBefore(w,lic.nextSibling);}
+  render();
+  setInterval(function(){slots.forEach(function(s){s._i=(s._i||0)+1});render()},6000);
+  try{var url='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='
+    +encodeURIComponent("select A,B where A='adBanners'");
+   fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(text){
+    var m=String(text||'').match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
+    var data=JSON.parse(m?m[1]:text),rows=(data.table&&data.table.rows)||[],fresh='';
+    rows.forEach(function(r){var c=r&&r.c;if(c&&c[0]&&c[0].v==='adBanners'&&c[1]&&c[1].v!=null)fresh=String(c[1].v)});
+    if(fresh){var arr=JSON.parse(fresh);if(Array.isArray(arr)&&arr.filter(active).length){ads=arr;render()}}
+   }).catch(function(){});}catch(e){}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 
 </html>
