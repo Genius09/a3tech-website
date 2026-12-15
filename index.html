@@ -1281,24 +1281,24 @@
     font-family:inherit;min-height:38px;
   }
 
-  /* ---------- A3 account hub: orders / top up / profile / news / 2FA ---------- */
+  /* ---------- A3 account hub: orders / digital license / profile / news / 2FA ---------- */
   :root{ --a3-navy:#071426; --a3-navy2:#0b2140; --a3-gold:#38bdf8; --a3-gold2:#7dd3fc; --a3-cream:#e8f3fd; }
   body{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .a3x-wallet-pill{
+  .a3x-license-pill{
     order:3;flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;
     background:var(--a3-navy);color:var(--a3-cream);border:1px solid var(--a3-gold);
     border-radius:999px;padding:8px 15px;min-height:44px;font-weight:800;font-size:14.5px;
     font-family:"Archivo","Noto Sans Myanmar",sans-serif;white-space:nowrap;
   }
-  .a3x-wallet-pill svg{width:18px;height:18px;color:var(--a3-gold2)}
-  .a3x-wallet-pill:hover{filter:brightness(1.25)}
+  .a3x-license-pill svg{width:18px;height:18px;color:var(--a3-gold2)}
+  .a3x-license-pill:hover{filter:brightness(1.25)}
   .nav-links{order:2}
   @media (max-width:820px){
-    .a3x-wallet-pill{order:1;margin-left:auto;padding:7px 12px;font-size:13.5px}
+    .a3x-license-pill{order:1;margin-left:auto;padding:7px 12px;font-size:13.5px}
     .burger{order:2;margin-left:8px}
     body{padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   }
-  @media (max-width:430px){ .logo-text small{display:none} .a3x-wallet-pill{padding:7px 10px} }
+  @media (max-width:430px){ .logo-text small{display:none} .a3x-license-pill{padding:7px 10px} }
 
   .a3x-panel{
     background:linear-gradient(160deg,var(--a3-navy2),var(--a3-navy) 62%);
@@ -1402,58 +1402,6 @@
   .a3x-orders-foot .total{font-weight:800;color:#fff}
   .a3x-orders-foot .total span{color:var(--a3-gold2);font-family:"Archivo","Noto Sans Myanmar",sans-serif}
 
-  /* top up */
-  .a3x-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 24px;padding:0;list-style:none}
-  @media (max-width:640px){ .a3x-steps{grid-template-columns:repeat(2,1fr);gap:14px} }
-  .a3x-steps li{text-align:center;color:#c3d2e8;font-size:14px;font-weight:700;padding:0 6px;position:relative}
-  .a3x-steps .n{
-    width:42px;height:42px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;
-    border:2px solid rgba(255,255,255,.3);color:#c3d2e8;font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;
-    background:var(--a3-navy);position:relative;z-index:1;
-  }
-  .a3x-steps li:first-child .n{border-color:var(--a3-gold);color:var(--a3-gold2);box-shadow:0 0 0 5px rgba(56,189,248,.18)}
-  .a3x-wallet-card{
-    background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.55);border-radius:20px;
-    padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-bottom:20px;
-  }
-  .a3x-wallet-card .bal{font-family:"Archivo",sans-serif;font-size:32px;font-weight:800;color:var(--a3-gold2);line-height:1.3}
-  .a3x-wallet-card small{color:#c3d2e8;display:block;font-size:13.5px;max-width:34em}
-  .a3x-methods{display:grid;gap:12px}
-  .a3x-method{
-    display:flex;align-items:center;gap:16px;width:100%;text-align:left;cursor:pointer;font:inherit;
-    background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.18);border-radius:18px;
-    padding:17px 19px;color:var(--a3-cream);min-height:76px;
-  }
-  .a3x-method:hover{border-color:var(--a3-gold)}
-  .a3x-method[aria-pressed="true"]{border-color:var(--a3-gold);background:rgba(56,189,248,.12);box-shadow:0 0 0 1px var(--a3-gold) inset}
-  .a3x-method .badge{
-    flex:none;width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
-    font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;line-height:1.25;text-align:center;padding:4px;
-  }
-  .badge-mmqr{background:#f7b731;color:#3a2a05}
-  .badge-kpay{background:#0057b8;color:#fff}
-  .badge-aya{background:#c8102e;color:#fff}
-  .badge-cb{background:#1d6fd1;color:#fff}
-  .a3x-method b{display:block;color:#fff;font-size:17.5px;line-height:1.5}
-  .a3x-method small{color:#a9bcd6;font-size:13.5px;display:block}
-  .a3x-method .chev{margin-left:auto;color:var(--a3-gold2);font-size:22px;flex:none}
-  .a3x-tag{
-    display:inline-block;background:var(--a3-gold);color:#04263b;font-size:11.5px;font-weight:800;
-    border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:2px;font-family:"Archivo",sans-serif;
-  }
-  .a3x-topup-detail{margin-top:20px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:24px}
-  .a3x-topup-detail h3{margin:0 0 10px;color:#fff;font-size:19px}
-  .a3x-topup-detail p,.a3x-topup-detail li{color:#c3d2e8;font-size:15px}
-  .a3x-topup-detail ol{margin:0 0 6px;padding-left:22px;display:grid;gap:8px}
-  .a3x-qr-row{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin:16px 0}
-  .a3x-qr-row img{width:200px;max-width:70vw;border-radius:16px;background:#fff;padding:8px}
-  .a3x-verify{
-    background:rgba(200,16,46,.16);border:1.5px solid rgba(255,130,130,.65);border-radius:14px;
-    padding:13px 16px;color:#ffd9d9;font-weight:700;font-size:15px;margin:14px 0;
-  }
-  .a3x-verify b{color:#fff}
-  .a3x-topup-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-
   /* news */
   .a3x-news-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:18px}
   .a3x-news-head .dot{width:11px;height:11px;border-radius:50%;background:var(--a3-gold);flex:none}
@@ -1506,7 +1454,7 @@
   .a3x-2fa-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
   .a3x-2fa-err{text-align:center;color:#ffb4a2;font-size:14.5px;min-height:1.6em;margin-top:8px}
 
-  /* bottom nav (Shop / Orders / Top Up / Profile) */
+  /* bottom nav (Shop / Orders / License / Profile) */
   .bottom-nav{
     position:fixed;z-index:70;display:grid;grid-template-columns:repeat(4,1fr);
     left:50%;transform:translateX(-50%);bottom:14px;width:min(580px,calc(100% - 24px));
@@ -1726,7 +1674,7 @@ img,video,svg{max-width:100%}
 }
 @media(max-width:340px){
   .product-grid{grid-template-columns:1fr}
-  .a3x-wallet-pill{display:none}
+  .a3x-license-pill{display:none}
 }
 @media(max-height:500px) and (orientation:landscape){
   .bottom-nav a{min-height:48px}
@@ -1818,15 +1766,12 @@ img,video,svg{max-width:100%}
     </button>
     <nav class="nav-links" id="navLinks">
       <a href="#catalog">ပစ္စည်းကြည့်ရန်</a>
-      <a href="#topup">ငွေဖြည့် / ဝန်ဆောင်မှု</a>
+      <a href="#digital-license">🔑 Digital License</a>
       <a href="#icfinder" data-icf-open>Technician IC Finder</a>
       <a href="#contact">ဆက်သွယ်ရန်</a>
       <a class="nav-cta" href="tel:+959669292623">09669292623</a>
     </nav>
-    <a class="a3x-wallet-pill" href="#topup" aria-label="Wallet လက်ကျန် 0 MMK — Top Up ငွေဖြည့်ရန်">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
-      0 MMK
-    </a>
+    <a class="a3x-license-pill" href="#digital-license" aria-label="Digital License များ ကြည့်ရန်">🔑 Digital License</a>
   </div>
 </header>
 
@@ -2162,6 +2107,7 @@ img,video,svg{max-width:100%}
             </div>
           </article>
         </div>
+        <p><b>💳 ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။</b></p>
         <p class="a3-order-note" id="a3DigiNote" aria-live="polite" style="color:var(--muted)"></p>
       </div>
     </div>
@@ -2574,6 +2520,7 @@ img,video,svg{max-width:100%}
               <ol>
                 <li>ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်းကို ဆိုင်မှာ အရင် အတည်ပြုပေးပါ။</li>
                 <li>AYA Pay app မှာ ဒီ QR ကို scan ဖတ်ပြီး လက်ခံသူအမည် <b>AAA(A3)</b> ဖြစ်မဖြစ် စစ်ပြီးမှ ငွေချေပေးပါ။</li>
+                <li><b>ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။</b></li>
                 <li>ငွေချေပြီးရင် screenshot ကို Telegram / Viber <span class="num">09669292623</span> သို့ ပို့ပေးပါ။</li>
               </ol>
               <div class="pay-actions">
@@ -2654,19 +2601,14 @@ img,video,svg{max-width:100%}
       <div class="a3x-panel">
         <span class="a3x-kicker">My Account</span>
         <h2>ကျွန်ုပ်၏ Account</h2>
-        <p class="a3x-lead">အော်ဒါမှတ်တမ်း၊ Wallet လက်ကျန်နဲ့ ဆိုင်ဝန်ဆောင်မှုတွေကို ဒီနေရာကနေ ကြည့်နိုင်ပါတယ်။</p>
+        <p class="a3x-lead">အော်ဒါမှတ်တမ်း၊ Digital License နဲ့ ဆိုင်ဝန်ဆောင်မှုတွေကို ဒီနေရာကနေ ကြည့်နိုင်ပါတယ်။</p>
         <div class="a3x-cards">
           <a class="a3x-card" href="#orders">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12a1 1 0 0 1 1 1v19l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg></span>
             <b>Order History</b>
             <small>အော်ဒါ မှတ်တမ်း · ပြေစာ · အာမခံ</small>
           </a>
-          <a class="a3x-card" href="#topup">
-            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
-            <b>Wallet</b>
-            <span class="bal">0 MMK</span>
-            <small>Top Up ဖြင့် ငွေဖြည့်ရန် နှိပ်ပါ</small>
-          </a>
+          <a class="a3x-card" href="#digital-license"><span class="ic" aria-hidden="true" style="font-size:26px">🔑</span><b>Digital License</b><small>Zoom · VPN · Canva · Netflix · Spotify · CapCut · Windows · Office</small></a>
           <a class="a3x-card" href="#profile">
             <span class="a3x-avatar" aria-hidden="true">A3</span>
             <b>My Profile</b>
@@ -2782,68 +2724,6 @@ img,video,svg{max-width:100%}
     </div>
   </section>
 
-  <!-- TOP UP / WALLET -->
-  <section id="topup">
-    <div class="wrap">
-      <div class="a3x-panel">
-        <span class="a3x-kicker">Top Up</span>
-        <h2>Wallet ငွေဖြည့်ရန် — Top Up</h2>
-        <p class="a3x-lead">ငွေလွှဲနည်း ရွေးပြီး လွှဲပြီးရင် ပြေစာ screenshot ကို ဆိုင်ကို ပို့ပေးပါ။ ဆိုင်က စစ်ဆေးပြီး အတည်ပြုပေးပါမယ်။</p>
-        <ol class="a3x-steps" aria-label="ငွေဖြည့်ရန် အဆင့်များ">
-          <li><span class="n">1</span>ငွေလွှဲနည်း ရွေးပါ</li>
-          <li><span class="n">2</span>ငွေ လွှဲပါ</li>
-          <li><span class="n">3</span>ပြေစာ Screenshot ပို့ပါ</li>
-          <li><span class="n">4</span>ဆိုင် စစ်ဆေးအတည်ပြုပါမယ်</li>
-        </ol>
-        <div class="a3x-wallet-card">
-          <div>
-            <small>Wallet လက်ကျန်</small>
-            <span class="bal">0 MMK</span>
-          </div>
-          <small>မှတ်ချက် — ဒီ Website မှာ ငွေလွှဲပြီးတာနဲ့ လက်ကျန် <b>အလိုအလျောက် မတိုးပါ</b> (backend မရှိသေးပါ)။ ငွေလွှဲပြီးရင် screenshot ကို Telegram / Viber <b>09669292623</b> သို့ ပို့ပေးပါ၊ ဆိုင်က စစ်ဆေးပြီး အတည်ပြုပေးပါမယ်။</small>
-        </div>
-        <div class="a3x-methods" role="group" aria-label="ငွေလွှဲနည်း ရွေးရန်">
-          <button class="a3x-method" type="button" data-a3x-method="mmqr" aria-pressed="true">
-            <span class="badge badge-mmqr">MMQR</span>
-            <span><b>MMQR<span class="a3x-tag">အကြံပြုပါသည်</span></b><small>KBZPay · Wave · AYA Pay · CB Pay — QR scan ဖတ်ပြီး လွှဲနိုင်ပါတယ်</small></span>
-            <span class="chev" aria-hidden="true">›</span>
-          </button>
-          <button class="a3x-method" type="button" data-a3x-method="kpay" aria-pressed="false">
-            <span class="badge badge-kpay">KBZ Pay</span>
-            <span><b>KPay (KBZPay)</b><small>ဆိုင်က စစ်ဆေးပြီး အတည်ပြုပေးပါမယ်</small></span>
-            <span class="chev" aria-hidden="true">›</span>
-          </button>
-          <button class="a3x-method" type="button" data-a3x-method="aya" aria-pressed="false">
-            <span class="badge badge-aya">AYA Pay</span>
-            <span><b>AYA Pay</b><small>MMQR QR ဖြင့် တိုက်ရိုက် လွှဲနိုင်ပါတယ်</small></span>
-            <span class="chev" aria-hidden="true">›</span>
-          </button>
-          <button class="a3x-method" type="button" data-a3x-method="cb" aria-pressed="false">
-            <span class="badge badge-cb">CB Pay</span>
-            <span><b>CB Pay</b><small>ဆိုင်က စစ်ဆေးပြီး အတည်ပြုပေးပါမယ်</small></span>
-            <span class="chev" aria-hidden="true">›</span>
-          </button>
-        </div>
-        <div class="a3x-topup-detail" id="a3xTopupDetail" aria-live="polite"></div>
-        <div class="a3x-form" style="margin-top:20px">
-          <div class="a3x-field">
-            <label for="a3xTopAmount">ဖြည့်မည့် ပမာဏ (ကျပ်)</label>
-            <input id="a3xTopAmount" type="number" inputmode="numeric" min="0" step="any" placeholder="ဥပမာ — 10000" />
-          </div>
-          <div class="a3x-field wide">
-            <label for="a3xTopName">သင့်အမည် / ဖုန်းနံပါတ်</label>
-            <input id="a3xTopName" type="text" placeholder="ဥပမာ — ကိုအောင် · 09xxxxxxxxx" />
-          </div>
-        </div>
-        <div class="a3x-topup-acts">
-          <a class="a3x-btn" id="a3xTopSend" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram ဖြင့် ဆိုင်ကို အကြောင်းကြားရန်</a>
-          <a class="a3x-btn soft" href="viber://add?number=959669292623">Viber — 09669292623</a>
-          <a class="a3x-btn soft" href="tel:+959669292623">ဖုန်းဆက်ရန် — 09669292623</a>
-        </div>
-        <p class="a3x-note">ငွေလွှဲပြီးရင် <b>ပြေစာ screenshot</b> ကို Telegram / Viber <b>09669292623</b> သို့ ပို့ပေးပါ။ ဆိုင်က စစ်ဆေးပြီးမှ အတည်ပြုပေးပါမယ် — screenshot မပို့ရင် ငွေဖြည့်မှု အတည်မဖြစ်နိုင်ပါ။</p>
-      </div>
-    </div>
-  </section>
 
   <!-- NEWS / UPDATES -->
   <section id="news">
@@ -2864,8 +2744,8 @@ img,video,svg{max-width:100%}
         <div class="a3x-news-list" id="a3xNewsList">
           <article class="a3x-news-item" data-kind="new">
             <div class="meta"><span class="kind kind-new">အသစ် · NEW</span><time datetime="2026-12-13">၁၃ ဒီဇင်ဘာ ၂၀၂၆</time></div>
-            <h3>Orders / Top Up / Profile နဲ့ 2FA Tool အသစ် ထည့်ပေးထားပါတယ်</h3>
-            <p>Website နဲ့ App မှာ အော်ဒါမှတ်တမ်း၊ Wallet Top Up၊ သတင်းအပိုင်းနဲ့ 2FA code tool တွေ အသစ် ပါလာပါပြီ။ အောက်ခြေ မီနူးကနေ Shop / Orders / Top Up / Profile ကို အလွယ်တကူ သွားနိုင်ပါတယ်။</p>
+            <h3>Orders / Digital License / Profile နဲ့ 2FA Tool အသစ် ထည့်ပေးထားပါတယ်</h3>
+            <p>Website နဲ့ App မှာ အော်ဒါမှတ်တမ်း၊ Digital License၊ သတင်းအပိုင်းနဲ့ 2FA code tool တွေ အသစ် ပါလာပါပြီ။ အောက်ခြေ မီနူးကနေ Shop / Orders / License / Profile ကို အလွယ်တကူ သွားနိုင်ပါတယ်။</p>
           </article>
           <article class="a3x-news-item" data-kind="new">
             <div class="meta"><span class="kind kind-new">အသစ် · NEW</span><time datetime="2026-12-13">၁၃ ဒီဇင်ဘာ ၂၀၂၆</time></div>
@@ -2880,7 +2760,7 @@ img,video,svg{max-width:100%}
           <article class="a3x-news-item" data-kind="note">
             <div class="meta"><span class="kind kind-note">ကြေညာချက်</span><time datetime="2026-12-12">၁၂ ဒီဇင်ဘာ ၂၀၂၆</time></div>
             <h3>AYA Pay (MMQR) ဖြင့် ငွေချေနိုင်ပါတယ်</h3>
-            <p>ပစ္စည်းဖိုးကို AYA Pay MMQR ဖြင့် ချေနိုင်ပါတယ်။ QR scan ဖတ်ပြီးရင် လက်ခံသူအမည် <b>AAA(A3)</b> ဖြစ်မဖြစ် စစ်ပြီးမှ ငွေချေပေးပါ၊ ပြီးရင် screenshot ကို Telegram / Viber 09669292623 သို့ ပို့ပေးပါ။ <a href="#topup">Top Up အပိုင်းမှာ ကြည့်ရန်</a></p>
+            <p>ပစ္စည်းဖိုးကို AYA Pay MMQR ဖြင့် ချေနိုင်ပါတယ်။ QR scan ဖတ်ပြီးရင် လက်ခံသူအမည် <b>AAA(A3)</b> ဖြစ်မဖြစ် စစ်ပြီးမှ ငွေချေပေးပါ၊ ပြီးရင် screenshot ကို Telegram / Viber 09669292623 သို့ ပို့ပေးပါ။ <a href="#payment">ငွေပေးချေရန် အပိုင်းမှာ ကြည့်ရန်</a></p>
           </article>
           <article class="a3x-news-item" data-kind="new">
             <div class="meta"><span class="kind kind-new">အသစ် · NEW</span><time datetime="2026-12-12">၁၂ ဒီဇင်ဘာ ၂၀၂၆</time></div>
@@ -2947,10 +2827,7 @@ img,video,svg{max-width:100%}
     Orders
     <span class="bn-badge" id="a3xOrdBadge" aria-hidden="true"></span>
   </a>
-  <a href="#topup" data-a3x-nav="topup">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M12 9v6M9 12h6"/></svg>
-    Top Up
-  </a>
+  <a href="#digital-license" data-a3x-nav="digital-license"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m15 5 3 3"/></svg>License</a>
   <a href="#profile" data-a3x-nav="profile">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
     Profile
@@ -3990,7 +3867,7 @@ img,video,svg{max-width:100%}
     if (/ပြန်လဲ|ပြန်အမ်း|return|refund/.test(t)) return 'ဝယ်ပြီးပစ္စည်းကို ပြန်လဲခြင်း / ပြန်အမ်းခြင်း မရပါဘူး။ မဝယ်ခင် ပစ္စည်းအမျိုးအစားနဲ့ ဈေးနှုန်းကို သေချာစစ်ဆေးပေးပါ။';
     if (/paid|unpaid/.test(t)) return 'Paid လို့ ရေးထားရင် အခွန်ဆောင်ပြီးသား ဖုန်းဖြစ်ပြီး၊ Unpaid လို့ ရေးထားရင် အခွန်မဆောင်ရသေးတဲ့ ဖုန်းဖြစ်ပါတယ်။ Paid ဖုန်းတွေမှာ Paid Lifetime Warranty ပါဝင်ပါတယ်။ မှာယူခင် ကိုယ်ရွေးတဲ့ အမျိုးအစားကို သေချာကြည့်ပေးပါ။';
     if (/အာမခံ|warranty/.test(t)) return 'Second-hand ဖုန်းတွေထဲက Paid ဖုန်းတွေမှာ Paid Lifetime Warranty ပါဝင်ပါတယ်။ အသေးစိတ်အခြေအနေကို မဝယ်ခင် ဆိုင်မှာ မေးမြန်းစစ်ဆေးနိုင်ပါတယ်။';
-    if (/kbzpay|aya|ငွေပေး|ငွေချေ|payment|qr/.test(t)) return 'KBZPay နဲ့ AYA Pay (MMQR) ဖြင့် ပေးချေနိုင်ပါတယ်။ AYA Pay QR ကို ဆက်သွယ်ရန် အပိုင်းက “ငွေပေးချေရန်” မှာ ကြည့်နိုင်ပါတယ် — လက်ခံသူအမည် AAA(A3) ဖြစ်မဖြစ် စစ်ပြီးမှ ငွေချေပေးပါ။ မှာယူမှုအတည်ပြုပြီးမှ ငွေပေးချေပြီး screenshot ကို Telegram / Viber 09669292623 သို့ ပို့ပေးပါ။';
+    if (/kbzpay|aya|ငွေပေး|ငွေချေ|payment|qr/.test(t)) return 'KBZPay နဲ့ AYA Pay (MMQR) ဖြင့် ပေးချေနိုင်ပါတယ်။ AYA Pay QR ကို ဆက်သွယ်ရန် အပိုင်းက “ငွေပေးချေရန်” မှာ ကြည့်နိုင်ပါတယ် — လက်ခံသူအမည် AAA(A3) ဖြစ်မဖြစ် စစ်ပြီးမှ ငွေချေပေးပါ။ ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။ မှာယူမှုအတည်ပြုပြီးမှ ငွေပေးချေပြီး screenshot ကို Telegram / Viber 09669292623 သို့ ပို့ပေးပါ။';
     if (/မှာယူ|မှာချင်|order/.test(t)) return 'လိုချင်တဲ့ပစ္စည်းနဲ့ အမျိုးအစားခွဲကို ရွေးပြီး Telegram / Viber (09669292623) ဒါမှမဟုတ် ဖုန်း 09669292623 ကနေ မှာယူနိုင်ပါတယ်။ မမှာခင် ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါ။';
     if (/ပြင်ဆင်|ပြင်ချင်|repair|မှန်ကွဲ|battery/.test(t)) return 'ဖုန်းပြင်ဆင်တဲ့ ဝန်ဆောင်မှု ရှိပါတယ်။ မှန်ကွဲ၊ battery၊ အားသွင်းပေါက်၊ speaker / mic / camera နဲ့ software ပြဿနာတွေ စစ်ဆေးပြင်ဆင်ပေးပါတယ်။ မပြင်ခင် ပြဿနာနဲ့ ကုန်ကျစရိတ်ကို ရှင်းပြပြီး သဘောတူမှ စတင်ပါမယ်။ ဖုန်း model နဲ့ ပြဿနာကို ပြောပြပေးပါ။';
     if (/ဆက်သွယ်|ဖုန်းနံပါတ်|telegram|viber|facebook|tiktok/.test(t)) return 'ဆက်သွယ်ရန် —\nဖုန်း: 09420203446, 09261654778, 09669292623\nTelegram: @athreetech (09669292623)\nViber: 09669292623\nFacebook နဲ့ TikTok (@aaa.mobile.techno) မှာလည်း ကြည့်နိုင်ပါတယ်။';
@@ -6439,7 +6316,7 @@ function initAi(){
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){ if (en.isIntersecting) setActive(en.target.id); });
     }, { rootMargin: '-38% 0px -52% 0px' });
-    ['catalog','orders','topup','profile'].forEach(function(id){
+    ['catalog','orders','digital-license','profile'].forEach(function(id){
       var el = $(id); if (el) io.observe(el);
     });
   }
@@ -6457,7 +6334,7 @@ function initAi(){
       ordTotal = $('a3xOrdTotal'), ordSendAll = $('a3xOrdSendAll'), badge = $('a3xOrdBadge');
 
   function orderText(o){
-    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။'];
+    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။','ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။'];
     if (o.custName) lines.push('အမည် — ' + o.custName);
     if (o.custPhone) lines.push('ဖုန်း — ' + o.custPhone);
     lines.push('ပစ္စည်း — ' + o.name, 'အရေအတွက် — ' + o.qty);
@@ -6494,7 +6371,7 @@ function initAi(){
     if (ordTotal) ordTotal.textContent = fmt(total) + ' ကျပ်';
     if (badge) { badge.textContent = orders.length; badge.classList.toggle('show', has); }
     if (ordSendAll) {
-      var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။'];
+      var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။','ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။'];
       orders.forEach(function(o, i){
         lines.push((i + 1) + '. ' + o.name + ' × ' + o.qty + (o.price > 0 ? ' — ' + fmt(o.price * o.qty) + ' ကျပ်' : ''));
       });
@@ -6554,74 +6431,6 @@ function initAi(){
     },
     text: orderText
   };
-
-  /* ---------- top up ---------- */
-  var detail = $('a3xTopupDetail');
-  var ayaImg = $('ayaQrImg');
-  var qrSrc = ayaImg ? ayaImg.getAttribute('src') : '';
-  var verifyHtml = '<div class="a3x-verify">သတိပြုရန် — QR scan ဖတ်ပြီးရင် လက်ခံသူအမည် <b>AAA(A3)</b> ဖြစ်မဖြစ် သေချာ စစ်ပြီးမှ ငွေလွှဲပေးပါ။ အမည် မတူရင် မလွှဲပါနဲ့၊ ဆိုင်ကို အရင် ဆက်သွယ်ပေးပါ။</div>';
-  var afterHtml = '<ol>' +
-    '<li>ဖြည့်မည့် ပမာဏကို ထည့်ပြီး ငွေလွှဲပေးပါ။</li>' +
-    '<li>လွှဲပြီးရင် <b>ပြေစာ screenshot</b> ကို Telegram / Viber <b>09669292623</b> သို့ ပို့ပေးပါ။</li>' +
-    '<li>ဆိုင်က စစ်ဆေးပြီး အတည်ပြုပေးပါမယ်။ လက်ကျန် အလိုအလျောက် မတိုးပါ။</li></ol>';
-  var methods = {
-    mmqr: {
-      title: 'MMQR ဖြင့် ငွေဖြည့်ရန်',
-      body: '<p>KBZPay · Wave · AYA Pay · CB Pay — ကိုယ့်မှာ ရှိတဲ့ app နဲ့ ဒီ QR ကို scan ဖတ်ပြီး လွှဲနိုင်ပါတယ်။</p>' +
-        (qrSrc ? '<div class="a3x-qr-row"><img src="' + esc(qrSrc) + '" alt="A3 Tech AYA Pay MMQR — လက်ခံသူ AAA(A3)" /></div>' : '') +
-        verifyHtml + afterHtml
-    },
-    aya: {
-      title: 'AYA Pay ဖြင့် ငွေဖြည့်ရန်',
-      body: '<p>AYA Pay app မှာ ဒီ MMQR QR ကို scan ဖတ်ပြီး လွှဲနိုင်ပါတယ်။</p>' +
-        (qrSrc ? '<div class="a3x-qr-row"><img src="' + esc(qrSrc) + '" alt="A3 Tech AYA Pay MMQR — လက်ခံသူ AAA(A3)" /></div>' : '') +
-        verifyHtml + afterHtml
-    },
-    kpay: {
-      title: 'KPay (KBZPay) ဖြင့် ငွေဖြည့်ရန်',
-      body: '<p>KBZPay ဖြင့် လွှဲချင်ရင် အပေါ်က <b>MMQR</b> QR ကို KBZPay app နဲ့ scan ဖတ်ပြီး တိုက်ရိုက် လွှဲနိုင်ပါတယ်။</p>' +
-        verifyHtml + afterHtml +
-        '<p>နံပါတ်နဲ့ လွှဲချင်ရင် ဆိုင်ကို Telegram / Viber <b>09669292623</b> မှာ အရင် မေးပေးပါ — မှားလွှဲမိရင် ပြန်ရဖို့ ခက်ပါတယ်။</p>'
-    },
-    cb: {
-      title: 'CB Pay ဖြင့် ငွေဖြည့်ရန်',
-      body: '<p>CB Pay ဖြင့် လွှဲချင်ရင် အပေါ်က <b>MMQR</b> QR ကို CB Pay app နဲ့ scan ဖတ်ပြီး တိုက်ရိုက် လွှဲနိုင်ပါတယ်။</p>' +
-        verifyHtml + afterHtml +
-        '<p>နံပါတ်နဲ့ လွှဲချင်ရင် ဆိုင်ကို Telegram / Viber <b>09669292623</b> မှာ အရင် မေးပေးပါ — မှားလွှဲမိရင် ပြန်ရဖို့ ခက်ပါတယ်။</p>'
-    }
-  };
-  var currentMethod = 'mmqr';
-  var methodNames = { mmqr: 'MMQR', kpay: 'KPay (KBZPay)', aya: 'AYA Pay', cb: 'CB Pay' };
-  function showMethod(key){
-    currentMethod = key;
-    document.querySelectorAll('[data-a3x-method]').forEach(function(b){
-      b.setAttribute('aria-pressed', b.getAttribute('data-a3x-method') === key ? 'true' : 'false');
-    });
-    if (detail && methods[key]) {
-      detail.innerHTML = '<h3>' + esc(methods[key].title) + '</h3>' + methods[key].body;
-    }
-    updateTopSend();
-  }
-  document.querySelectorAll('[data-a3x-method]').forEach(function(b){
-    b.addEventListener('click', function(){ showMethod(b.getAttribute('data-a3x-method')); });
-  });
-  function updateTopSend(){
-    var link = $('a3xTopSend');
-    if (!link) return;
-    var amount = parseFloat(($('a3xTopAmount') || {}).value);
-    var who = (($('a3xTopName') || {}).value || '').trim();
-    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ Wallet Top Up ငွေဖြည့်ချင်ပါတယ်။',
-      'ငွေလွှဲနည်း — ' + methodNames[currentMethod]];
-    if (isFinite(amount) && amount > 0) lines.push('ပမာဏ — ' + fmt(amount) + ' ကျပ်');
-    if (who) lines.push('အမည် / ဖုန်း — ' + who);
-    lines.push('ငွေလွှဲပြီးရင် ပြေစာ screenshot ပို့ပေးပါမယ်။ စစ်ဆေး အတည်ပြုပေးပါ။');
-    link.href = tgLink(lines.join('\n'));
-  }
-  ['a3xTopAmount', 'a3xTopName'].forEach(function(id){
-    var el = $(id);
-    if (el) el.addEventListener('input', updateTopSend);
-  });
-  showMethod('mmqr');
 
   /* ---------- news filter ---------- */
   var newsItems = document.querySelectorAll('#a3xNewsList .a3x-news-item');
@@ -6797,7 +6606,6 @@ function initAi(){
     <div class="a3-menu-head"><b>နောက်ထပ်</b><button type="button" id="a3MenuClose">✕ ပိတ်ရန်</button></div>
     <nav class="a3-menu-links" aria-label="နောက်ထပ် မီနူး">
       <a href="#icfinder" data-icf-open>🔧 Technician IC Finder</a>
-      <a href="#topup">Wallet / Top Up ငွေဖြည့်ရန်</a>
       <a href="#orders">Orders — အော်ဒါ မှတ်တမ်း</a>
       <a href="#profile">Profile — ကျွန်ုပ်၏ Account</a>
       <a href="#problems">ဖုန်းပြင်ရန်</a>
@@ -6830,13 +6638,13 @@ function initAi(){
   var inq=document.getElementById('inquiry');
   if(inq){ var el=inq; while(el && el.parentNode && el.parentNode.tagName!=='MAIN'){ el=el.parentNode; } inquiryWrap=el; }
   var GROUPS={
-    catalog:['catalog'], services:['services','topup'], topup:['topup'],
+    catalog:['catalog'], services:['services'],
     contact:['contact'], payment:['contact'], inquiry:['contact'],
     problems:['problems','process'], process:['problems','process'],
     'repair-tracking':['repair-tracking'],
     'zoom-pro':['services'], 'digital-license':['services']
   };
-  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ဆက်သွယ်ရန်',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',topup:'Wallet / Top Up',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ'};
+  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ဆက်သွယ်ရန်',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ'};
   function closeMenu(){ menu.hidden=true; }
   function show(id,push){
     var target=id?document.getElementById(id):null;
@@ -6938,8 +6746,7 @@ function initAi(){
   var A3_INDEX=[
     {t:'ဝန်ဆောင်မှု',label:'ဖုန်းပြင်ရန်',sub:'မှန်ကွဲ · Battery · အားသွင်းမရ',go:'problems',kw:'repair ပြင် မှန်ကွဲ battery အားသွင်း ရေဝင် software'},
     {t:'ဝန်ဆောင်မှု',label:'Zoom Pro License',sub:'ဈေးနှုန်းနှင့် ဝယ်ယူရန်',go:'zoom-pro',kw:'zoom pro license meeting'},
-    {t:'ဝန်ဆောင်မှု',label:'Wallet / Top Up ငွေဖြည့်ရန်',sub:'MMQR · KPay · AYA Pay · CB Pay',go:'topup',kw:'topup top up wallet ငွေဖြည့် mmqr kpay aya cb'},
-    {t:'ဝန်ဆောင်မှု',label:'ငွေပေးချေရန် — QR',sub:'AYA Pay MMQR',go:'payment',kw:'payment qr ငွေချေ ငွေပေး aya pay mmqr'},
+        {t:'ဝန်ဆောင်မှု',label:'ငွေပေးချေရန် — QR',sub:'AYA Pay MMQR',go:'payment',kw:'payment qr ငွေချေ ငွေပေး aya pay mmqr'},
     {t:'ဝန်ဆောင်မှု',label:'App Download လုပ်ရန်',sub:'A3tech App · IC Finder App',go:'download',kw:'app download apk ဒေါင်း'},
     {t:'ဝန်ဆောင်မှု',label:'AI ကို ဈေးနှုန်း မေးရန်',sub:'မြန်မာလို မေးနိုင်ပါတယ်',go:'assistant',kw:'ai မေး စျေး ဈေး'},
     {t:'ဝန်ဆောင်မှု',label:'ဆက်သွယ်ရန်',sub:'09669292623 · Telegram · Viber',go:'contact',kw:'contact ဆက်သွယ် ဖုန်း telegram viber လိပ်စာ'},
@@ -7032,11 +6839,11 @@ var KEY='a3-lang';
 var lang='my'; try{ lang=localStorage.getItem(KEY)==='en'?'en':'my'; }catch(e){}
 var D={
 'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
-'ပစ္စည်းကြည့်ရန်':'Shop products','ငွေဖြည့် / ဝန်ဆောင်မှု':'Top Up / Services','ဆက်သွယ်ရန်':'Contact',
+'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact',
 'ရှာရန်':'Search','အားလုံး':'All','ဖုန်း':'Phones','နားကြပ်':'Earphones','ကြိုး':'Cables','ကားပစ္စည်း':'Car accessories',
 'နောက်ထပ် ☰':'More ☰','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
 'ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း':'Phones · Accessories · Prices','ဝန်ဆောင်မှု':'Services',
-'ဖုန်းပြင် · ငွေဖြည့် · Zoom Pro':'Repair · Top Up · Zoom Pro','ဖုန်း · Telegram · Viber':'Call · Telegram · Viber',
+'ဖုန်းပြင် · Digital License · Zoom Pro':'Repair · Digital License · Zoom Pro','ဖုန်း · Telegram · Viber':'Call · Telegram · Viber',
 'Technician များအတွက်':'For technicians','Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာရန်':'Create account · 50 free searches',
 'ဖုန်းဆက်ရန် နှိပ်ပါ':'Tap to call','ဆက်သွယ်ရန် နှိပ်ပါ':'Tap to contact','ဖုန်းဆက်ရန်':'Call now',
 'ပစ္စည်း ရှာရန် — BW29, နားကြပ်':'Search products — BW29, earphones',
@@ -7107,12 +6914,12 @@ var D={
 'Facebook စာမျက်နှာ ကြည့်ရန်':'View Facebook page','Telegram ဖြင့်ပို့ရန်':'Send via Telegram','Viber ဖြင့်ပို့ရန်':'Send via Viber',
 'Telegram ဖြင့် ပို့ရန်':'Send via Telegram','Viber ဖြင့် ပို့ရန်':'Send via Viber','မေးမြန်းစာ':'Enquiry',
 'ကျွန်ုပ်၏ Account':'My account','Order History — အော်ဒါ မှတ်တမ်း':'Order History',
-'Wallet ငွေဖြည့်ရန် — Top Up':'Wallet Top Up','သတင်း / ကြေညာချက်များ':'News / Announcements',
+'သတင်း / ကြေညာချက်များ':'News / Announcements',
 'ပစ္စည်း နှိုင်းယှဉ်ရန်':'Compare products','နှိုင်းယှဉ်ကြည့်ရန်':'Compare','ရှင်းရန်':'Clear',
 'အသုံးဝင် Tool များ':'Useful tools','စာသားကို ကူးယူရန်':'Copy text','OTP ယူမယ်':'Get OTP',
 'အော်ဒါ မှတ်တမ်းထဲ ထည့်ရန်':'Add to order history','မှတ်တမ်း အားလုံး ဖျက်ရန်':'Delete all records',
 'Code ကူးယူရန်':'Copy code','အသစ်':'New','ကြေညာချက်':'Announcement',
-'✕ ပိတ်ရန်':'✕ Close','နောက်ထပ် မီနူး':'More menu','Wallet / Top Up ငွေဖြည့်ရန်':'Wallet / Top Up',
+'✕ ပိတ်ရန်':'✕ Close','နောက်ထပ် မီနူး':'More menu',
 'Orders — အော်ဒါ မှတ်တမ်း':'Orders — history','Profile — ကျွန်ုပ်၏ Account':'Profile — my account',
 'ငွေပေးချေရန် — QR':'Payment — QR','AI ကို ဈေးနှုန်း မေးရန်':'Ask AI for prices',
 'ပစ္စည်း':'Products','ဝန်ဆောင်မှု / IC / FAQ':'Services / IC / FAQ','မကြာသေးမီ ရှာခဲ့သည်':'Recent searches',
@@ -7179,7 +6986,7 @@ var D={
 'Calculator နဲ့ AI မေးရန် — Paid လိုင်စင် ရှိသူသာ':'Calculator & Ask AI — paid licence only',
 'eMMC / CPU / UFS ဈေးနှုန်း — Paid လိုင်စင် ရှိသူသာ (အခမဲ့ မပြပါ)':'eMMC / CPU / UFS prices — paid licence only (hidden for free)',
 '🔒 AI မေးရန်၊ Calculator နဲ့ eMMC / CPU / UFS ဈေးနှုန်း —':'🔒 Ask AI, Calculator & eMMC / CPU / UFS prices —',
-'ငွေဖြည့်ရန်':'Top up','သတင်း':'News','ပစ္စည်းစာရင်း':'Product list','IC Finder အပိုင်း':'IC Finder section',
+'သတင်း':'News','ပစ္စည်းစာရင်း':'Product list','IC Finder အပိုင်း':'IC Finder section',
 'Zoom Pro License ဝန်ဆောင်မှု':'Zoom Pro License service','AYA Pay MMQR (ငွေပေးချေရန် အပိုင်း)':'AYA Pay MMQR (payment section)',
 'Telegram ဖြင့် Code တောင်းရန်':'Request code on Telegram','အော်ဒါအားလုံး Telegram ဖြင့် ဆိုင်ကို ပို့ရန်':'Send all orders to shop on Telegram',
 'Telegram ဖြင့် ဆိုင်ကို အကြောင်းကြားရန်':'Notify shop on Telegram','မေးမြန်းစာ ဆက်ဖြည့်ရန် ↓':'Continue enquiry ↓',
@@ -7780,7 +7587,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
     };
   }
   function orderMessage(o){
-    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။'];
+    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။','ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။'];
     if (o.custName) lines.push('အမည် — ' + o.custName);
     if (o.custPhone) lines.push('ဖုန်း — ' + o.custPhone);
     lines.push('ပစ္စည်း — ' + (o.name || '—'));
@@ -7883,7 +7690,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 
   /* ================= Digital services inquiry ================= */
   function digiMessage(name){
-    return 'မင်္ဂလာပါ AAA TECH ခင်ဗျာ။ ' + name + ' License မှာယူချင်ပါတယ်။\nPlan/သက်တမ်း: \nEmail/Account: \nအမည်: \nဖုန်း: \nငွေချေပြီး Slip ပို့ပေးပါမယ်။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိ အတည်ပြုပေးပါ။ (Password မပို့ပါနဲ့)';
+    return 'မင်္ဂလာပါ AAA TECH ခင်ဗျာ။ ' + name + ' License မှာယူချင်ပါတယ်။\nPlan/သက်တမ်း: \nEmail/Account: \nအမည်: \nဖုန်း: \nငွေချေပြီး Slip ပို့ပေးပါမယ်။ ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိ အတည်ပြုပေးပါ။ (Password မပို့ပါနဲ့)';
   }
   document.querySelectorAll('[data-a3-digi]').forEach(function(a){
     var name = a.getAttribute('data-a3-digi');
