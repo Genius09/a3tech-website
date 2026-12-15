@@ -7805,7 +7805,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 })();
 </script>
 
-<!-- A3 Ad Slots v1: ကြော်ငြာ / Ad space (feed row adBanners) -->
+<!-- A3 Ad Slots v3 Google-style: placements home/product/ic/order/repair/popup (feed adBanners) -->
 <style>
 .a3ad{max-width:980px;margin:14px auto;padding:0 14px;box-sizing:border-box}
 .a3ad-card{position:relative;display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#0b1e4b,#123a8f 55%,#0e7c86);color:#fff;border-radius:16px;padding:14px 44px 14px 16px;text-decoration:none;box-shadow:0 6px 20px rgba(11,30,75,.25);overflow:hidden}
@@ -7818,7 +7818,24 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 .a3ad-dots{text-align:center;margin-top:6px}.a3ad-dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#b9c4dd;margin:0 3px}.a3ad-dots i.on{background:#123a8f}
 .a3ad-with{max-width:980px;margin:14px auto;padding:0 14px;box-sizing:border-box}
 .a3ad-with a{display:block;text-align:center;border:2px dashed #123a8f55;color:#123a8f;background:#f5c54222;border-radius:16px;padding:14px;text-decoration:none;font-weight:700;line-height:1.6}
+.a3ad-pop{position:fixed;inset:0;z-index:10050;background:rgba(5,15,40,.55);display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.a3ad-pop .a3ad{width:100%;max-width:460px;margin:0;padding:0}
 @media(max-width:560px){.a3ad-card img{width:56px;height:56px}.a3ad-title{font-size:15px}}
+
+.a3ad-bottom{position:fixed;left:0;right:0;bottom:0;z-index:9990;background:#0b1e4bcc;backdrop-filter:blur(6px);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.a3ad-bottom .a3ad{margin:0 auto;padding:0;max-width:720px}
+.a3ad-bottom .a3ad-card{padding:8px 40px 8px 12px;border-radius:10px}
+.a3ad-bottom .a3ad-title{font-size:14px;margin-top:12px}
+.a3ad-bottom .a3ad-sub{display:none!important}
+.a3ad-native .a3ad-card{background:#fff;color:#14213d;border:1px solid #d7deee;box-shadow:0 2px 10px rgba(11,30,75,.08)}
+.a3ad-native .a3ad-cta{background:#123a8f;color:#fff}
+.a3ad-native .a3ad-x{background:#eef2fb;color:#123a8f}
+.a3ad-info{position:absolute;top:6px;right:44px;width:32px;height:32px;border:0;border-radius:50%;background:#ffffff2b;color:#fff;font-size:15px;cursor:pointer}
+.a3ad-native .a3ad-info{background:#eef2fb;color:#123a8f}
+.a3ad-why{font-size:12px;background:#fff8e1;color:#5b4a00;border-radius:10px;padding:8px 10px;margin-top:6px}
+.a3ad-reward{max-width:980px;margin:14px auto;padding:0 14px;box-sizing:border-box}
+.a3ad-reward div{border:2px dashed #0e7c8655;background:#0e7c8614;color:#0b3b40;border-radius:16px;padding:14px;text-align:center;font-weight:700;line-height:1.6}
+body{padding-bottom:76px}
 </style>
 <script>
 (function(){
@@ -7833,36 +7850,80 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
   if(a.active===false)return false;
   if(a.from&&t<a.from)return false; if(a.to&&t>a.to)return false;
   return !!(a.title||a.img)}
+ function forPlace(place){
+  var list=ads.filter(active).filter(function(a){
+   var p=a.placement; if(!p)return true;
+   if(Array.isArray(p))return p.indexOf(place)>=0||p.indexOf('all')>=0;
+   p=String(p).toLowerCase(); return p==='all'||p.split(/[,\s]+/).indexOf(place)>=0;});
+  return list.length?list:DEF;}
+ function cardHtml(a,list,i){
+  var link=/^(https:\/|#|\/)/.test(a.link||'')?a.link:'https://t.me/athreetech';
+  return '<a class="a3ad-card" href="'+esc(link)+'" target="_blank" rel="noopener">'
+   +(a.img&&/^https:\/\//.test(a.img)?'<img src="'+esc(a.img)+'" alt="">':'')
+   +'<span class="a3ad-tag">ကြော်ငြာ · Ad</span><span><span class="a3ad-title">'+esc(a.title||'')+'</span>'
+   +'<span class="a3ad-sub" style="display:block">'+esc(a.sub||'')+'</span>'
+   +'<span class="a3ad-cta">'+esc(a.cta||'ကြည့်ရန်')+' ›</span></span></a>'
+   +'<button class="a3ad-info" aria-label="Why this ad">ⓘ</button><button class="a3ad-x" aria-label="Close ad">×</button>'
+   +(list.length>1?'<div class="a3ad-dots">'+list.map(function(_,d){return '<i class="'+(d===i?'on':'')+'"></i>'}).join('')+'</div>':'');}
  function render(){
-  var list=ads.filter(active); if(!list.length)list=DEF;
-  slots.forEach(function(slot,si){
+  slots.forEach(function(slot){
    if(snoozed()){slot.style.display='none';return} slot.style.display='';
-   var i=(slot._i||0)%list.length,a=list[i];
-   var link=/^(https:\/\/|#|\/)/.test(a.link||'')?a.link:'https://t.me/athreetech';
-   slot.innerHTML='<a class="a3ad-card" href="'+esc(link)+'" target="_blank" rel="noopener">'
-    +(a.img&&/^https:\/\//.test(a.img)?'<img src="'+esc(a.img)+'" alt="">':'')
-    +'<span class="a3ad-tag">ကြော်ငြာ · Ad</span><span><span class="a3ad-title">'+esc(a.title||'')+'</span>'
-    +'<span class="a3ad-sub" style="display:block">'+esc(a.sub||'')+'</span>'
-    +'<span class="a3ad-cta">'+esc(a.cta||'ကြည့်ရန်')+' ›</span></span></a>'
-    +'<button class="a3ad-x" aria-label="Close ad">×</button>'
-    +(list.length>1?'<div class="a3ad-dots">'+list.map(function(_,d){return '<i class="'+(d===i?'on':'')+'"></i>'}).join('')+'</div>':'');
+   var list=forPlace(slot._place||'home');
+   var i=(slot._i||0)%list.length;
+   slot.innerHTML=cardHtml(list[i],list,i);
    slot.querySelector('.a3ad-x').onclick=function(ev){ev.preventDefault();ev.stopPropagation();
     try{localStorage.setItem('a3AdSnooze',String(Date.now()+86400000))}catch(e){}
     slots.forEach(function(s){s.style.display='none'})};
   });}
- function slotAfter(el){if(!el)return;var d=document.createElement('div');d.className='a3ad';d._i=slots.length;
-  el.parentNode.insertBefore(d,el.nextSibling);slots.push(d)}
- function slotBefore(el){if(!el)return;var d=document.createElement('div');d.className='a3ad';d._i=slots.length;
-  el.parentNode.insertBefore(d,el);slots.push(d)}
+ function mk(place){var d=document.createElement('div');d.className='a3ad'+((place==='product'||place==='ic')?' a3ad-native':'');d._place=place;d._i=slots.length;slots.push(d);return d}
+ function slotAfter(el,place){if(!el||!el.parentNode)return;el.parentNode.insertBefore(mk(place),el.nextSibling)}
+ function slotBefore(el,place){if(!el||!el.parentNode)return;el.parentNode.insertBefore(mk(place),el)}
+ function slotInside(el,place){if(!el)return;el.appendChild(mk(place))}
+ function popup(){
+  try{var today=new Date().toISOString().slice(0,10);
+   if(localStorage.getItem('a3AdPopupDay')===today||snoozed())return;
+   localStorage.setItem('a3AdPopupDay',today);}catch(e){return}
+  setTimeout(function(){
+   var list=forPlace('popup'),a=list[0]; if(!a)return;
+   var ov=document.createElement('div');ov.className='a3ad-pop';
+   var box=mk('popup');box.innerHTML=cardHtml(a,list,0);ov.appendChild(box);
+   document.body.appendChild(ov);
+   function close(){ov.remove()}
+   box.querySelector('.a3ad-x').onclick=function(ev){ev.preventDefault();ev.stopPropagation();close()};
+   ov.addEventListener('click',function(ev){if(ev.target===ov)close()});
+  },2500);}
+ document.addEventListener('click',function(ev){
+  var b=ev.target.closest?ev.target.closest('.a3ad-info'):null; if(!b)return;
+  ev.preventDefault();ev.stopPropagation();
+  var slot=b.closest('.a3ad'); if(!slot)return;
+  var old=slot.querySelector('.a3ad-why'); if(old){old.remove();return}
+  var w=document.createElement('div');w.className='a3ad-why';
+  w.textContent='Why this ad? · ဒီကြော်ငြာကို A3 Ad Manager က ပြထားတာပါ။ ကြော်ငြာထည့်ချင်ရင် Telegram @athreetech · 09669292623';
+  slot.appendChild(w);});
  function init(){
-  slotAfter(document.querySelector('.hero-search-wrap')||document.querySelector('.a3home-main'));
-  slotBefore(document.getElementById('catalog'));
-  slotBefore(document.getElementById('digital-license'));
+  slotAfter(document.querySelector('.hero-search-wrap')||document.querySelector('.a3home-main'),'home');
+  slotBefore(document.getElementById('catalog'),'home');
+  slotBefore(document.getElementById('digital-license'),'home');
+  /* new placements */
+  slotAfter(document.getElementById('productGrid'),'product');
+  slotAfter(document.getElementById('catalog'),'product');
+  slotAfter(document.getElementById('icfList'),'ic');
+  slotInside(document.getElementById('icfDetail'),'ic');
+  slotAfter(document.getElementById('orders'),'order');
+  slotAfter(document.getElementById('a3cuOrderCard'),'order');
+  slotAfter(document.getElementById('repair-tracking'),'repair');
+  slotAfter(document.getElementById('a3cuRepairCard'),'repair');
   var lic=document.getElementById('digital-license')||document.getElementById('catalog');
-  if(lic){var w=document.createElement('div');w.className='a3ad-with';
+  if(lic&&lic.parentNode){var w=document.createElement('div');w.className='a3ad-with';
    w.innerHTML='<a href="https://t.me/athreetech" target="_blank" rel="noopener">📣 ဒီနေရာမှာ ကြော်ငြာထည့်ချင်ပါသလား?<br><small>Advertise with us — Telegram @athreetech · 09669292623</small></a>';
    lic.parentNode.insertBefore(w,lic.nextSibling);}
-  render();
+  var bar=document.createElement('div');bar.className='a3ad-bottom';
+  bar.appendChild(mk('home'));document.body.appendChild(bar);
+  var rw=document.createElement('div');rw.className='a3ad-reward';
+  rw.innerHTML='<div>🎁 Rewarded Ad နေရာ (မကြာမီ)<br><small>Watch an ad, get a reward — ကြော်ငြာကြည့်ပြီး ဆုရမယ့်စနစ် ပြင်ဆင်နေပါတယ် · Ad</small></div>';
+  var lic2=document.getElementById('digital-license')||document.getElementById('orders');
+  if(lic2&&lic2.parentNode)lic2.parentNode.insertBefore(rw,lic2.nextSibling);
+  render(); popup();
   setInterval(function(){slots.forEach(function(s){s._i=(s._i||0)+1});render()},6000);
   try{var url='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='
     +encodeURIComponent("select A,B where A='adBanners'");
@@ -7876,6 +7937,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
 </body>
 
 </html>
