@@ -1961,14 +1961,14 @@ img,video,svg{max-width:100%}
           <span class="dl-who">Customer များအတွက် — အခမဲ့</span>
           <h3><span class="latin">A3tech App</span></h3>
           <p>ဆိုင်ရဲ့ ပစ္စည်း <b>278</b> မျိုး စာရင်းနဲ့ ဈေးနှုန်းကို ကြည့်နိုင်ပြီး မြန်မာလို AI ကိုလည်း မေးနိုင်ပါတယ်။ ဖုန်းအသစ် / second၊ ဆက်စပ်ပစ္စည်းနဲ့ ပြင်ဆင်ရေး အကြောင်း ဆိုင်ကို တိုက်ရိုက် ဆက်သွယ်နိုင်ပါတယ်။</p>
-          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 3.23</span></div>
+          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 3.24</span></div>
           <a class="btn btn-primary" data-a3-dl="a3tech" href="https://drive.usercontent.google.com/download?id=11XQovjY8w-WxXmHYvhzUUED8WZgGIriP&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3tech App Download</a>
         </div>
         <div class="dl-card icf">
           <span class="dl-who">ဖုန်းပြင်ဆရာ (Technician) များအတွက်</span>
           <h3><span class="latin">A3 IC Finder</span></h3>
-          <p>Model <b>806</b> မျိုးရဲ့ CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အချက်အလက်ကို ရှာကြည့်နိုင်ပါတယ်။ <b>၇ ရက် အခမဲ့</b> စမ်းသုံးခွင့် ပါဝင်ပါတယ်။</p>
-          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 1.29</span><span>၇ ရက် အခမဲ့ စမ်းသုံး</span></div>
+          <p>Model <b>827</b> မျိုးရဲ့ CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အချက်အလက်ကို ရှာကြည့်နိုင်ပါတယ်။ <b>၇ ရက် အခမဲ့</b> စမ်းသုံးခွင့် ပါဝင်ပါတယ်။</p>
+          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 1.30</span><span>၇ ရက် အခမဲ့ စမ်းသုံး</span></div>
           <a class="btn btn-icf" data-a3-dl="icfinder" href="https://drive.usercontent.google.com/download?id=1njb5YIjhSgPaaG2CRTLafKN1acRLvCDQ&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3 IC Finder Download</a>
         </div>
       </div>
@@ -2351,7 +2351,7 @@ img,video,svg{max-width:100%}
             <button type="button" data-icf-promo-cat="Stencil">Stencil</button>
           </div>
           <div class="icf-stats" aria-label="IC Finder စာရင်းအကျဉ်းချုပ်">
-            <span><b>806</b> Model</span>
+            <span><b>827</b> Model</span>
             <span><b>846</b> IC</span>
             <span><b>AI</b> မြန်မာလို မေးရန်</span>
             <span><b>50</b> အခမဲ့ ရှာဖွေခွင့်</span>
@@ -4256,7 +4256,7 @@ function loadIcData(cb){
   if (icDataState==='loading') return;
   icDataState='loading';
   var sc=document.createElement('script');
-  sc.src='assets/ic-data.js?v=20261215';
+  sc.src='assets/ic-data.js?v=20261215b';
   sc.async=true;
   sc.onload=function(){
     var b=window.A3_IC_BLOB||{};
@@ -7363,8 +7363,8 @@ obs.observe(document.body,{childList:true,subtree:true,characterData:true,attrib
 (function(){'use strict';
 /* Website-known app versions. Banner shows only when the feed versionCode is
    HIGHER than these baselines AND an https apkUrl is present. */
-var BASE={a3tech:{code:44,name:'3.23',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
-          icfinder:{code:30,name:'1.29',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
+var BASE={a3tech:{code:45,name:'3.24',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
+          icfinder:{code:31,name:'1.30',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
 var FEED='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&sheet=Feed&tq='
   +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes' or A='promoText' or A='promoSub' or A='promoUrl' or A='promo' or A='promotion' or A='digiVpnPrice' or A='digiCanvaPrice' or A='digiNetflixPrice' or A='digiSpotifyPrice' or A='digiCapcutPrice' or A='review1Name' or A='review1Text' or A='review2Name' or A='review2Text' or A='review3Name' or A='review3Text'");
 var DISMISS_KEY='a3-update-dismissed';
