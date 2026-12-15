@@ -1722,6 +1722,62 @@ img,video,svg{max-width:100%}
   .a3-upd{max-height:70dvh;overflow:auto}
 }
 </style>
+<style>
+/* A3 features 2026-12-15: promo banner / repair tracking / real order / digital services.
+   All live behind the နောက်ထပ် menu or existing sections; simple home untouched. */
+.a3-promo-banner{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;
+  background:linear-gradient(120deg,#7c2d12,#9a3412);color:#fff;border-radius:18px;
+  padding:16px 20px;margin:0 0 22px;box-shadow:var(--shadow)}
+.a3-promo-banner p{margin:0;font-weight:800;font-size:16.5px;line-height:1.65;flex:1 1 260px}
+.a3-promo-banner small{display:block;font-weight:600;opacity:.88;font-size:13.5px}
+.a3-promo-banner a{flex:none;background:#fff;color:#7c2d12;font-weight:800;text-decoration:none;
+  border-radius:999px;padding:11px 20px;min-height:48px;display:inline-flex;align-items:center}
+.a3-digi{margin-top:34px}
+.a3-digi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:16px}
+.a3-digi-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:8px}
+.a3-digi-card h4{margin:0;font-size:19px;line-height:1.55;font-family:"Archivo","Noto Sans Myanmar",sans-serif}
+.a3-digi-card p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.7;flex:1}
+.a3-digi-price{font-weight:800;color:var(--accent);font-size:16px}
+.a3-digi-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.a3-digi-acts .btn{flex:1 1 110px;justify-content:center;padding:11px 12px;min-height:50px;font-size:15px}
+.a3-track-form{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+.a3-track-form input{flex:1 1 220px;min-height:56px;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--surface);color:var(--ink);padding:12px 16px;font:inherit;font-size:17px;
+  letter-spacing:.04em;text-transform:uppercase}
+.a3-track-form input:focus{outline:3px solid rgba(249,115,22,.5);outline-offset:1px}
+.a3-track-form button{flex:none;border:0;border-radius:14px;padding:12px 26px;min-height:56px;
+  background:var(--brand);color:#fff;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer}
+.a3-track-form button:disabled{opacity:.55;cursor:wait}
+.a3-track-result{margin-top:16px;border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);padding:20px 22px;line-height:1.75}
+.a3-track-result[hidden]{display:none}
+.a3-track-result .st{font-size:20px;font-weight:800;line-height:1.6}
+.a3-track-result .st-en{color:var(--muted);font-size:14.5px}
+.a3-track-result dl{margin:12px 0 0;display:grid;gap:6px}
+.a3-track-result dl div{display:flex;flex-wrap:wrap;gap:4px 12px}
+.a3-track-result dt{color:var(--muted);font-weight:700;min-width:150px}
+.a3-track-result dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.a3-track-steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;padding:0;list-style:none}
+.a3-track-steps li{border:1.5px solid var(--line);border-radius:999px;padding:7px 15px;
+  font-size:14px;font-weight:700;color:var(--muted)}
+.a3-track-steps li.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.a3-track-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.a3-track-acts .btn{flex:1 1 150px;justify-content:center}
+.a3-order-real{border:1px solid rgba(56,189,248,.45);border-radius:20px;
+  background:rgba(255,255,255,.05);padding:22px;margin:0 0 26px}
+.a3-order-real h3{margin:0 0 6px;color:#fff;font-size:20px;line-height:1.6}
+.a3-order-real .lead2{margin:0 0 16px;color:#c3d2e8;font-size:15px;line-height:1.75}
+.a3-order-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.a3-order-grid .wide{grid-column:1/-1}
+@media (max-width:640px){.a3-order-grid{grid-template-columns:1fr}}
+.a3-order-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.a3-order-acts .btn,.a3-order-acts button{flex:1 1 150px;justify-content:center;min-height:52px}
+.a3-order-preview{white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.3);
+  border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px;margin-top:14px;
+  color:var(--a3-cream);font-size:15px;line-height:1.75}
+.a3-order-note{min-height:1.6em;color:#a9e5b8;font-size:14.5px;margin:10px 0 0}
+</style>
 </head>
 <body>
 
@@ -1880,14 +1936,14 @@ img,video,svg{max-width:100%}
           <span class="dl-who">Customer များအတွက် — အခမဲ့</span>
           <h3><span class="latin">A3tech App</span></h3>
           <p>ဆိုင်ရဲ့ ပစ္စည်း <b>278</b> မျိုး စာရင်းနဲ့ ဈေးနှုန်းကို ကြည့်နိုင်ပြီး မြန်မာလို AI ကိုလည်း မေးနိုင်ပါတယ်။ ဖုန်းအသစ် / second၊ ဆက်စပ်ပစ္စည်းနဲ့ ပြင်ဆင်ရေး အကြောင်း ဆိုင်ကို တိုက်ရိုက် ဆက်သွယ်နိုင်ပါတယ်။</p>
-          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 3.22</span></div>
+          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 3.23</span></div>
           <a class="btn btn-primary" data-a3-dl="a3tech" href="https://drive.usercontent.google.com/download?id=11XQovjY8w-WxXmHYvhzUUED8WZgGIriP&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3tech App Download</a>
         </div>
         <div class="dl-card icf">
           <span class="dl-who">ဖုန်းပြင်ဆရာ (Technician) များအတွက်</span>
           <h3><span class="latin">A3 IC Finder</span></h3>
           <p>Model <b>806</b> မျိုးရဲ့ CPU၊ eMMC/UFS၊ Power IC၊ Charging IC၊ Stencil နဲ့ Test Point / ISP အချက်အလက်ကို ရှာကြည့်နိုင်ပါတယ်။ <b>၇ ရက် အခမဲ့</b> စမ်းသုံးခွင့် ပါဝင်ပါတယ်။</p>
-          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 1.28</span><span>၇ ရက် အခမဲ့ စမ်းသုံး</span></div>
+          <div class="dl-meta"><span>Android</span><span data-a3-ver>Version 1.29</span><span>၇ ရက် အခမဲ့ စမ်းသုံး</span></div>
           <a class="btn btn-icf" data-a3-dl="icfinder" href="https://drive.usercontent.google.com/download?id=1njb5YIjhSgPaaG2CRTLafKN1acRLvCDQ&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3 IC Finder Download</a>
         </div>
       </div>
@@ -2008,6 +2064,62 @@ img,video,svg{max-width:100%}
           </div>
         </div>
       </article>
+
+      <div class="a3-digi" id="digital-services">
+        <div class="sec-head" style="margin-bottom:6px">
+          <span class="kicker">Digital Services</span>
+          <h2>Digital ဝန်ဆောင်မှုများ</h2>
+          <p>Zoom Pro License အပြင် အောက်ပါ Digital ဝန်ဆောင်မှုများကိုလည်း ဆိုင်မှာ မေးမြန်း ဝယ်ယူနိုင်ပါတယ်။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိကို Telegram / Viber (09669292623) ကနေ အရင် မေးပေးပါ — Viber ဆိုရင် မေးမြန်းစာကို ကူးယူပေးထားပါမယ်၊ app ထဲမှာ paste လုပ်ပြီး ပို့ပေးရုံပါပဲ။</p>
+        </div>
+        <div class="a3-digi-grid">
+          <article class="a3-digi-card">
+            <h4>VPN</h4>
+            <p>VPN account / package အမျိုးမျိုး ရရှိနိုင်မရှိနဲ့ သက်တမ်းအလိုက် ဈေးနှုန်းကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။</p>
+            <span class="a3-digi-price">ဈေးမေးရန်</span>
+            <div class="a3-digi-acts">
+              <a class="btn btn-telegram" data-a3-digi="VPN" data-a3-digi-via="telegram" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram မေးရန်</a>
+              <a class="btn btn-viber" data-a3-digi="VPN" data-a3-digi-via="viber" href="viber://add?number=959669292623">Viber မေးရန်</a>
+            </div>
+          </article>
+          <article class="a3-digi-card">
+            <h4>Canva Pro</h4>
+            <p>Canva Pro အသုံးပြုလိုသူများ package နဲ့ သက်တမ်း အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။</p>
+            <span class="a3-digi-price">ဈေးမေးရန်</span>
+            <div class="a3-digi-acts">
+              <a class="btn btn-telegram" data-a3-digi="Canva Pro" data-a3-digi-via="telegram" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram မေးရန်</a>
+              <a class="btn btn-viber" data-a3-digi="Canva Pro" data-a3-digi-via="viber" href="viber://add?number=959669292623">Viber မေးရန်</a>
+            </div>
+          </article>
+          <article class="a3-digi-card">
+            <h4>Netflix</h4>
+            <p>Netflix ကြည့်ရှုလိုသူများ ရရှိနိုင်မရှိနဲ့ package အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။</p>
+            <span class="a3-digi-price">ဈေးမေးရန်</span>
+            <div class="a3-digi-acts">
+              <a class="btn btn-telegram" data-a3-digi="Netflix" data-a3-digi-via="telegram" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram မေးရန်</a>
+              <a class="btn btn-viber" data-a3-digi="Netflix" data-a3-digi-via="viber" href="viber://add?number=959669292623">Viber မေးရန်</a>
+            </div>
+          </article>
+          <article class="a3-digi-card">
+            <h4>Spotify</h4>
+            <p>Spotify Premium အသုံးပြုလိုသူများ ရရှိနိုင်မရှိနဲ့ သက်တမ်း အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။</p>
+            <span class="a3-digi-price">ဈေးမေးရန်</span>
+            <div class="a3-digi-acts">
+              <a class="btn btn-telegram" data-a3-digi="Spotify" data-a3-digi-via="telegram" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram မေးရန်</a>
+              <a class="btn btn-viber" data-a3-digi="Spotify" data-a3-digi-via="viber" href="viber://add?number=959669292623">Viber မေးရန်</a>
+            </div>
+          </article>
+          <article class="a3-digi-card">
+            <h4>CapCut</h4>
+            <p>CapCut Pro အသုံးပြုလိုသူများ ရရှိနိုင်မရှိနဲ့ package အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။</p>
+            <span class="a3-digi-price">ဈေးမေးရန်</span>
+            <div class="a3-digi-acts">
+              <a class="btn btn-telegram" data-a3-digi="CapCut" data-a3-digi-via="telegram" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram မေးရန်</a>
+              <a class="btn btn-viber" data-a3-digi="CapCut" data-a3-digi-via="viber" href="viber://add?number=959669292623">Viber မေးရန်</a>
+            </div>
+          </article>
+        </div>
+        <p class="a3-order-note" id="a3DigiNote" aria-live="polite" style="color:var(--muted)"></p>
+      </div>
     </div>
   </section>
 
@@ -2024,6 +2136,11 @@ img,video,svg{max-width:100%}
         <span class="stat-chip">KBZPay ပစ္စည်း <b>278</b> မျိုး ရှာနိုင်ပါတယ်</span>
         <span class="stat-chip">အမျိုးအစားခွဲ <b>537</b> ခု</span>
         <span class="stat-chip">ဖုန်း <b>25</b> မျိုး · ဆက်စပ်ပစ္စည်း <b>253</b> မျိုး</span>
+      </div>
+
+      <div class="a3-promo-banner" id="a3PromoBanner" role="note">
+        <p><span id="a3PromoText">🎁 Promotion — Technician IC Finder ၃ လ တစ်ကောင့်ဝယ်၊ ၃ လ တစ်ကောင့် လက်ဆောင်</span><small id="a3PromoSub">အချိန်အကန့်အသတ် ရှိပါတယ် · လက်ဆောင်အကောင့်သည် ဖုန်းတစ်လုံးအတွက်သာ · ငွေအဖြစ် ပြန်လဲ၍ မရပါ</small></p>
+        <a id="a3PromoLink" href="#icfinder">အသေးစိတ် ကြည့်ရန်</a>
       </div>
 
       <div class="catalog-tools">
@@ -2169,6 +2286,23 @@ img,video,svg{max-width:100%}
   </section>
 
   <!-- IC FINDER (technician) -->
+  <!-- REPAIR TRACKING -->
+  <section id="repair-tracking">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Repair Tracking</span>
+        <h2>ပြင်ဆင်မှု အခြေအနေ စစ်ရန်</h2>
+        <p>ဖုန်းအပ်တုန်းက ဆိုင်က ပေးလိုက်တဲ့ Tracking Code ကို ရိုက်ထည့်ပြီး ပြင်ဆင်မှု အခြေအနေကို စစ်ကြည့်နိုင်ပါတယ်။ အခြေအနေနဲ့ ရက်စွဲသာ ပြပေးမှာဖြစ်ပြီး နာမည် / ဖုန်းနံပါတ် မပြပါ။<br /><span lang="en">Enter the tracking code from the shop to check your repair status. Only the status and dates are shown — never your name or phone number.</span></p>
+      </div>
+      <form class="a3-track-form" id="a3TrackForm" autocomplete="off">
+        <input id="a3TrackCode" type="text" placeholder="Tracking Code ထည့်ပါ" aria-label="Tracking Code" autocapitalize="characters" spellcheck="false" maxlength="40" />
+        <button type="submit" id="a3TrackBtn">စစ်ရန်</button>
+      </form>
+      <div class="a3-track-result" id="a3TrackResult" aria-live="polite" hidden></div>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:14px">Code မရှိသေးရင် / စစ်လို့ မရရင် ဆိုင်ကို Telegram / Viber / ဖုန်း <a href="tel:+959669292623" style="color:var(--brand);font-weight:700">09669292623</a> ကနေ မေးပေးပါ။</p>
+    </div>
+  </section>
+
   <section id="icfinder">
     <div class="wrap">
       <div class="icf-promo">
@@ -2514,6 +2648,43 @@ img,video,svg{max-width:100%}
         <span class="a3x-kicker">Orders</span>
         <h2>Order History — အော်ဒါ မှတ်တမ်း</h2>
         <p class="a3x-lead">ဝယ်ယူချင်တဲ့ ပစ္စည်းတွေကို ဒီမှာ မှတ်ထားပြီး ဆိုင်ကို Telegram ဖြင့် ပို့နိုင်ပါတယ်။ မှတ်တမ်းတွေက <b>ဒီ browser / device ထဲမှာပဲ</b> သိမ်းထားတာဖြစ်ပြီး ဆိုင်ကို ပို့ပြီးမှ အော်ဒါ အတည်ဖြစ်ပါမယ်။</p>
+        <form class="a3-order-real" id="a3RealOrderForm" autocomplete="off">
+          <h3>အော်ဒါ တင်ရန် — Order now</h3>
+          <p class="lead2">အချက်အလက်ဖြည့်ပြီး Telegram / Viber ဖြင့် ဆိုင်ကို ပို့ပေးပါ။ ဆိုင်က ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်း အတည်ပြုပြီးမှ အော်ဒါ အတည်ဖြစ်ပါမယ်။ Viber ဆိုရင် အော်ဒါစာကို ကူးယူပေးထားပါမယ် — app ထဲမှာ paste လုပ်ပြီး ပို့ပေးရုံပါပဲ။</p>
+          <div class="a3-order-grid">
+            <div class="a3x-field">
+              <label for="a3OrdCustName">သင့်အမည် *</label>
+              <input id="a3OrdCustName" type="text" placeholder="ဥပမာ — ကိုအောင်" />
+            </div>
+            <div class="a3x-field">
+              <label for="a3OrdCustPhone">ဖုန်းနံပါတ် *</label>
+              <input id="a3OrdCustPhone" type="tel" inputmode="tel" placeholder="ဥပမာ — 09xxxxxxxxx" />
+            </div>
+            <div class="a3x-field wide">
+              <label for="a3OrdItem">ပစ္စည်း အမည် *</label>
+              <input id="a3OrdItem" type="text" placeholder="ဥပမာ — Borofone BW29 နားကြပ်" />
+            </div>
+            <div class="a3x-field">
+              <label for="a3OrdQty2">အရေအတွက်</label>
+              <input id="a3OrdQty2" type="number" inputmode="numeric" min="1" step="1" value="1" />
+            </div>
+            <div class="a3x-field">
+              <label for="a3OrdPrice2">ဈေးနှုန်း (ကျပ်) — သိရင်</label>
+              <input id="a3OrdPrice2" type="number" inputmode="numeric" min="0" step="any" placeholder="ဥပမာ — 55000" />
+            </div>
+            <div class="a3x-field wide">
+              <label for="a3OrdAddress">လိပ်စာ (ပို့ပေးရမည့် / လာထုတ်မည်)</label>
+              <textarea id="a3OrdAddress" rows="2" placeholder="ဥပမာ — အမှတ် …၊ လမ်း …၊ မြို့နယ် … (ဆိုင်မှာ လာထုတ်မယ်ဆိုရင်လည်း ရေးပေးပါ)"></textarea>
+            </div>
+          </div>
+          <div class="a3-order-preview" id="a3OrdPreview" aria-live="polite"></div>
+          <div class="a3-order-acts">
+            <a class="btn btn-telegram" id="a3OrdSendTg" href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram ဖြင့် အော်ဒါပို့ရန်</a>
+            <a class="btn btn-viber" id="a3OrdSendViber" href="viber://add?number=959669292623">Viber ဖြင့် အော်ဒါပို့ရန်</a>
+            <button class="a3x-btn soft" type="button" id="a3OrdCopy">အော်ဒါစာ ကူးယူရန်</button>
+          </div>
+          <p class="a3-order-note" id="a3OrdRealMsg" aria-live="polite"></p>
+        </form>
         <form id="a3xOrderForm" autocomplete="off">
           <div class="a3x-form">
             <div class="a3x-field wide">
@@ -3445,6 +3616,7 @@ img,video,svg{max-width:100%}
         '<div class="cc-price">' + esc(money(p._min)) + (productPrices(p).length > 1 ? ' မှစပြီး' : '') + '</div>' +
         '<ul class="variant-list">' + variants + '</ul>' +
         (p.desc ? '<p class="cc-desc">' + esc(p.desc) + '</p>' : '') +
+        '<button class="btn btn-soft" type="button" data-a3-order-item="' + esc(p.name) + '" data-a3-order-price="' + esc(p._min || '') + '">အော်ဒါတင်ရန်</button> ' +
         '<a class="btn btn-primary" href="https://t.me/athreetech?text=' + encodeURIComponent(orderText) +
         '" target="_blank" rel="noopener">Telegram မှာရန်</a></div>';
     }).join('');
@@ -3486,6 +3658,7 @@ img,video,svg{max-width:100%}
           '<button class="btn btn-soft compare-btn" type="button" data-compare="' + esc(p.id) +
             '" aria-pressed="' + (state.compare.indexOf(p.id) >= 0) + '">' +
             (state.compare.indexOf(p.id) >= 0 ? '✓ နှိုင်းယှဉ်ရန် ရွေးပြီး' : '＋ နှိုင်းယှဉ်ရန်') + '</button>' +
+          '<button class="btn btn-soft" type="button" data-a3-order-item="' + esc(p.name) + '" data-a3-order-price="' + esc(p._min || '') + '">အော်ဒါတင်ရန်</button>' +
           '<a class="btn btn-primary" href="https://t.me/athreetech?text=' + encodeURIComponent(orderText) + '" target="_blank" rel="noopener">Telegram မှာရန်</a>' +
         '</div>' +
       '</div></article>';
@@ -6219,10 +6392,12 @@ function initAi(){
       ordTotal = $('a3xOrdTotal'), ordSendAll = $('a3xOrdSendAll'), badge = $('a3xOrdBadge');
 
   function orderText(o){
-    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။',
-      'ပစ္စည်း — ' + o.name,
-      'အရေအတွက် — ' + o.qty];
+    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။'];
+    if (o.custName) lines.push('အမည် — ' + o.custName);
+    if (o.custPhone) lines.push('ဖုန်း — ' + o.custPhone);
+    lines.push('ပစ္စည်း — ' + o.name, 'အရေအတွက် — ' + o.qty);
     if (o.price > 0) lines.push('ဈေးနှုန်း — ' + fmt(o.price) + ' ကျပ်' + (o.qty > 1 ? ' × ' + o.qty + ' = ' + fmt(o.price * o.qty) + ' ကျပ်' : ''));
+    if (o.address) lines.push('လိပ်စာ — ' + o.address);
     lines.push('ပစ္စည်း ရှိမရှိနဲ့ ဈေးနှုန်း အတည်ပြုပေးပါ။');
     return lines.join('\n');
   }
@@ -6238,7 +6413,9 @@ function initAi(){
       try { dateStr = new Date(o.at).toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric'}); } catch (e) {}
       li.innerHTML =
         '<div class="info"><b>' + esc(o.name) + '</b>' +
-        '<small>' + esc(dateStr) + ' · အရေအတွက် ' + esc(o.qty) + (o.price > 0 ? ' · တစ်ခုချင်း ' + fmt(o.price) + ' ကျပ်' : ' · ဈေးနှုန်း ဆိုင်မှာ မေးရန်') + '</small></div>' +
+        '<small>' + esc(dateStr) + ' · အရေအတွက် ' + esc(o.qty) + (o.price > 0 ? ' · တစ်ခုချင်း ' + fmt(o.price) + ' ကျပ်' : ' · ဈေးနှုန်း ဆိုင်မှာ မေးရန်') +
+        (o.custName || o.custPhone ? '<br />' + esc([o.custName, o.custPhone].filter(Boolean).join(' · ')) : '') +
+        (o.address ? '<br />' + esc(o.address) : '') + '</small></div>' +
         '<span class="amt">' + (o.price > 0 ? fmt(o.price * o.qty) + ' ကျပ်' : '—') + '</span>' +
         '<span class="acts">' +
           '<a class="a3x-mini" target="_blank" rel="noopener" href="' + esc(tgLink(orderText(o))) + '">Telegram ဖြင့် ပို့ရန်</a>' +
@@ -6257,6 +6434,10 @@ function initAi(){
         lines.push((i + 1) + '. ' + o.name + ' × ' + o.qty + (o.price > 0 ? ' — ' + fmt(o.price * o.qty) + ' ကျပ်' : ''));
       });
       if (total > 0) lines.push('စုစုပေါင်း — ' + fmt(total) + ' ကျပ်');
+      var first = orders[0] || {};
+      if (first.custName) lines.push('အမည် — ' + first.custName);
+      if (first.custPhone) lines.push('ဖုန်း — ' + first.custPhone);
+      if (first.address) lines.push('လိပ်စာ — ' + first.address);
       lines.push('ပစ္စည်း ရှိမရှိနဲ့ ဈေးနှုန်း အတည်ပြုပေးပါ။');
       ordSendAll.href = tgLink(lines.join('\n'));
     }
@@ -6294,6 +6475,20 @@ function initAi(){
     orders = []; saveOrders(); renderOrders();
   });
   renderOrders();
+  window.A3Orders = {
+    add: function(o){
+      if (!o || !o.name) return false;
+      orders.unshift({
+        name: String(o.name), price: (isFinite(o.price) && o.price > 0) ? o.price : 0,
+        qty: (isFinite(o.qty) && o.qty > 0) ? o.qty : 1, at: Date.now(),
+        custName: o.custName ? String(o.custName) : '',
+        custPhone: o.custPhone ? String(o.custPhone) : '',
+        address: o.address ? String(o.address) : ''
+      });
+      saveOrders(); renderOrders(); return true;
+    },
+    text: orderText
+  };
 
   /* ---------- top up ---------- */
   var detail = $('a3xTopupDetail');
@@ -6541,7 +6736,10 @@ function initAi(){
       <a href="#orders">Orders — အော်ဒါ မှတ်တမ်း</a>
       <a href="#profile">Profile — ကျွန်ုပ်၏ Account</a>
       <a href="#problems">ဖုန်းပြင်ရန်</a>
+      <a href="#repair-tracking">ပြင်ဆင်မှု အခြေအနေ စစ်ရန်</a>
+      <a href="#orders">အော်ဒါ တင်ရန်</a>
       <a href="#zoom-pro">Zoom Pro License</a>
+      <a href="#digital-services">Digital ဝန်ဆောင်မှုများ</a>
       <a href="#payment">ငွေပေးချေရန် — QR</a>
       <a href="#assistant">AI ကို ဈေးနှုန်း မေးရန်</a>
       <a href="#news">သတင်း / ကြေညာချက်များ</a>
@@ -6570,9 +6768,10 @@ function initAi(){
     catalog:['catalog'], services:['services','topup'], topup:['topup'],
     contact:['contact'], payment:['contact'], inquiry:['contact'],
     problems:['problems','process'], process:['problems','process'],
-    'zoom-pro':['services']
+    'repair-tracking':['repair-tracking'],
+    'zoom-pro':['services'], 'digital-services':['services']
   };
-  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ဆက်သွယ်ရန်',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',topup:'Wallet / Top Up',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder'};
+  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ဆက်သွယ်ရန်',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',topup:'Wallet / Top Up',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-services':'Digital ဝန်ဆောင်မှုများ'};
   function closeMenu(){ menu.hidden=true; }
   function show(id,push){
     var target=id?document.getElementById(id):null;
@@ -6594,7 +6793,7 @@ function initAi(){
     title.textContent=TITLES[id]||'A³ TECHNOLOGY';
     closeMenu();
     if(push) history.pushState(null,'','#'+id);
-    if(id==='zoom-pro'||id==='payment'||id==='inquiry'){
+    if(id==='zoom-pro'||id==='digital-services'||id==='payment'||id==='inquiry'){
       setTimeout(function(){ target.scrollIntoView({block:'start'}); },30);
     } else { window.scrollTo(0,0); }
   }
@@ -6680,6 +6879,9 @@ function initAi(){
     {t:'ဝန်ဆောင်မှု',label:'AI ကို ဈေးနှုန်း မေးရန်',sub:'မြန်မာလို မေးနိုင်ပါတယ်',go:'assistant',kw:'ai မေး စျေး ဈေး'},
     {t:'ဝန်ဆောင်မှု',label:'ဆက်သွယ်ရန်',sub:'09669292623 · Telegram · Viber',go:'contact',kw:'contact ဆက်သွယ် ဖုန်း telegram viber လိပ်စာ'},
     {t:'ဝန်ဆောင်မှု',label:'Orders — အော်ဒါ မှတ်တမ်း',sub:'',go:'orders',kw:'order orders အော်ဒါ'},
+    {t:'ဝန်ဆောင်မှု',label:'ပြင်ဆင်မှု အခြေအနေ စစ်ရန်',sub:'Tracking Code ဖြင့် စစ်ရန်',go:'repair-tracking',kw:'repair tracking status ပြင်ဆင်မှု အခြေအနေ စစ် code'},
+    {t:'ဝန်ဆောင်မှု',label:'Digital ဝန်ဆောင်မှုများ',sub:'VPN · Canva · Netflix · Spotify · CapCut',go:'digital-services',kw:'vpn canva netflix spotify capcut digital premium'},
+    {t:'ဝန်ဆောင်မှု',label:'အော်ဒါ တင်ရန်',sub:'Telegram / Viber ဖြင့် မှာရန်',go:'orders',kw:'order buy အော်ဒါ မှာ ဝယ်'},
     {t:'ဝန်ဆောင်မှု',label:'2FA Code Tool',sub:'',go:'tools-2fa',kw:'2fa code otp authenticator'}
   ];
   document.querySelectorAll('#faq summary').forEach(function(el){
@@ -6940,7 +7142,32 @@ var D={
 'ထပ်ကြိုးစားရန်':'Try again',
 'နောက်ဆုံး ပြင်ဆင်ချိန်:':'Last updated:',
 'IC ဈေးနှုန်းများ ရယူလို့ မရပါ။ အင်တာနက် ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်ကြိုးစားပေးပါ။':'Could not load IC prices. Check your internet connection and try again.',
-'စာရင်း ကူးယူရန်':'Copy list'
+'စာရင်း ကူးယူရန်':'Copy list',
+'ပြင်ဆင်မှု အခြေအနေ စစ်ရန်':'Check repair status','ပြင်ဆင်မှု အခြေအနေ':'Repair status',
+'Tracking Code ထည့်ပါ':'Enter tracking code','စစ်ရန်':'Check','စစ်နေပါတယ်…':'Checking…',
+'အော်ဒါ တင်ရန်':'Place an order','အော်ဒါတင်ရန်':'Order now',
+'Digital ဝန်ဆောင်မှုများ':'Digital services','ဈေးမေးရန်':'Ask for price',
+'Telegram မေးရန်':'Ask on Telegram','Viber မေးရန်':'Ask on Viber',
+'အသေးစိတ် ကြည့်ရန်':'See details',
+'🎁 Promotion — Technician IC Finder ၃ လ တစ်ကောင့်ဝယ်၊ ၃ လ တစ်ကောင့် လက်ဆောင်':'🎁 Promotion — Buy a 3-month Technician IC Finder account, get a 3-month account free',
+'အချိန်အကန့်အသတ် ရှိပါတယ် · လက်ဆောင်အကောင့်သည် ဖုန်းတစ်လုံးအတွက်သာ · ငွေအဖြစ် ပြန်လဲ၍ မရပါ':'Limited time · gift account is for one phone only · not exchangeable for cash',
+'သင့်အမည် *':'Your name *','ဖုန်းနံပါတ် *':'Phone number *','ပစ္စည်း အမည် *':'Item name *',
+'အရေအတွက်':'Quantity','ဈေးနှုန်း (ကျပ်) — သိရင်':'Price (Ks) — if known',
+'လိပ်စာ (ပို့ပေးရမည့် / လာထုတ်မည်)':'Address (delivery / pickup)',
+'Telegram ဖြင့် အော်ဒါပို့ရန်':'Send order on Telegram','Viber ဖြင့် အော်ဒါပို့ရန်':'Send order on Viber',
+'အော်ဒါစာ ကူးယူရန်':'Copy order message',
+'ဥပမာ — 09xxxxxxxxx':'e.g. 09xxxxxxxxx',
+'ဥပမာ — အမှတ် …၊ လမ်း …၊ မြို့နယ် … (ဆိုင်မှာ လာထုတ်မယ်ဆိုရင်လည်း ရေးပေးပါ)':'e.g. No. …, Street …, Township … (or write that you will pick up at the shop)',
+'ဖုန်းအပ်တုန်းက ဆိုင်က ပေးလိုက်တဲ့ Tracking Code ကို ရိုက်ထည့်ပြီး ပြင်ဆင်မှု အခြေအနေကို စစ်ကြည့်နိုင်ပါတယ်။ အခြေအနေနဲ့ ရက်စွဲသာ ပြပေးမှာဖြစ်ပြီး နာမည် / ဖုန်းနံပါတ် မပြပါ။':'Enter the tracking code the shop gave you to check your repair status. Only the status and dates are shown — never your name or phone number.',
+'Code မရှိသေးရင် / စစ်လို့ မရရင် ဆိုင်ကို Telegram / Viber / ဖုန်း':'No code yet, or the check does not work? Contact the shop on Telegram / Viber / phone',
+'ကနေ မေးပေးပါ။':'to ask.',
+'Zoom Pro License အပြင် အောက်ပါ Digital ဝန်ဆောင်မှုများကိုလည်း ဆိုင်မှာ မေးမြန်း ဝယ်ယူနိုင်ပါတယ်။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိကို Telegram / Viber (09669292623) ကနေ အရင် မေးပေးပါ — Viber ဆိုရင် မေးမြန်းစာကို ကူးယူပေးထားပါမယ်၊ app ထဲမှာ paste လုပ်ပြီး ပို့ပေးရုံပါပဲ။':'Besides Zoom Pro License, ask the shop about these digital services. Please ask about price and availability first on Telegram / Viber (09669292623) — for Viber the enquiry is copied for you, just paste and send it in the app.',
+'VPN account / package အမျိုးမျိုး ရရှိနိုင်မရှိနဲ့ သက်တမ်းအလိုက် ဈေးနှုန်းကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။':'Ask the shop about VPN accounts / packages, availability and prices by duration.',
+'Canva Pro အသုံးပြုလိုသူများ package နဲ့ သက်တမ်း အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။':'Ask the shop about Canva Pro packages and durations.',
+'Netflix ကြည့်ရှုလိုသူများ ရရှိနိုင်မရှိနဲ့ package အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။':'Ask the shop about Netflix availability and package details.',
+'Spotify Premium အသုံးပြုလိုသူများ ရရှိနိုင်မရှိနဲ့ သက်တမ်း အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။':'Ask the shop about Spotify Premium availability and durations.',
+'CapCut Pro အသုံးပြုလိုသူများ ရရှိနိုင်မရှိနဲ့ package အသေးစိတ်ကို ဆိုင်မှာ မေးမြန်းနိုင်ပါတယ်။':'Ask the shop about CapCut Pro availability and package details.',
+'အချက်အလက်ဖြည့်ပြီး Telegram / Viber ဖြင့် ဆိုင်ကို ပို့ပေးပါ။ ဆိုင်က ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်း အတည်ပြုပြီးမှ အော်ဒါ အတည်ဖြစ်ပါမယ်။ Viber ဆိုရင် အော်ဒါစာကို ကူးယူပေးထားပါမယ် — app ထဲမှာ paste လုပ်ပြီး ပို့ပေးရုံပါပဲ။':'Fill in your details and send the order to the shop on Telegram / Viber. The order is confirmed only after the shop confirms stock and price. For Viber the order message is copied for you — just paste and send it in the app.'
 };
 var R={}; Object.keys(D).forEach(function(k){ if(!(D[k] in R)) R[D[k]]=k; });
 var PAT=[
@@ -7087,10 +7314,10 @@ obs.observe(document.body,{childList:true,subtree:true,characterData:true,attrib
 (function(){'use strict';
 /* Website-known app versions. Banner shows only when the feed versionCode is
    HIGHER than these baselines AND an https apkUrl is present. */
-var BASE={a3tech:{code:43,name:'3.22',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
-          icfinder:{code:29,name:'1.28',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
+var BASE={a3tech:{code:44,name:'3.23',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
+          icfinder:{code:30,name:'1.29',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
 var FEED='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&sheet=Feed&tq='
-  +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes'");
+  +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes' or A='promoText' or A='promoSub' or A='promoUrl' or A='promo' or A='promotion'");
 var DISMISS_KEY='a3-update-dismissed';
 /* Burmese strings are translated by the site i18n dictionary (မြန်မာ|EN).
    EN strings here are only a fallback for copies without that mechanism. */
@@ -7166,7 +7393,21 @@ function showBanner(apps){
     document.body.style.paddingBottom='';});
   box.appendChild(x);document.body.appendChild(box);
   document.body.style.paddingBottom=(box.offsetHeight+28)+'px';}
-function handle(map){updateDownloadButtons(map);showBanner(newerApps(map));}
+function applyPromo(map){
+  /* Promotion banner text comes from the same update feed when the owner
+     sets promoText (optional promoSub / promoUrl) in the Feed sheet.
+     No promo row -> the built-in buy-3-get-3 banner stays as-is. */
+  var text=String(map.promoText||map.promo||map.promotion||'').trim().slice(0,300);
+  if(!text)return;
+  var el=document.getElementById('a3PromoText'); if(el)el.textContent=text;
+  var sub=String(map.promoSub||'').trim().slice(0,200);
+  var subEl=document.getElementById('a3PromoSub'); if(subEl&&sub)subEl.textContent=sub;
+  var url=String(map.promoUrl||'').trim();
+  var link=document.getElementById('a3PromoLink');
+  if(link&&/^#[a-z0-9-]+$/i.test(url))link.setAttribute('href',url);
+  else if(link&&isHttps(url)){link.setAttribute('href',url);link.setAttribute('target','_blank');link.setAttribute('rel','noopener');}
+}
+function handle(map){updateDownloadButtons(map);showBanner(newerApps(map));applyPromo(map);}
 function load(){
   if(window.fetch){fetch(FEED,{cache:'no-store'}).then(function(r){return r.text();})
     .then(function(text){handle(parseFeed(text));}).catch(function(){});}
@@ -7174,7 +7415,7 @@ function load(){
     xhr.onreadystatechange=function(){if(xhr.readyState===4&&xhr.status>=200&&xhr.status<300){
       try{handle(parseFeed(xhr.responseText));}catch(e){}}};
     xhr.send();}}
-window.A3AppUpdate={baseline:BASE,parseFeed:parseFeed,newerApps:newerApps,handle:handle};
+window.A3AppUpdate={baseline:BASE,parseFeed:parseFeed,newerApps:newerApps,handle:handle,applyPromo:applyPromo};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
 </script>
@@ -7233,5 +7474,338 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
   } else if(imgs.length){ load(); }
 })();
 </script>
-</body>
+<!-- A3 features 2026-12-15: repair tracking / real order / digital services.
+     Simple home unchanged; everything lives in sections behind နောက်ထပ်. -->
+<script>
+(function(){
+  'use strict';
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmt(n){ return Number(n || 0).toLocaleString('en-US'); }
+  var TG = 'https://t.me/athreetech';
+  var VIBER = 'viber://add?number=959669292623'; /* shop 09669292623 */
+  function tgLink(text){ return TG + '?text=' + encodeURIComponent(text); }
+  function copyText(text, done){
+    done = done || function(){};
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta); done();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  }
+
+  /* ================= Repair tracking =================
+     Same Apps Script endpoint as the visitor counter / IC prices.
+     Query: ?action=repair_status&code=CODE&callback=...
+     Only whitelisted fields are ever rendered (status, model, dates).
+     Customer name / phone are never read or shown, even if returned. */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwHzoDdNCOpoo2AER3EuqRC4LXNhPTxEYASlDY7XSkvn23sB93QcgZBveCGvpwHrqmI/exec";
+  var STATUS = {
+    received:   { my:'ဆိုင်က လက်ခံရရှိထားပါတယ်', en:'Received by the shop', step:0 },
+    in_repair:  { my:'ပြင်ဆင်နေပါတယ်', en:'In repair', step:1 },
+    repairing:  { my:'ပြင်ဆင်နေပါတယ်', en:'In repair', step:1 },
+    in_progress:{ my:'ပြင်ဆင်နေပါတယ်', en:'In repair', step:1 },
+    checking:   { my:'စစ်ဆေးနေပါတယ်', en:'Being checked', step:1 },
+    ready:      { my:'ပြင်ပြီးပါပြီ — လာထုတ်နိုင်ပါပြီ', en:'Ready for pickup', step:2 },
+    completed:  { my:'ပြင်ပြီးပါပြီ — လာထုတ်နိုင်ပါပြီ', en:'Ready for pickup', step:2 },
+    delivered:  { my:'ပြန်အပ်ပြီးပါပြီ', en:'Delivered / collected', step:3 },
+    collected:  { my:'ပြန်အပ်ပြီးပါပြီ', en:'Delivered / collected', step:3 },
+    returned:   { my:'ပြန်အပ်ပြီးပါပြီ', en:'Delivered / collected', step:3 }
+  };
+  var STEP_LABELS = ['လက်ခံပြီး','ပြင်ဆင်နေ','ပြင်ပြီး','အပ်ပြီး'];
+  function statusInfo(raw){
+    var key = String(raw || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
+    if (STATUS[key]) return STATUS[key];
+    if (/ready|done|complete|ပြင်ပြီး/.test(key)) return STATUS.ready;
+    if (/deliver|collect|return|အပ်ပြီး/.test(key)) return STATUS.delivered;
+    if (/repair|progress|fix|ပြင်ဆင်နေ/.test(key)) return STATUS.in_repair;
+    if (/receiv|accept|လက်ခံ/.test(key)) return STATUS.received;
+    /* Unknown status text from the shop server: show it as-is (capped). */
+    var txt = String(raw || '').trim().slice(0, 80);
+    return txt ? { my: txt, en: '', step: -1 } : null;
+  }
+  function pick(obj, keys){
+    for (var i = 0; i < keys.length; i++) {
+      var v = obj && obj[keys[i]];
+      if (v != null && String(v).trim() !== '') return String(v).trim();
+    }
+    return '';
+  }
+  function fmtDate(v){
+    if (!v) return '';
+    var d = new Date(v);
+    if (!isNaN(d.getTime()) && /\d{4}|\d{1,2}:\d{2}/.test(String(v))) {
+      try {
+        return d.toLocaleString('en-GB', { timeZone:'Asia/Yangon', day:'numeric',
+          month:'short', year:'numeric', hour:'numeric', minute:'2-digit' });
+      } catch(e) { return String(v).slice(0, 40); }
+    }
+    return String(v).slice(0, 40);
+  }
+  function trackActs(code){
+    var msg = 'မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ ပြင်ဆင်မှု အခြေအနေ မေးချင်ပါတယ်။' +
+      (code ? '\nTracking Code — ' + code : '');
+    return '<div class="a3-track-acts">' +
+      '<a class="btn btn-telegram" target="_blank" rel="noopener" href="' + esc(tgLink(msg)) + '">Telegram မေးရန်</a>' +
+      '<a class="btn btn-viber" href="' + VIBER + '" data-a3-copy-msg="' + esc(msg) + '">Viber မေးရန်</a>' +
+      '<a class="btn btn-soft" href="tel:+959669292623">ဖုန်းဆက်ရန် — 09669292623</a></div>';
+  }
+  function showTrack(html){
+    var box = $('a3TrackResult');
+    if (!box) return;
+    box.innerHTML = html; box.hidden = false;
+  }
+  function trackError(kind, code){
+    var my, en;
+    if (kind === 'notfound') {
+      my = 'ဒီ Tracking Code နဲ့ မှတ်တမ်း မတွေ့ပါ။ Code ကို ပြန်စစ်ပြီး ထပ်ကြိုးစားပေးပါ။';
+      en = 'No repair found for this tracking code. Please check the code and try again.';
+    } else if (kind === 'offline') {
+      my = 'အင်တာနက် ချိတ်ဆက်မှု မရှိသေးပါ။ ချိတ်ဆက်ပြီး ထပ်ကြိုးစားပေးပါ။';
+      en = 'You appear to be offline. Please reconnect and try again.';
+    } else {
+      my = 'အခြေအနေ စစ်လို့ မရသေးပါ။ ခဏနေမှ ထပ်ကြိုးစားပေးပါ၊ ဒါမှမဟုတ် ဆိုင်ကို တိုက်ရိုက် ဆက်သွယ်ပေးပါ။';
+      en = 'Could not check the status right now. Please try again shortly, or contact the shop.';
+    }
+    showTrack('<div class="st">⚠️ ' + esc(my) + '</div>' +
+      '<div class="st-en" lang="en">' + esc(en) + '</div>' + trackActs(code));
+  }
+  function renderTrack(resp, code){
+    var r = (resp && (resp.repair || resp.data || resp.result)) || resp || {};
+    var found = resp && (resp.found === true || resp.ok === true || r.status || r.state);
+    if (!found || (resp && resp.found === false)) {
+      var err = String((resp && resp.error) || '');
+      trackError(/not.?found|no record|unknown code/i.test(err) || (resp && resp.found === false)
+        ? 'notfound' : 'failed', code);
+      return;
+    }
+    var info = statusInfo(pick(r, ['status','state','repairStatus','repair_status']));
+    if (!info) { trackError('failed', code); return; }
+    var model = pick(r, ['model','deviceModel','phoneModel','device']).slice(0, 80);
+    var rows = '';
+    if (model) rows += '<div><dt>ဖုန်း Model</dt><dd>' + esc(model) + '</dd></div>';
+    rows += '<div><dt>Tracking Code</dt><dd>' + esc(code) + '</dd></div>';
+    var dates = [
+      ['လက်ခံရက်စွဲ', pick(r, ['receivedAt','receivedDate','received_at','createdAt','created_at','dateIn'])],
+      ['နောက်ဆုံး ပြင်ဆင်ချိန်', pick(r, ['updatedAt','updated_at','updated','lastUpdate'])],
+      ['ပြင်ပြီးရက်စွဲ', pick(r, ['readyAt','ready_at','completedAt'])],
+      ['ပြန်အပ်ရက်စွဲ', pick(r, ['deliveredAt','delivered_at','collectedAt'])],
+      ['ခန့်မှန်း ရက်စွဲ', pick(r, ['estimatedDate','eta','dueDate'])]
+    ];
+    dates.forEach(function(pair){
+      if (pair[1]) rows += '<div><dt>' + esc(pair[0]) + '</dt><dd>' + esc(fmtDate(pair[1])) + '</dd></div>';
+    });
+    var steps = '';
+    if (info.step >= 0) {
+      steps = '<ol class="a3-track-steps">' + STEP_LABELS.map(function(label, i){
+        return '<li' + (i <= info.step ? ' class="on"' : '') + '>' + esc(label) + '</li>';
+      }).join('') + '</ol>';
+    }
+    showTrack('<div class="st">' + esc(info.my) + '</div>' +
+      (info.en ? '<div class="st-en" lang="en">' + esc(info.en) + '</div>' : '') +
+      steps + '<dl>' + rows + '</dl>' + trackActs(code));
+  }
+  var trackSeq = 0;
+  function checkRepair(code){
+    var btn = $('a3TrackBtn');
+    if (btn) { btn.disabled = true; btn.textContent = 'စစ်နေပါတယ်…'; }
+    showTrack('<div class="st">စစ်နေပါတယ်…</div><div class="st-en" lang="en">Checking…</div>');
+    function done(){ if (btn) { btn.disabled = false; btn.textContent = 'စစ်ရန်'; } }
+    if (navigator.onLine === false) { done(); trackError('offline', code); return; }
+    var seq = ++trackSeq;
+    var cb = 'a3RepairCb' + seq + '_' + Math.floor(Math.random() * 1e9);
+    var sc = document.createElement('script');
+    var finished = false;
+    var timer = setTimeout(function(){ finish('failed'); }, 15000);
+    function cleanup(){
+      clearTimeout(timer);
+      try { delete window[cb]; } catch(e){ window[cb] = undefined; }
+      if (sc.parentNode) sc.parentNode.removeChild(sc);
+    }
+    function finish(kind, resp){
+      if (finished) return; finished = true; cleanup(); done();
+      if (seq !== trackSeq) return;
+      if (kind === 'ok') renderTrack(resp, code);
+      else trackError(kind, code);
+    }
+    window[cb] = function(resp){ finish('ok', resp); };
+    sc.onerror = function(){ finish(navigator.onLine === false ? 'offline' : 'failed'); };
+    sc.src = ENDPOINT + '?action=repair_status&code=' + encodeURIComponent(code) + '&callback=' + cb;
+    (document.body || document.documentElement).appendChild(sc);
+  }
+  var trackForm = $('a3TrackForm');
+  if (trackForm) {
+    trackForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var input = $('a3TrackCode');
+      var code = (input ? input.value : '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!code) {
+        showTrack('<div class="st">Tracking Code ထည့်ပေးပါ။</div>' +
+          '<div class="st-en" lang="en">Please enter your tracking code.</div>');
+        if (input) input.focus();
+        return;
+      }
+      if (input) input.value = code;
+      checkRepair(code);
+    });
+  }
+
+  /* ================= Real order =================
+     Saves into the same local history as Order History (a3_orders_v1
+     via window.A3Orders) and sends via Telegram (prefilled) / Viber
+     (message copied first, then the app opens — Viber cannot prefill
+     a chat draft) / copy-message fallback. Nothing is auto-sent. */
+  var ordIds = ['a3OrdCustName','a3OrdCustPhone','a3OrdItem','a3OrdQty2','a3OrdPrice2','a3OrdAddress'];
+  function ordVal(id){ var el = $(id); return el ? el.value.trim() : ''; }
+  function orderData(){
+    var qty = parseInt(ordVal('a3OrdQty2'), 10);
+    var price = parseFloat(ordVal('a3OrdPrice2'));
+    return {
+      custName: ordVal('a3OrdCustName'),
+      custPhone: ordVal('a3OrdCustPhone'),
+      name: ordVal('a3OrdItem'),
+      qty: (isFinite(qty) && qty > 0) ? qty : 1,
+      price: (isFinite(price) && price > 0) ? price : 0,
+      address: ordVal('a3OrdAddress')
+    };
+  }
+  function orderMessage(o){
+    var lines = ['မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ အော်ဒါ တင်ချင်ပါတယ်။'];
+    if (o.custName) lines.push('အမည် — ' + o.custName);
+    if (o.custPhone) lines.push('ဖုန်း — ' + o.custPhone);
+    lines.push('ပစ္စည်း — ' + (o.name || '—'));
+    lines.push('အရေအတွက် — ' + o.qty);
+    if (o.price > 0) lines.push('ဈေးနှုန်း — ' + fmt(o.price) + ' ကျပ်' +
+      (o.qty > 1 ? ' × ' + o.qty + ' = ' + fmt(o.price * o.qty) + ' ကျပ်' : ''));
+    if (o.address) lines.push('လိပ်စာ — ' + o.address);
+    lines.push('ပစ္စည်း ရှိမရှိနဲ့ ဈေးနှုန်း အတည်ပြုပေးပါ။');
+    return lines.join('\n');
+  }
+  function renderOrderPreview(){
+    var preview = $('a3OrdPreview');
+    var msg = orderMessage(orderData());
+    if (preview) preview.textContent = msg;
+    var tg = $('a3OrdSendTg');
+    if (tg) tg.href = tgLink(msg);
+    return msg;
+  }
+  function orderValid(o){
+    var note = $('a3OrdRealMsg');
+    var missing = !o.custName ? ['a3OrdCustName', 'သင့်အမည် ထည့်ပေးပါ။']
+      : !o.custPhone ? ['a3OrdCustPhone', 'ဖုန်းနံပါတ် ထည့်ပေးပါ။']
+      : !o.name ? ['a3OrdItem', 'ပစ္စည်း အမည် ထည့်ပေးပါ။'] : null;
+    if (missing) {
+      if (note) { note.textContent = missing[1]; note.style.color = '#ffb4a2'; }
+      var el = $(missing[0]); if (el) el.focus();
+      return false;
+    }
+    return true;
+  }
+  function saveOrder(o, viaLabel){
+    var note = $('a3OrdRealMsg');
+    if (window.A3Orders && window.A3Orders.add(o)) {
+      if (note) {
+        note.style.color = '';
+        note.textContent = 'အော်ဒါကို ဒီ device ရဲ့ မှတ်တမ်းထဲ သိမ်းထားပါပြီ ✓ — ' + viaLabel;
+      }
+    }
+  }
+  ordIds.forEach(function(id){
+    var el = $(id);
+    if (el) { el.addEventListener('input', renderOrderPreview); el.addEventListener('change', renderOrderPreview); }
+  });
+  renderOrderPreview();
+  var ordTg = $('a3OrdSendTg');
+  if (ordTg) ordTg.addEventListener('click', function(e){
+    var o = orderData();
+    if (!orderValid(o)) { e.preventDefault(); return; }
+    this.href = tgLink(orderMessage(o));
+    copyText(orderMessage(o));
+    saveOrder(o, 'Telegram မှာ Send နှိပ်ရုံပါပဲ။');
+  });
+  var ordViber = $('a3OrdSendViber');
+  if (ordViber) ordViber.addEventListener('click', function(e){
+    var o = orderData();
+    if (!orderValid(o)) { e.preventDefault(); return; }
+    copyText(orderMessage(o), function(){
+      var note = $('a3OrdRealMsg');
+      if (note) note.textContent = 'အော်ဒါစာကို ကူးယူပြီးပါပြီ ✓ — Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။';
+    });
+    saveOrder(o, 'Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။');
+  });
+  var ordCopy = $('a3OrdCopy');
+  if (ordCopy) ordCopy.addEventListener('click', function(){
+    var o = orderData();
+    if (!orderValid(o)) return;
+    copyText(orderMessage(o), function(){
+      var note = $('a3OrdRealMsg');
+      if (note) { note.style.color = ''; note.textContent = 'အော်ဒါစာကို ကူးယူပြီးပါပြီ ✓'; }
+    });
+    saveOrder(o, 'ကူးယူထားတဲ့ စာကို ဆိုင်ကို ပို့ပေးပါ။');
+  });
+  var realForm = $('a3RealOrderForm');
+  if (realForm) realForm.addEventListener('submit', function(e){ e.preventDefault(); });
+
+  /* Prefill from a product card / compare "အော်ဒါတင်ရန်" (Buy) tap. */
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('[data-a3-order-item]') : null;
+    if (!btn) return;
+    var item = $('a3OrdItem'), price = $('a3OrdPrice2'), qty = $('a3OrdQty2');
+    if (item) item.value = btn.getAttribute('data-a3-order-item') || '';
+    var p = parseFloat(btn.getAttribute('data-a3-order-price'));
+    if (price) price.value = (isFinite(p) && p > 0) ? String(p) : '';
+    if (qty && !qty.value) qty.value = '1';
+    renderOrderPreview();
+    var modal = $('compareModal');
+    if (modal && modal.classList.contains('open')) {
+      var close = $('compareClose'); if (close) close.click();
+    }
+    if (location.hash !== '#orders') location.hash = 'orders';
+    else {
+      var sec = $('orders');
+      if (sec) sec.scrollIntoView({ block:'start' });
+    }
+    setTimeout(function(){
+      var name = $('a3OrdCustName');
+      if (name && !name.value) name.focus({ preventScroll:true });
+    }, 350);
+  });
+
+  /* ================= Digital services inquiry ================= */
+  function digiMessage(name){
+    return 'မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ ' + name +
+      ' ဝန်ဆောင်မှု အကြောင်း မေးချင်ပါတယ်။ ရရှိနိုင်မရှိ၊ package / သက်တမ်းနဲ့ ဈေးနှုန်း ပြောပြပေးပါခင်ဗျာ။';
+  }
+  document.querySelectorAll('[data-a3-digi]').forEach(function(a){
+    var name = a.getAttribute('data-a3-digi');
+    var via = a.getAttribute('data-a3-digi-via');
+    if (via === 'telegram') a.href = tgLink(digiMessage(name));
+    a.addEventListener('click', function(){
+      var note = $('a3DigiNote');
+      if (via === 'viber') {
+        copyText(digiMessage(name), function(){
+          if (note) note.textContent = name + ' မေးမြန်းစာကို ကူးယူပြီးပါပြီ ✓ — Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။';
+        });
+      } else {
+        copyText(digiMessage(name));
+        if (note) note.textContent = 'Telegram မှာ စာသား အသင့်ဖြည့်ပေးထားပါတယ် ✓ — Send နှိပ်ရုံပါပဲ။';
+      }
+    });
+  });
+
+  /* Viber buttons elsewhere in this feature copy their message first. */
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('[data-a3-copy-msg]') : null;
+    if (a) copyText(a.getAttribute('data-a3-copy-msg') || '');
+  });
+})();
+</script>
+</body>"""
+
 </html>
