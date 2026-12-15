@@ -7940,6 +7940,40 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 })();
 </script>
 
+
+<!-- a3-data-protect: IC data watermark + copy deterrents (web cannot fully block screenshots) -->
+<style>
+#a3wm{position:fixed;inset:-20%;z-index:99990;pointer-events:none;display:none;opacity:.13;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='220'%3E%3Ctext x='10' y='120' font-family='Arial,sans-serif' font-size='44' font-weight='700' fill='%230b2a5b' transform='rotate(-24 170 110)'%3EA3Tech%3C/text%3E%3C/svg%3E");
+ background-repeat:repeat}
+#a3wm.on{display:block}
+#icfWrap,#icfWrap *:not(input):not(textarea){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#icfWrap img{-webkit-user-drag:none}
+@media print{#icfWrap,#a3wm{display:none!important}}
+</style>
+<script>
+(function(){
+ var wm=document.createElement('div');wm.id='a3wm';wm.setAttribute('aria-hidden','true');
+ function wrap(){return document.getElementById('icfWrap')}
+ function sync(){var w=wrap();var open=!!w&&(w.classList.contains('open')||w.getAttribute('aria-hidden')==='false');
+   wm.classList.toggle('on',open)}
+ function init(){document.body.appendChild(wm);sync();
+  var w=wrap();if(w&&window.MutationObserver){
+   new MutationObserver(sync).observe(w,{attributes:true,attributeFilter:['class','aria-hidden','style']});}
+  setInterval(sync,800);}
+ function inIc(e){var w=wrap();return !!(w&&e.target&&w.contains(e.target))}
+ function editable(e){var n=e.target;return n&&(n.tagName==='INPUT'||n.tagName==='TEXTAREA'||n.isContentEditable)}
+ ['contextmenu','copy','cut','selectstart','dragstart'].forEach(function(ev){
+  document.addEventListener(ev,function(e){if(inIc(e)&&!editable(e))e.preventDefault()},true);});
+ document.addEventListener('keydown',function(e){
+  if(!inIc(e)||editable(e))return;
+  var k=String(e.key||'').toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','x','a','s','p'].indexOf(k)>=0)e.preventDefault();
+ },true);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
 </body>
 
 </html>
