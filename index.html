@@ -7189,7 +7189,7 @@ obs.observe(document.body,{childList:true,subtree:true,characterData:true,attrib
 (function(){'use strict';
 /* Website-known app versions. Banner shows only when the feed versionCode is
    HIGHER than these baselines AND an https apkUrl is present. */
-var BASE={a3tech:{code:47,name:'3.28',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
+var BASE={a3tech:{code:50,name:'3.29',label:'A3tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
           icfinder:{code:32,name:'1.31',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
 var FEED='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&sheet=Feed&tq='
   +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes' or A='promoText' or A='promoSub' or A='promoUrl' or A='promo' or A='promotion' or A='digiVpnPrice' or A='digiCanvaPrice' or A='digiNetflixPrice' or A='digiSpotifyPrice' or A='digiCapcutPrice' or A='digiWindowsPrice' or A='digiOfficePrice' or A='review1Name' or A='review1Text' or A='review2Name' or A='review2Text' or A='review3Name' or A='review3Text'");
