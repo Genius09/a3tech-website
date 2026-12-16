@@ -748,6 +748,8 @@
     font-family:"Archivo","Noto Sans Myanmar",sans-serif;
   }
   @media (prefers-color-scheme: dark){ .icf-price-list .pv{color:#fdba74} }
+  .icf-price-hit{background:rgba(249,115,22,.12);border:1.5px solid rgba(249,115,22,.5);border-radius:14px;padding:12px 15px;margin-bottom:14px;font-size:14.5px;font-weight:700;line-height:1.75}
+  .icf-price-hit[hidden]{display:none}
   .icf-price-locked{
     background:var(--surface);border:1.5px dashed rgba(249,115,22,.55);
     border-radius:18px;padding:30px 22px;text-align:center;margin-top:6px;
@@ -4500,32 +4502,75 @@ function renderPriceError(body){
     icPriceState='idle'; icPriceError=''; renderPriceList();
   });
 }
+
+// Price rows are named by Group (705A) / reference name, so an IC part
+// number search (KM8V7001JM) must first resolve part -> Group via the
+// grouped IC list (I: [group, part, ram, rom, ...]), then show that
+// Group's price row. Without this the price tab showed nothing at all
+// for part-number searches (user report 2026-12-16).
+function pricePartMatches(qC){
+  var out={};
+  if(!qC||qC.length<3||typeof I==='undefined'||!I||!I.length) return out;
+  I.forEach(function(r){
+    var part=String(r[1]||''),partC=icfCompact(part);
+    if(!partC) return;
+    if(partC.indexOf(qC)>=0||(partC.length>=6&&qC.indexOf(partC)>=0)){
+      var g=String(r[0]||'').toUpperCase();
+      if(!out[g]) out[g]=[];
+      out[g].push({part:part,group:g,sub:[r[2],r[3]].filter(Boolean).join('/')});
+    }
+  });
+  return out;
+}
+function priceRowGroup(name){
+  var toks=String(name||'').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);
+  for(var i=0;i<toks.length;i++) if(/^(515|614|705)[ABC]$/.test(toks[i])) return toks[i];
+  return '';
+}
 function renderPriceData(body,D){
   var html='';
   if(D.note) html+='<div class="icf-price-note-bar">⚠️ '+esc(D.note)+'</div>';
   if(D.updated) html+='<div class="icf-price-note-bar"><span>နောက်ဆုံး ပြင်ဆင်ချိန်:</span> '+esc(D.updated)+'</div>';
   html+='<div class="icf-price-tools">'+
-    '<input type="search" id="icfPriceQ" placeholder="ဈေးနှုန်း ရှာရန်… ဥပမာ 515A, Mi 512" aria-label="IC ဈေးနှုန်း ရှာရန်" autocomplete="off" />'+
-    '<button type="button" id="icfPriceCopy">စာရင်း ကူးယူရန်</button></div>';
+    '<input type="search" id="icfPriceQ" placeholder="ဈေးနှုန်း ရှာရန်… ဥပမာ KM8V7001JM, 705A, Mi 512" aria-label="IC ဈေးနှုန်း ရှာရန်" autocomplete="off" />'+
+    '<button type="button" id="icfPriceCopy">စာရင်း ကူးယူရန်</button></div>'+
+    '<div class="icf-price-hit" id="icfPriceHit" hidden></div>'+
+    '<div class="icf-price-hit" id="icfPriceNone" hidden>ရှာမတွေ့ပါ — IC နံပါတ် အပြည့်/အတို (ဥပမာ KM8V7001JM) သို့မဟုတ် Group (ဥပမာ 705A) နဲ့ ရှာကြည့်ပေးပါ။</div>';
   D.sections.forEach(function(sec){
     html+='<div class="icf-price-sec"><h3>'+esc(sec.title)+'</h3><ul class="icf-price-list">'+
       sec.rows.map(function(r){
-        return '<li data-pname="'+esc(String(r[0]).toLowerCase())+'"><span class="pn">'+esc(r[0])+
+        return '<li data-pname="'+esc(String(r[0]).toLowerCase())+'" data-pgroup="'+esc(priceRowGroup(r[0]))+'"><span class="pn">'+esc(r[0])+
           '</span><span class="pv">'+esc(fmtKs(r[1]))+'</span></li>';
       }).join('')+'</ul></div>';
   });
   body.innerHTML=html;
   $('icfPriceQ').addEventListener('input',function(){
-    var q=this.value.trim().toLowerCase();
+    var q=this.value.trim().toLowerCase(),qC=icfCompact(q);
+    var partHits=pricePartMatches(qC),hitLines=[];
+    Object.keys(partHits).forEach(function(g){
+      partHits[g].slice(0,4).forEach(function(h){
+        hitLines.push('🔎 '+h.part+' → Group '+h.group+(h.sub?' · '+h.sub:''));
+      });
+    });
+    var hitBox=$('icfPriceHit');
+    if(hitBox){
+      hitBox.hidden=!hitLines.length;
+      hitBox.innerHTML=hitLines.slice(0,8).map(esc).join('<br>');
+    }
+    var anyAll=false;
     body.querySelectorAll('.icf-price-sec').forEach(function(sec){
       var any=false;
       sec.querySelectorAll('li').forEach(function(li){
-        var show=!q||li.getAttribute('data-pname').indexOf(q)>=0;
+        var pname=li.getAttribute('data-pname')||'';
+        var show=!q||pname.indexOf(q)>=0||(qC.length>=3&&icfCompact(pname).indexOf(qC)>=0)||
+          !!(li.getAttribute('data-pgroup')&&partHits[li.getAttribute('data-pgroup')]);
         li.style.display=show?'':'none';
-        if(show) any=true;
+        if(show){any=true;anyAll=true;}
       });
       sec.style.display=any?'':'none';
     });
+    var noneBox=$('icfPriceNone');
+    if(noneBox) noneBox.hidden=!q||anyAll;
   });
   $('icfPriceCopy').addEventListener('click',function(){
     var lines=[];
@@ -4560,6 +4605,16 @@ function renderPriceList(){
 }
 function icPriceAnswerText(qLower,D){
   var qC=icfCompact(qLower),hits=[];
+  var partHits=pricePartMatches(qC);
+  Object.keys(partHits).forEach(function(g){
+    icPriceRows(D).forEach(function(r){
+      if(priceRowGroup(r.name)===g){
+        partHits[g].slice(0,3).forEach(function(h){
+          hits.push({name:h.part+' (Group '+g+(h.sub?' · '+h.sub:'')+')',price:r.price});
+        });
+      }
+    });
+  });
   if(qC.length>=3){
     icPriceRows(D).forEach(function(r){
       var parts=r.name.toLowerCase().split('/').map(function(p){return icfCompact(p);});
