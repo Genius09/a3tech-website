@@ -4250,22 +4250,46 @@ function loadIcData(cb){
   if (cb) icDataWaiters.push(cb);
   if (icDataState==='loading') return;
   icDataState='loading';
-  var sc=document.createElement('script');
-  sc.src='assets/ic-data.js?v=20261215b';
-  sc.async=true;
-  sc.onload=function(){
-    var b=window.A3_IC_BLOB||{};
-    _k=b.k;_n=b.n;_h=b.h;_d=b.d;
-    icDataState=_d?'ready':'idle';
+  /* Resolve against the page directory so the data file is found even
+     when the site is opened without a trailing slash or from a
+     sub-path / in-app browser. Retry a few times with a fresh URL:
+     a single slow or interrupted download on mobile data must not
+     leave IC Finder showing a no-connection error. */
+  var base=window.location.pathname.replace(/[^/]*$/,'');
+  var attempt=0;
+  function finish(ok){
+    icDataState=ok?'ready':'idle';
     var w=icDataWaiters;icDataWaiters=[];
-    w.forEach(function(f){f(!!_d);});
-  };
-  sc.onerror=function(){
-    icDataState='idle';
-    var w=icDataWaiters;icDataWaiters=[];
-    w.forEach(function(f){f(false);});
-  };
-  document.head.appendChild(sc);
+    w.forEach(function(f){f(ok);});
+  }
+  function tryLoad(){
+    attempt++;
+    var sc=document.createElement('script');
+    sc.async=true;
+    var done=false;
+    var timer=setTimeout(function(){ fail(); },20000);
+    function cleanup(){
+      clearTimeout(timer);
+      if(sc.parentNode) sc.parentNode.removeChild(sc);
+    }
+    function fail(){
+      if(done) return; done=true; cleanup();
+      if(attempt<3){ setTimeout(tryLoad,600*attempt); }
+      else finish(false);
+    }
+    sc.onload=function(){
+      if(done) return;
+      var b=window.A3_IC_BLOB||{};
+      if(!b.d){ fail(); return; }
+      done=true; cleanup();
+      _k=b.k;_n=b.n;_h=b.h;_d=b.d;
+      finish(true);
+    };
+    sc.onerror=fail;
+    sc.src=base+'assets/ic-data.js?v=20261216'+(attempt>1?'&r='+attempt+'_'+Date.now():'');
+    (document.head||document.documentElement).appendChild(sc);
+  }
+  tryLoad();
 }
 function concatBytes(parts){
   var len=0,i;
@@ -4562,7 +4586,7 @@ var ERR={
   signature:'Code မမှန်ပါ။ ဆိုင်မှ ထုတ်ပေးသော Code ဟုတ်မဟုတ် စစ်ပါ။',
   device:'ဒီ Code က ဒီ Device အတွက် မဟုတ်ပါ။ အပေါ်က Device ID အမှန်နဲ့ Code အသစ် တောင်းပါ။',
   expired:'သက်တမ်း ကုန်သွားပါပြီ။ Code အသစ် တောင်းပါ။',
-  data:'Data ဖွင့်လို့ မရပါ။ စာမျက်နှာကို ပြန် load လုပ်ပြီး ထပ်စမ်းပါ။'
+  data:'IC Data ရယူလို့ မရသေးပါ။ အင်တာနက် ချိတ်ဆက်မှု စစ်ပြီး IC Finder ကို ပြန်ဖွင့်ပေးပါ — အလိုအလျောက် ထပ်ကြိုးစားပေးပါမယ်။'
 };
 function fmtExp(d){
   if(!d) return 'သက်တမ်းမကုန် (Lifetime)';
@@ -7489,8 +7513,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 (function(){
   'use strict';
   function $(id){ return document.getElementById(id); }
- function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+ function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
   function fmt(n){ return Number(n || 0).toLocaleString('en-US'); }
   var TG = 'https://t.me/athreetech';
   var VIBER = 'viber://add?number=959669292623'; /* shop 09669292623 */

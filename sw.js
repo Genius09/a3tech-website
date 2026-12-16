@@ -1,6 +1,6 @@
 /* AAA TECH service worker — app-shell cache only.
    Prices, update feed and APIs are network-only: never cached. */
-var CACHE='a3-shell-v10';
+var CACHE='a3-shell-v11';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg','./apple-touch-icon.svg'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
@@ -23,6 +23,15 @@ self.addEventListener('fetch',function(e){
       caches.open(CACHE).then(function(c){c.put('./index.html',copy);});
       return res;
     }).catch(function(){return caches.match('./index.html');}));
+    return;
+  }
+  /* IC data: network-first so a stale/interrupted cached copy can
+     never stick; fall back to cache only when truly offline. */
+  if(url.pathname.indexOf('/assets/ic-data.js')!==-1){
+    e.respondWith(fetch(req).then(function(res){
+      if(res&&res.ok){var copy=res.clone();caches.open(CACHE).then(function(c){c.put(req,copy);});}
+      return res;
+    }).catch(function(){return caches.match(req,{ignoreSearch:true});}));
     return;
   }
   e.respondWith(caches.match(req).then(function(hit){
