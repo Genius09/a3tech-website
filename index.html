@@ -4301,7 +4301,7 @@ function loadIcData(cb){
       finish(true);
     };
     sc.onerror=fail;
-    sc.src=base+'assets/ic-data.js?v=20261216b'+(attempt>1?'&r='+attempt+'_'+Date.now():'');
+    sc.src=base+'assets/ic-data.js?v=20261216c'+(attempt>1?'&r='+attempt+'_'+Date.now():'');
     (document.head||document.documentElement).appendChild(sc);
   }
   tryLoad();
@@ -4546,6 +4546,15 @@ function renderPriceData(body,D){
   body.innerHTML=html;
   $('icfPriceQ').addEventListener('input',function(){
     var q=this.value.trim().toLowerCase(),qC=icfCompact(q);
+    if(qC.length>=3&&(!I||!I.length)&&!this.dataset.icRetry){
+      this.dataset.icRetry='1';
+      var self=this;
+      loadIcData(function(ok){
+        delete self.dataset.icRetry;
+        if(ok&&!booted){try{initData(decryptData());booted=true;}catch(e){}}
+        if(document.body.contains(self)) self.dispatchEvent(new Event('input'));
+      });
+    }
     var partHits=pricePartMatches(qC),hitLines=[];
     Object.keys(partHits).forEach(function(g){
       partHits[g].slice(0,4).forEach(function(h){
@@ -8175,6 +8184,55 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+
+<!-- A3-RESPONSIVE-FIX-20261216: phone overflow / right cut-off / lang overlap -->
+<style>
+html,body{width:100%;max-width:100%;overflow-x:clip}
+main,main>section,main>div,.wrap,.icf-promo,.icf-promo>*,#icfWrap,#icfDetail,.icf-body,.icf-head{min-width:0;max-width:100%}
+.wrap{width:100%}
+.icf-promo{grid-template-columns:minmax(0,1fr);overflow:clip}
+.icf-promo-search,.icf-price-tools,.icf-tabs,.icf-chips,.icf-promo-chips{max-width:100%}
+.icf-promo-search input,.icf-price-tools input[type=search]{flex:1 1 auto;min-width:0;width:auto}
+.icf-promo-chips,.icf-tabs,.icf-chips{overflow-x:auto;overscroll-behavior-x:contain}
+.icf-gift-banner,.icf-features li,.icf-trial-banner,.icf-price-note,.icf-price-hit,.icf-price-note-bar,#icfAcct{overflow-wrap:anywhere}
+.icf-price-rows li,.icf-price-list li{min-width:0;flex-wrap:wrap}
+.icf-price-rows .plan{min-width:0}
+.icf-price-rows .now,.icf-price-list .pv{margin-left:auto}
+.icf-price-list .pn{min-width:0;overflow-wrap:anywhere}
+#a3BackBar .wrap{width:100%}
+#a3BackBar button{flex:none}
+.a3-lang{left:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:72}
+.a3-lang button{min-height:34px!important;padding:3px 7px;min-width:34px}
+body.a3-sub main{padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(max-width:430px){
+  .wrap{padding-left:12px;padding-right:12px}
+  section{padding-top:28px}
+  .icf-promo{padding:20px 14px;border-radius:20px}
+  .icf-promo h2{font-size:22px}
+  .icf-promo-search{gap:6px}
+  .icf-promo-search input{padding:12px 14px;font-size:16px}
+  .icf-promo-search button{padding:0 16px}
+  .icf-price-rows li{padding:10px 12px;gap:6px 8px}
+  .icf-price-rows .plan{min-width:58px}
+  .icf-price-rows .now{font-size:16px}
+  .icf-gift-banner{padding:11px 12px}
+  .icf-gift-banner b{font-size:15px}
+  .icf-features{font-size:14.5px}
+  .icf-activate-box{padding:14px}
+  #a3BackBar .wrap{gap:8px}
+  #a3BackBar button{padding:9px 10px;font-size:14.5px}
+  .icf-body{padding-left:12px;padding-right:12px}
+  .icf-head{padding-left:12px;padding-right:12px}
+  .icf-price-tools button{padding:10px 12px}
+}
+@media(max-width:360px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .icf-promo{padding:18px 12px}
+  .icf-promo-search button{padding:0 13px}
+  .icf-price-rows .plan{min-width:0}
+  .a3-lang{left:8px}
+}
+</style>
 
 </body>
 
