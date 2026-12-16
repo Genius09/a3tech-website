@@ -846,6 +846,13 @@
     padding:15px;font-size:17px;font-weight:800;min-height:56px;cursor:pointer;
   }
   #licGo:hover{filter:brightness(1.15)}
+  .icf-lic-card label.lic-remember{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;font-weight:400}
+  .lic-remember input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#c2410c;cursor:pointer}
+  .lic-remember b{display:block;font-size:15px;line-height:1.6}
+  .lic-remember small{display:block;color:var(--muted);font-size:13px;line-height:1.65;margin-top:2px}
+  #licClearRow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;font-size:14px;font-weight:700}
+  #licClearRow[hidden]{display:none}
+  #licClearSaved{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;font-weight:700;cursor:pointer}
   #licMsg{margin-top:14px;font-size:14.5px;line-height:1.75;color:var(--accent);font-weight:700}
   #licMsg:empty{display:none}
   .icf-lic-note{font-size:13.5px!important;margin:16px 0 0!important}
@@ -2949,10 +2956,16 @@ input,select,textarea{font-size:16px}
         </div>
         <label for="licCode">Activation Code</label>
         <textarea id="licCode" rows="4" placeholder="XXXX-XXXX-XXXX-…" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+        <label class="lic-remember" for="licRemember">
+          <input id="licRemember" type="checkbox" />
+          <span><b>ဒီ Device မှာ Code မှတ်ထားရန်</b>
+          <small>အမှန်ခြစ်ထားရင် နောက်တစ်ခါ Website ပြန်ဖွင့်ရင် Code ပြန်ရိုက်စရာ မလိုပါ — အလိုအလျောက် ဝင်ပေးပါမယ်။ မခြစ်ထားရင် လုံခြုံရေးအတွက် ဖွင့်တိုင်း Code ပြန်ရိုက်ရပါမယ်။ ကိုယ့် Device မှာပဲ ခြစ်ပါ — သူများနဲ့ မျှသုံးတဲ့ Device မှာ မခြစ်ပါနဲ့။</small></span>
+        </label>
+        <div id="licClearRow" hidden><span>🔐 ဒီ Device မှာ မှတ်ထားတဲ့ Code ရှိပါတယ်။</span><button id="licClearSaved" type="button">မှတ်ထားတာ ဖျက်ရန်</button></div>
         <button id="licGo" type="button">Activate လုပ်ရန်</button>
         <button id="licBack" type="button" hidden>← အခမဲ့ ဆက်ရှာရန်</button>
         <div id="licMsg" aria-live="polite"></div>
-        <p class="icf-lic-note">အခကြေးငွေ Package အတွက် AYA Pay MMQR (ဆက်သွယ်ရန် အပိုင်းက “ငွေပေးချေရန်”) ဖြင့် ငွေချေပြီး screenshot ကို Device ID နဲ့အတူ ပို့ပေးပါ။ Website Device ID သည် App ထဲက Device ID နှင့် မတူပါ။ ဒီ ID အတွက် Code သီးသန့် တောင်းယူပါ။ လုံခြုံရေးအတွက် စာမျက်နှာကို ပိတ်ပြီး ပြန်ဖွင့်တိုင်း Code ကို ပြန်ထည့်ရပါမယ် — Code ကို သိမ်းထားပေးပါ။</p>
+        <p class="icf-lic-note">အခကြေးငွေ Package အတွက် AYA Pay MMQR (ဆက်သွယ်ရန် အပိုင်းက “ငွေပေးချေရန်”) ဖြင့် ငွေချေပြီး screenshot ကို Device ID နဲ့အတူ ပို့ပေးပါ။ Website Device ID သည် App ထဲက Device ID နှင့် မတူပါ။ ဒီ ID အတွက် Code သီးသန့် တောင်းယူပါ။ “ဒီ Device မှာ Code မှတ်ထားရန်” ကို အမှန်ခြစ်ထားမှသာ Code ကို ဒီ Device / browser ထဲမှာ လုံခြုံအောင် (encrypted) သိမ်းပြီး နောက်တစ်ခါ အလိုအလျောက် ဝင်ပေးပါမယ်။ မခြစ်ထားရင် စာမျက်နှာပိတ်ပြီး ပြန်ဖွင့်တိုင်း Code ပြန်ထည့်ရပါမယ် — Code ကို သိမ်းထားပေးပါ။ မှတ်ထားတာကို “မှတ်ထားတာ ဖျက်ရန်” သို့မဟုတ် Deactivate နဲ့ အချိန်မရွေး ဖျက်နိုင်ပါတယ်။</p>
       </div>
     </div>
     <div id="icfMain" hidden>
@@ -4315,8 +4328,8 @@ function decryptData(){
 }
 // ---- IC price list (paid only, server-fetched) ----
 // Prices are NOT embedded in this page. After a paid activation code is
-// verified locally, the entered code (kept in memory only, never stored)
-// is sent once to the shop server (Apps Script action=ic_prices), which
+// verified locally, the entered code (in memory; encrypted on this
+// device only if the user ticked "remember") is sent once to the shop server (Apps Script action=ic_prices), which
 // re-verifies code + device and returns the price list. Free /
 // unregistered users never trigger the fetch and only see the locked
 // message. There is deliberately NO embedded fallback: if the server
@@ -4327,7 +4340,68 @@ var icPriceState = 'idle';       // idle | loading | ready | error
 var icPriceError = '';           // network | unauthorized | server | locked
 var icPriceSeq = 0;              // invalidates in-flight fetches on deactivate
 var icPriceWaiters = [];
-var licCodeMem = '';             // entered activation code, memory only
+var licCodeMem = '';             // entered activation code (memory; see remember-me below)
+
+// ---- optional remember-me for the activation code (opt-in only) ----
+// Default OFF: the code stays in memory only and must be re-entered on
+// every visit (previous behaviour). If the user ticks "ဒီ Device မှာ Code
+// မှတ်ထားရန်", the code is AES-GCM encrypted with a NON-EXTRACTABLE
+// WebCrypto key kept in IndexedDB on this device/browser only; the
+// plaintext code is never written to localStorage, cookies or any server.
+// "မှတ်ထားတာ ဖျက်ရန်", Deactivate, or clearing browser site data removes
+// it. Honest limit: a same-origin script could ask the browser to decrypt,
+// so the UI warns to tick it only on the user's own device.
+var licRemembered=false, licAutoTried=false, licCurrent=null;
+function licStoreAvailable(){try{return !!(window.indexedDB&&window.crypto&&crypto.subtle&&crypto.getRandomValues);}catch(e){return false;}}
+function licStoreDb(){return new Promise(function(res,rej){var rq=indexedDB.open('a3icf-secure-v1',1);rq.onupgradeneeded=function(){rq.result.createObjectStore('kv');};rq.onsuccess=function(){res(rq.result);};rq.onerror=function(){rej(rq.error);};});}
+function licStoreOp(mode,fn){return licStoreDb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv',mode);var rq=fn(tx.objectStore('kv'));tx.oncomplete=function(){db.close();res(rq?rq.result:undefined);};tx.onerror=function(){db.close();rej(tx.error);};tx.onabort=function(){db.close();rej(tx.error);};});});}
+function licStoreGet(k){return licStoreOp('readonly',function(st){return st.get(k);});}
+function licStorePut(k,v){return licStoreOp('readwrite',function(st){return st.put(v,k);});}
+function licStoreDel(k){return licStoreOp('readwrite',function(st){return st.delete(k);});}
+function updateLicRememberUI(){try{var row=$('licClearRow');if(row)row.hidden=!licRemembered;var cb=$('licRemember');if(cb&&licRemembered)cb.checked=true;}catch(e){}}
+function licRememberProbe(){
+  if(!licStoreAvailable())return Promise.resolve(false);
+  return licStoreGet('licCodeEnc').then(function(enc){licRemembered=!!(enc&&enc.data);updateLicRememberUI();return licRemembered;}).catch(function(){return false;});
+}
+function licRememberSave(code){
+  if(!licStoreAvailable())return Promise.resolve(false);
+  return licStoreGet('licKey').then(function(key){
+    if(key)return key;
+    return crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']).then(function(k){
+      return licStorePut('licKey',k).then(function(){return k;});
+    });
+  }).then(function(key){
+    var iv=crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,utf8Bytes(code)).then(function(buf){
+      return licStorePut('licCodeEnc',{v:1,iv:Array.prototype.slice.call(iv),data:Array.prototype.slice.call(new Uint8Array(buf)),savedAt:Date.now()});
+    });
+  }).then(function(){licRemembered=true;updateLicRememberUI();return true;}).catch(function(){return false;});
+}
+function licRememberLoad(){
+  if(!licStoreAvailable())return Promise.resolve('');
+  return Promise.all([licStoreGet('licKey'),licStoreGet('licCodeEnc')]).then(function(r){
+    var key=r[0],enc=r[1];
+    if(!key||!enc||!enc.iv||!enc.data){licRemembered=false;updateLicRememberUI();return '';}
+    licRemembered=true;updateLicRememberUI();
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(enc.iv)},key,new Uint8Array(enc.data))
+      .then(function(buf){return utf8Text(new Uint8Array(buf));});
+  }).catch(function(){return '';});
+}
+function licRememberClear(){
+  licRemembered=false;
+  try{var cb=$('licRemember');if(cb)cb.checked=false;}catch(e){}
+  updateLicRememberUI();
+  if(!licStoreAvailable())return Promise.resolve(true);
+  return Promise.all([licStoreDel('licCodeEnc'),licStoreDel('licKey')]).then(function(){return true;}).catch(function(){return false;});
+}
+function tryRememberedActivation(){
+  if(activated||licAutoTried)return;
+  licAutoTried=true;
+  licRememberLoad().then(function(code){
+    if(!code||activated)return;
+    doActivate(code,$('licGo'),true);
+  });
+}
 function fmtKs(n){return Number(n).toLocaleString('en-US')+' ကျပ်';}
 function icPriceFlush(err,D){
   var w=icPriceWaiters; icPriceWaiters=[];
@@ -4598,8 +4672,9 @@ var icfBrandSel='',icfGroupSel='',icfCatSel='',icfShown=60,icfIcShown=60,icfFavO
 var icfFavs={},icfRecents=[],icfIcExpand=null,icfCopyTexts=[];
 var F=null,M=null,I=null;
 // ---- free 50 searches, then paid license (unlimited while valid) ----
-// Only the used-count is kept, in this browser; the activation code itself
-// is never stored and must be re-entered after a reload (as before).
+// Only the used-count is kept by default, in this browser; the activation
+// code is stored (encrypted, this device only) only if the user ticked
+// "ဒီ Device မှာ Code မှတ်ထားရန်" — otherwise it is re-entered each visit.
 var FREE_LIMIT=50,FREE_KEY='a3icf_free_used_v1';
 // Technician account (name / phone / shop) must exist before any free
 // search; a paid activation code bypasses registration entirely.
@@ -4782,6 +4857,17 @@ document.querySelectorAll('.icf-plan').forEach(function(btn){
   });
 });
 updateFreeUI();
+licRememberProbe();
+$('licRemember').addEventListener('change',function(){
+  if(!this.checked&&licRemembered){
+    licRememberClear();
+    $('licMsg').textContent='မှတ်ထားတဲ့ Code ကို ဖျက်ပြီးပါပြီ — နောက်တစ်ခါ Code ပြန်ရိုက်ရပါမယ်။';
+  }
+});
+$('licClearSaved').addEventListener('click',function(){
+  licRememberClear();
+  $('licMsg').textContent='မှတ်ထားတဲ့ Code ကို ဖျက်ပြီးပါပြီ — နောက်တစ်ခါ Code ပြန်ရိုက်ရပါမယ်။';
+});
 $('icfGoPaid').addEventListener('click',function(){showPaywall(freeRemaining()<=0);});
 $('licBack').addEventListener('click',function(){
   if(!hasTechAcct()){showRegister();return;}
@@ -4840,6 +4926,7 @@ function openPanel(e){
   }else{
     showPaywall(true);
   }
+  if(!activated) tryRememberedActivation();
 }
 function closePanel(){
   $('icfDetail').classList.remove('open');
@@ -4906,38 +4993,78 @@ $('licGo').addEventListener('click',function(){
   msg.textContent='';
   setTimeout(function(){doActivate(code,btn);},30);
 });
-function doActivate(code,btn){
+function doActivate(code,btn,fromRemembered){
   var msg=$('licMsg');
   if(!_d){
     if(btn) btn.disabled=true;
     msg.textContent='IC data ရယူနေပါတယ်…';
     loadIcData(function(ok){
       if(btn) btn.disabled=false;
-      if(ok){ doActivate(code,btn); }
-      else { msg.textContent=ERR.data; }
+      if(ok){ doActivate(code,btn,fromRemembered); }
+      else { if(fromRemembered)licAutoTried=false; msg.textContent=ERR.data; }
     });
     return;
   }
   function resetBtn(){btn.disabled=false;btn.textContent='Activate လုပ်ရန်';}
   var lic=verifyActivation(code,deviceBytes());
-  if(!lic.ok){resetBtn();msg.textContent=ERR[lic.err]||ERR.signature;return;}
+  if(!lic.ok){
+    resetBtn();
+    if(fromRemembered){
+      licRememberClear();
+      if(!$('icfLic').hidden||freeRemaining()<=0||!hasTechAcct()) showPaywall(freeRemaining()<=0);
+      msg.textContent='မှတ်ထားတဲ့ Code ကို သုံးလို့ မရတော့ပါ — ဖျက်ပေးထားပါတယ်။ '+(ERR[lic.err]||ERR.signature);
+    }else{
+      msg.textContent=ERR[lic.err]||ERR.signature;
+    }
+    return;
+  }
   var D;
   try{D=decryptData();}catch(e){resetBtn();msg.textContent=ERR.data;return;}
   resetBtn();
   activated=true;
+  licCurrent=lic;
   licCodeMem=code; icPriceData=null; icPriceState='idle'; icPriceError='';
   cancelPendingSearch();
+  var wantRemember=!!($('licRemember')&&$('licRemember').checked);
+  if(fromRemembered){
+    licRemembered=true;updateLicRememberUI();
+  }else if(wantRemember){
+    licRememberSave(code).then(function(ok){
+      if(!ok){licRemembered=false;updateLicRememberUI();}
+      if(activated&&licCurrent)renderLicAcct();
+    });
+  }else{
+    licRememberClear();
+  }
   updateFreeUI();
   msg.textContent='';
   $('licCode').value='';
   $('icfLic').hidden=true;
   $('icfReg').hidden=true;
   $('icfMain').hidden=false;
+  renderLicAcct(wantRemember&&!fromRemembered);
+  if(!booted){initData(D);booted=true;}else{renderModels();renderIcs();}
+  fetchIcPrices(function(err){
+    if(activated&&!err&&!$('icfPanePrice').hidden) renderPriceList();
+  });
+  icfApplyPendingRoute();
+  $('icfWrap').scrollTop=0;
+  if(window.innerWidth>820) setTimeout(function(){$('icfQ').focus({preventScroll:true});},80);
+}
+
+function renderLicAcct(rememberPending){
+  if(!licCurrent)return;
+  var remembered=licRemembered||rememberPending;
   var acct=$('icfAcct');
   acct.hidden=false;
-  acct.innerHTML='<span>👤 <b></b> · Paid လိုင်စင် · အကြိမ်အကန့်အသတ်မရှိ · သက်တမ်း: '+esc(fmtExp(lic.expiryDay))+' · Device: '+esc(devIdStr)+'</span>'+
-    '<button id="licOut" type="button">Deactivate</button>';
-  acct.querySelector('b').textContent=lic.name||'Technician';
+  acct.innerHTML='<span style="flex:1 1 auto">👤 <b></b> · Paid လိုင်စင် · အကြိမ်အကန့်အသတ်မရှိ · သက်တမ်း: '+esc(fmtExp(licCurrent.expiryDay))+' · Device: '+esc(devIdStr)+(remembered?' · 🔐 Code မှတ်ထားပြီး':'')+'</span>'+
+    (remembered?'<button id="licForget" type="button" class="acct-edit">မှတ်ထားတာ ဖျက်ရန်</button>':'')+
+    '<button id="licOut" type="button" style="margin-left:0">Deactivate</button>';
+  acct.querySelector('b').textContent=licCurrent.name||'Technician';
+  var forgetBtn=$('licForget');
+  if(forgetBtn)forgetBtn.addEventListener('click',function(){
+    licRememberClear().then(function(){if(activated)renderLicAcct();});
+  });
   var outBtn=$('licOut'),confirming=false;
   outBtn.addEventListener('click',function(){
     if(!confirming){
@@ -4948,16 +5075,10 @@ function doActivate(code,btn){
     }
     deactivate();
   });
-  if(!booted){initData(D);booted=true;}else{renderModels();renderIcs();}
-  fetchIcPrices(function(err){
-    if(activated&&!err&&!$('icfPanePrice').hidden) renderPriceList();
-  });
-  icfApplyPendingRoute();
-  $('icfWrap').scrollTop=0;
-  if(window.innerWidth>820) setTimeout(function(){$('icfQ').focus({preventScroll:true});},80);
 }
 function deactivate(){
-  activated=false;clearIcPrices();cancelPendingSearch();lastCountedKey='';
+  activated=false;licCurrent=null;licAutoTried=true;licRememberClear();
+  clearIcPrices();cancelPendingSearch();lastCountedKey='';
   var _pb=$('icfPriceBody'); if(_pb) _pb.innerHTML='';
   $('icfAcct').hidden=true;
   $('icfAcct').innerHTML='';
