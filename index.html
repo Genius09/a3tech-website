@@ -4286,7 +4286,7 @@ function loadIcData(cb){
       finish(true);
     };
     sc.onerror=fail;
-    sc.src=base+'assets/ic-data.js?v=20261216'+(attempt>1?'&r='+attempt+'_'+Date.now():'');
+    sc.src=base+'assets/ic-data.js?v=20261216b'+(attempt>1?'&r='+attempt+'_'+Date.now():'');
     (document.head||document.documentElement).appendChild(sc);
   }
   tryLoad();
@@ -5973,15 +5973,20 @@ $('icfIcMore').addEventListener('click',function(){icfIcShown+=60;renderIcs();})
 // ---- one big search: route Model / IC number / WiFi / OVP / glass ----
 var icfPendingRoute=null;
 function icfExactPartCat(q){
-  if(!ALL_ICS.length||/\s/.test(q)) return '';
-  var qc=icfCompact(q);if(qc.length<5) return '';
+  if(!ALL_ICS.length) return '';
+  var qc=icfCompact(q);
+  if(qc.length<6||!/[0-9]/.test(qc)||!/[a-z]/.test(qc)) return '';
+  var prefixCat='';
   for(var i=0;i<ALL_ICS.length;i++){
-    var e=ALL_ICS[i];
-    if(icfCompact(e.part)===qc&&
-       ['WiFi IC','Network IC','OVP IC','Power IC','Charger IC','Display IC','Audio IC','Baseband IC'].indexOf(e.cat)>=0)
-      return e.cat;
+    var e=ALL_ICS[i],pc=icfCompact(e.part);
+    if(!pc) continue;
+    if(pc===qc) return e.cat;
+    /* Partial part numbers as printed on the chip (e.g. KM8V7001JM
+       for KM8V7001JM-B810, with or without spaces/hyphens) must
+       route to the IC list too, including grouped Memory ICs. */
+    if(!prefixCat&&pc.indexOf(qc)===0) prefixCat=e.cat;
   }
-  return '';
+  return prefixCat;
 }
 function icfRouteWorthy(q){
   if(icfGlassKeyword(q)) return true;
