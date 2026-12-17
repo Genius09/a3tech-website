@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 ကိုယ်ပိုင် AI — Desktop</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Myanmar Text","Noto Sans Myanmar",Segoe UI,sans-serif;background:#0b1e3a;color:#fff}
+header{padding:16px 20px;background:#081630;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{font-size:22px;margin:0}.sub{opacity:.8;font-size:13px}
+select,button,input{font:inherit;border-radius:10px;border:1px solid #2b4a7a;padding:10px 14px}
+select{background:#12294d;color:#fff}button{background:#f5b301;color:#111;font-weight:700;cursor:pointer;border:none}
+button.ghost{background:#12294d;color:#fff;border:1px solid #2b4a7a;font-weight:400}
+#status{font-size:13px;padding:8px 20px;background:#0e2650}
+#chat{max-width:900px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:55vh}
+.msg{padding:12px 16px;border-radius:14px;white-space:pre-wrap;line-height:1.7;max-width:88%}
+.me{align-self:flex-end;background:#f5b301;color:#111}.ai{align-self:flex-start;background:#162f57}
+.quick{max-width:900px;margin:0 auto;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.bar{position:sticky;bottom:0;background:#081630;padding:12px 16px;display:flex;gap:8px;max-width:900px;margin:0 auto}
+.bar input{flex:1;background:#fff;color:#111;font-size:17px}.bar button{font-size:17px;padding:10px 22px}
+</style></head><body>
+<header><div><h1>🤖 A3 ကိုယ်ပိုင် AI</h1><div class="sub">Desktop · Windows 16GB RAM · Ollama Local Model · Owner တစ်ယောက်တည်း</div></div>
+<select id="model"><option value="qwen2.5:7b">qwen2.5:7b (အကြံပြု)</option><option value="qwen2.5:3b">qwen2.5:3b (မြန်)</option><option value="llama3.1:8b">llama3.1:8b</option></select>
+<button class="ghost" onclick="check()">🔄 စစ်ရန်</button><button class="ghost" onclick="clearChat()">🗑 ရှင်းရန်</button></header>
+<div id="status">Ollama စစ်နေသည်…</div>
+<div id="chat"></div>
+<div class="quick">
+<button class="ghost" onclick="ask('A3Tech ဝန်ဆောင်မှုတွေ ပြောပြပါ')">ℹ️ ဝန်ဆောင်မှုများ</button>
+<button class="ghost" onclick="ask('IC Finder ဈေးနှုန်းတွေ ပြောပြပါ')">🔍 IC Finder ဈေး</button>
+<button class="ghost" onclick="ask('Facebook Post စာသား တစ်ခု ရေးပေးပါ — IC Finder အကြောင်း')">📝 Facebook စာသား</button>
+<button class="ghost" onclick="ask('English တစ်ကြောင်း သင်ပေးပါ၊ အသံထွက်နဲ့ မြန်မာအဓိပ္ပာယ် ပါပါစေ')">🇬🇧 English လေ့ကျင့်ရန်</button>
+</div>
+<div class="bar"><input id="q" placeholder="မြန်မာလို မေးပါ…" onkeydown="if(event.key==='Enter')send()"><button onclick="send()">ပို့ရန်</button></div>
+<script>
+const SYSTEM=`You are A3 ကိုယ်ပိုင် AI, the private desktop assistant of Ko Ye Htut, owner of A3Tech / AAA TECH, a phone shop in Yangon, Myanmar. Reply in clear, simple Myanmar (Burmese) unless the user writes English. Keep answers short and step-by-step. Never invent prices or IC data; say TBC if unsure.
+A3Tech facts: Address တိုက်-5 / အခန်း10၊ ဇီဇဝါအိမ်ယာ၊ သံသုမာလမ်း၊ 15 ရပ်ကွက်၊ ရန်ကုန်မြို့. Call/Telegram/Viber 09669292623. Website https://genius09.github.io/a3tech-website/ Telegram https://t.me/athreetech
+Services: new/second phones, phone repair, accessories, Digital License (Zoom Pro, CapCut Pro 10,500 Ks/28 days, Figma Pro Edu 28,000 Ks/3 months), Technician IC Finder, Repair Tracking, Website/App Builder, Shop Manager, A3 Pharmacy, A3 Money, ad space.
+IC Finder: 865 models, 175 grouped ICs, free 50 searches, 7-day free trial. Promo until 2027-01-11: 1 month 9,900 Ks, 3 months 25,000 Ks, 1 year 69,000 Ks, lifetime one phone 199,000 Ks. Buy 3 months get 3 months free (limited, one phone, no cash exchange).
+You run locally on the owner PC via Ollama. You cannot post to Facebook, update apps, or browse the internet. For those, tell the owner to ask Muse.`;
+let history=JSON.parse(localStorage.getItem('a3desk')||'[]');
+const chat=document.getElementById('chat'),st=document.getElementById('status');
+function draw(){chat.innerHTML='';history.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'me':'ai');d.textContent=m.content;chat.appendChild(d)});window.scrollTo(0,document.body.scrollHeight)}
+function save(){localStorage.setItem('a3desk',JSON.stringify(history.slice(-40)))}
+async function check(){try{const r=await fetch('/api/tags');if(!r.ok)throw 0;const j=await r.json();const names=(j.models||[]).map(m=>m.name);st.textContent='✅ Ollama အလုပ်လုပ်နေပါတယ် · Model များ: '+(names.join(', ')||'မရှိသေးပါ — 2-Download-Model.bat ကို အရင် နှိပ်ပါ')}catch(e){st.textContent='❌ Ollama မတွေ့ပါ — 1-Install-Ollama.bat ကို အရင် နှိပ်ပြီး Ollama ဖွင့်ထားပါ'}}
+function ask(t){document.getElementById('q').value=t;send()}
+function clearChat(){history=[];save();draw()}
+async function send(){const q=document.getElementById('q');const text=q.value.trim();if(!text)return;q.value='';history.push({role:'user',content:text});draw();save();
+const wait={role:'assistant',content:'⏳ စဉ်းစားနေသည်… (Local Model မို့ ခဏ ကြာနိုင်ပါတယ်)'};history.push(wait);draw();
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:document.getElementById('model').value,stream:false,options:{num_ctx:8192,temperature:0.6},messages:[{role:'system',content:SYSTEM},...history.filter(m=>m!==wait)]})});
+const j=await r.json();wait.content=(j.message&&j.message.content)||j.error||'အဖြေ မရပါ။ Model Download လုပ်ပြီးပြီလား စစ်ပါ။';}
+catch(e){wait.content='❌ Ollama နှင့် မချိတ်နိုင်ပါ။ Ollama ဖွင့်ထားပြီး Model Download ပြီးမှ ပြန်စမ်းပါ။'}
+draw();save()}
+draw();check();
+</script></body></html>
