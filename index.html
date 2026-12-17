@@ -8121,7 +8121,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 })();
 </script>
 
-<!-- A3 Ads v7: one rotating home banner + one small card after catalog + one after Digital License (one per screen, Ad Manager feed) -->
+<!-- A3 Ads v9: one rotating home banner + small cards after catalog, after Digital License, and under IC Finder search (one per screen, Ad Manager feed; placement 'icfinder', older home ads also eligible there) -->
 <style>
 .a3shop{max-width:560px;margin:16px auto 4px;padding:0 2px;box-sizing:border-box;width:100%}
 .a3shop a{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.35);background:linear-gradient(120deg,#0b1e4b,#123a8f 55%,#0e7c86);min-height:118px}
@@ -8140,6 +8140,11 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 
 .a3ad-card img{background:#fff;object-fit:contain}
 .a3ad-cta{display:inline-block;margin-top:3px;font-size:11px;font-weight:800;color:#123a8f}
+.a3ad-icf{max-width:760px;margin:10px auto 6px;padding:0 14px}
+.a3ad-icf .a3ad-card{padding:8px 11px;border-radius:12px}
+.a3ad-icf .a3ad-card img{width:38px;height:38px;border-radius:9px}
+.a3ad-icf .a3ad-title{font-size:12.5px}
+.a3ad-icf .a3ad-sub{font-size:10.5px}
 .a3ad-dots{position:absolute;right:10px;top:8px;display:flex;gap:4px;z-index:2}
 .a3ad-dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.55)}
 .a3ad-dots i.on{background:#f5c542}
@@ -8154,10 +8159,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
  function active(a){var t=today();if(!a||a.active===false)return false;if(a.from&&t<a.from)return false;if(a.to&&t>a.to)return false;return !!(a.title||a.img)}
  function okUrl(u){return /^https:\/\//.test(u||'')}
  function norm(a){return{title:a.title||SHOP.title,sub:a.sub||'',img:okUrl(a.img)?a.img:SHOP.img,logo:okUrl(a.logo)?a.logo:(okUrl(a.img)?a.img:SHOP.img),link:okUrl(a.link)?a.link:SHOP.link,cta:a.cta||'',hasImg:okUrl(a.img),placement:Array.isArray(a.placement)?a.placement:null}}
- var DEFAULT_ADS=[{title:'ထားဝယ်သူ Mobile — Brand New & Good Second',sub:'100% Original Second · Redmi 10A 4/128 အနည်းငယ်ရပါမယ် · 09422206496 / 0973209748 · အမှတ်-၅၇၂ တကောင်းလမ်း၊ ၅ ရပ်ကွက်၊ တောင်ဥက္ကလာပ၊ ရန်ကုန်',img:'https://genius09.github.io/a3tech-website/assets/ads/dawei-thu-mobile.svg',logo:'https://genius09.github.io/a3tech-website/assets/ads/dawei-thu-logo.svg',link:'https://www.facebook.com/share/1A3CzC5CjD/',cta:'Facebook Page ကြည့်ရန်',placement:['home','product','license']}];
+ var DEFAULT_ADS=[{title:'ထားဝယ်သူ Mobile — Brand New & Good Second',sub:'100% Original Second · Redmi 10A 4/128 အနည်းငယ်ရပါမယ် · 09422206496 / 0973209748 · အမှတ်-၅၇၂ တကောင်းလမ်း၊ ၅ ရပ်ကွက်၊ တောင်ဥက္ကလာပ၊ ရန်ကုန်',img:'https://genius09.github.io/a3tech-website/assets/ads/dawei-thu-mobile.svg',logo:'https://genius09.github.io/a3tech-website/assets/ads/dawei-thu-logo.svg',link:'https://www.facebook.com/share/1A3CzC5CjD/',cta:'Facebook Page ကြည့်ရန်',placement:['home','product','license','icfinder']}];
  var ads=DEFAULT_ADS.map(norm),tick=0,paused=false;
  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
- function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)});return list.length?list:[norm(SHOP)]}
+ function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)||(slot==='icfinder'&&a.placement.indexOf('home')>=0)});return list.length?list:[norm(SHOP)]}
  function pick(slot,offset){var list=eligible(slot);return{ad:list[(tick+offset)%list.length],count:list.length,idx:(tick+offset)%list.length}}
  var home=document.createElement('div');home.className='a3shop';home.id='a3ShopBanner';
  var slots=[];
@@ -8169,7 +8174,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
  function renderSmall(el,slot,offset){var a=pick(slot,offset).ad;
   el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag">ကြော်ငြာ · Ad</span><img src="'+esc(a.logo)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
  function renderAll(){renderHome();slots.forEach(function(s){renderSmall(s.el,s.slot,s.offset)})}
- function addSmall(anchor,slot,offset){if(!anchor||!anchor.parentNode)return;var d=document.createElement('div');d.className='a3ad';d.setAttribute('data-a3-ad-slot',slot);anchor.parentNode.insertBefore(d,anchor.nextSibling);slots.push({el:d,slot:slot,offset:offset});}
+ function addSmall(anchor,slot,offset,cls){if(!anchor||!anchor.parentNode||document.querySelector('[data-a3-ad-slot="'+slot+'"]'))return;var d=document.createElement('div');d.className='a3ad'+(cls?' '+cls:'');d.setAttribute('data-a3-ad-slot',slot);anchor.parentNode.insertBefore(d,anchor.nextSibling);slots.push({el:d,slot:slot,offset:offset});}
  function init(){
   var wrap=document.querySelector('.home-simple .wrap');
   if(wrap)wrap.appendChild(home);
@@ -8177,13 +8182,14 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
      After catalog (product), after Digital License. Home stays one banner. */
   addSmall(document.getElementById('catalog'),'product',1);
   addSmall(document.getElementById('digital-license'),'license',2);
+  addSmall(document.getElementById('icfPromoForm'),'icfinder',3,'a3ad-icf');
   renderAll();
   [home].concat(slots.map(function(s){return s.el})).forEach(function(el){
    el.addEventListener('pointerdown',function(){paused=true});
    el.addEventListener('mouseenter',function(){paused=true});
    el.addEventListener('mouseleave',function(){paused=false});});
   if(!reduce)setInterval(function(){if(paused||document.hidden)return;
-   var max=Math.max(eligible('home').length,eligible('product').length,eligible('license').length);
+   var max=Math.max(eligible('home').length,eligible('product').length,eligible('license').length,eligible('icfinder').length);
    if(max>1){tick++;renderAll()}},8000);
   /* Advertiser ads from Ad Manager feed (Keygen) rotate in all slots;
      no advertiser = A3Tech own shop banner, as before. */
