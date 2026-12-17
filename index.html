@@ -8121,17 +8121,10 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 })();
 </script>
 
-<!-- A3 Ads v9: one rotating home banner + small cards after catalog, after Digital License, and under IC Finder search (one per screen, Ad Manager feed; placement 'icfinder', older home ads also eligible there) -->
+<!-- A3 Ads v10: ONE small ad card only (bottom of home; one small card inside catalog / Digital License / under IC Finder search, hidden with its screen). No big home banner (owner 2026-12-17: keep only the bottom small card). Tap opens advertiser link directly: app bridge opens Facebook app without the Open-with chooser, website opens a new tab. -->
 <style>
-.a3shop{max-width:560px;margin:16px auto 4px;padding:0 2px;box-sizing:border-box;width:100%}
-.a3shop a{position:relative;display:block;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.35);background:linear-gradient(120deg,#0b1e4b,#123a8f 55%,#0e7c86);min-height:118px}
-.a3shop img{width:100%;height:128px;object-fit:cover;display:block}
-@media(max-width:560px){.a3shop img{height:112px}.a3shop a{min-height:104px}}
-.a3shop .a3shop-cap{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 10px;background:linear-gradient(transparent,rgba(5,15,40,.82));color:#fff;text-align:left}
-.a3shop .a3shop-t{font-weight:800;font-size:15px;line-height:1.35}
-.a3shop .a3shop-s{font-size:11.5px;opacity:.94}
-.a3shop .a3ad-tag{position:absolute;top:8px;left:10px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px;z-index:2}
-.a3ad{max-width:980px;margin:12px auto;padding:0 14px;box-sizing:border-box}
+.a3ad{max-width:980px;margin:12px auto;padding:0 14px;box-sizing:border-box;text-align:left}
+.a3ad-home{width:100%;margin:14px auto 2px;padding:0}
 .a3ad-card{position:relative;display:flex;gap:9px;align-items:center;background:#fff;color:#14213d;border:1px solid #d7deee;border-radius:13px;padding:9px 12px;text-decoration:none;box-shadow:0 2px 10px rgba(11,30,75,.08)}
 .a3ad-card img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:0 0 auto}
 .a3ad .a3ad-tag{position:absolute;top:6px;left:10px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px}
@@ -8148,8 +8141,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
 .a3ad-dots{position:absolute;right:10px;top:8px;display:flex;gap:4px;z-index:2}
 .a3ad-dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.55)}
 .a3ad-dots i.on{background:#f5c542}
-.a3shop img{transition:opacity .35s ease}
-@media (prefers-reduced-motion:reduce){.a3shop img{transition:none}}
 </style>
 <script>
 (function(){
@@ -8164,27 +8155,30 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io
  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)||(slot==='icfinder'&&a.placement.indexOf('home')>=0)});return list.length?list:[norm(SHOP)]}
  function pick(slot,offset){var list=eligible(slot);return{ad:list[(tick+offset)%list.length],count:list.length,idx:(tick+offset)%list.length}}
- var home=document.createElement('div');home.className='a3shop';home.id='a3ShopBanner';
  var slots=[];
- function renderHome(){var p=pick('home',0),a=p.ad;
-  var dots='';if(p.count>1){dots='<span class="a3ad-dots">'+Array.from({length:p.count},function(_,i){return '<i class="'+(i===p.idx?'on':'')+'"></i>'}).join('')+'</span>'}
-  home.innerHTML='<a href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'">'
-   +'<span class="a3ad-tag">ကြော်ငြာ · Ad</span><img src="'+esc(a.img)+'" alt="'+esc(a.title)+'" loading="lazy">'
-   +'<span class="a3shop-cap"><span class="a3shop-t">'+esc(a.title)+'</span><br><span class="a3shop-s">'+esc(a.sub)+'</span></span>'+dots+'</a>';}
+ function openAd(link){if(!/^https:\/\//.test(link||''))return;
+  /* App: native bridge opens the Facebook app directly (no Android
+     'Open with' chooser, which left the tap looking unchanged when
+     two Facebook apps are installed). Website: new tab. */
+  try{if(window.A3Lic&&window.A3Lic.openExternal){window.A3Lic.openExternal(link);return}}catch(e){}
+  var w=null;try{w=window.open(link,'_blank','noopener')}catch(e){}
+  if(!w)window.location.href=link;}
  function renderSmall(el,slot,offset){var a=pick(slot,offset).ad;
   el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag">ကြော်ငြာ · Ad</span><img src="'+esc(a.logo)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
- function renderAll(){renderHome();slots.forEach(function(s){renderSmall(s.el,s.slot,s.offset)})}
- function addSmall(anchor,slot,offset,cls){if(!anchor||!anchor.parentNode||document.querySelector('[data-a3-ad-slot="'+slot+'"]'))return;var d=document.createElement('div');d.className='a3ad'+(cls?' '+cls:'');d.setAttribute('data-a3-ad-slot',slot);anchor.parentNode.insertBefore(d,anchor.nextSibling);slots.push({el:d,slot:slot,offset:offset});}
+ function renderAll(){slots.forEach(function(s){renderSmall(s.el,s.slot,s.offset)})}
+ function addSmall(anchor,slot,offset,cls,mode){if(!anchor||document.querySelector('[data-a3-ad-slot="'+slot+'"]'))return;var d=document.createElement('div');d.className='a3ad'+(cls?' '+cls:'');d.setAttribute('data-a3-ad-slot',slot);/* 'inside' = card lives inside its screen section, so it hides with
+   that screen. As a sibling it stayed visible on Home under the old
+   banner = the duplicate ad the owner reported. */
+ if(mode==='after'){if(!anchor.parentNode)return;anchor.parentNode.insertBefore(d,anchor.nextSibling)}else anchor.appendChild(d);slots.push({el:d,slot:slot,offset:offset});d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.a3ad-card'):null;if(!a)return;e.preventDefault();openAd(a.getAttribute('href'))});}
  function init(){
-  var wrap=document.querySelector('.home-simple .wrap');
-  if(wrap)wrap.appendChild(home);
-  /* Tasteful extra slots: one small card per sub-screen, never stacked.
-     After catalog (product), after Digital License. Home stays one banner. */
+  /* Home: only the small card at the bottom (no big banner). */
+  addSmall(document.querySelector('.home-simple .wrap'),'home',0,'a3ad-home','inside');
+  /* One small card per sub-screen, inside that screen, never stacked. */
   addSmall(document.getElementById('catalog'),'product',1);
   addSmall(document.getElementById('digital-license'),'license',2);
-  addSmall(document.getElementById('icfPromoForm'),'icfinder',3,'a3ad-icf');
+  addSmall(document.getElementById('icfPromoForm'),'icfinder',3,'a3ad-icf','after');
   renderAll();
-  [home].concat(slots.map(function(s){return s.el})).forEach(function(el){
+  slots.map(function(s){return s.el}).forEach(function(el){
    el.addEventListener('pointerdown',function(){paused=true});
    el.addEventListener('mouseenter',function(){paused=true});
    el.addEventListener('mouseleave',function(){paused=false});});
