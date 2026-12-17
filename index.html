@@ -363,6 +363,16 @@
     font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.9;margin:0 0 14px;
   }
   .contact-note{color:var(--muted);margin:0;max-width:32em}
+  /* About services (keep in every future update; update list when services change) */
+  .about-services{margin:0 0 34px}
+  .about-services h3{margin:0 0 14px;font-size:20px}
+  .about-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-width:0}
+  .about-card{display:block;text-decoration:none;color:var(--ink);background:var(--card,#fff);border:1.5px solid var(--line,#e2e8f0);border-radius:16px;padding:16px 14px;min-width:0;min-height:44px}
+  .about-card b{display:block;font-size:15px;line-height:1.45;margin-bottom:5px}
+  .about-card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55}
+  .about-card:hover{border-color:var(--brand)}
+  @media (max-width:900px){ .about-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:560px){ .about-grid{grid-template-columns:repeat(2,1fr);gap:10px} .about-card{padding:13px 11px} }
   .phone-list{display:grid;gap:12px}
   .phone-row{
     display:flex;align-items:center;gap:16px;text-decoration:none;
@@ -1856,7 +1866,7 @@ input,select,textarea{font-size:16px}
       <a href="#catalog">ပစ္စည်းကြည့်ရန်</a>
       <a href="#digital-license">🔑 Digital License</a>
       <a href="#icfinder" data-icf-open>Technician IC Finder</a>
-      <a href="#contact">ဆက်သွယ်ရန်</a>
+      <a href="#contact">ℹ️ About</a>
       <a class="nav-cta" href="tel:+959669292623">09669292623</a>
     </nav>
     <a class="a3x-license-pill" href="#digital-license" aria-label="Digital License များ ကြည့်ရန်">🔑 Digital License</a>
@@ -1897,7 +1907,7 @@ input,select,textarea{font-size:16px}
         </a>
         <a class="hs-btn" href="#contact">
           <span class="hs-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-          <span><b>ဆက်သွယ်ရန်</b><small>ဖုန်း · Telegram · Viber</small></span>
+          <span><b>ℹ️ About</b><small>ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber</small></span>
         </a>
       </div>
       <div class="hs-divider"><span>Technician များအတွက်</span></div>
@@ -2550,12 +2560,27 @@ input,select,textarea{font-size:16px}
     </div>
   </section>
 
-  <!-- CONTACT -->
+  <!-- ABOUT (formerly Contact; keep About + services list in every future update) -->
   <section id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <span class="kicker">Contact</span>
-        <h2>ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်</h2>
+        <span class="kicker">About</span>
+        <h2>ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်</h2>
+      </div>
+      <div class="about-services">
+        <h3>AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ</h3>
+        <div class="about-grid">
+          <a class="about-card" href="#catalog"><b>📱 ဖုန်းအသစ် / Second အရောင်း</b><small>ပစ္စည်းစာရင်းနဲ့ ဈေးနှုန်း ကြည့်ရန်</small></a>
+          <a class="about-card" href="#problems"><b>🔧 ဖုန်းပြင်ဆင်ခြင်း</b><small>မှန်ကွဲ · Battery · Software</small></a>
+          <a class="about-card" href="#catalog"><b>🎧 ဆက်စပ်ပစ္စည်း</b><small>ကာဗာ · မှန်ကပ် · နားကြပ် · အားသွင်းကြိုး</small></a>
+          <a class="about-card" href="#digital-license"><b>🔑 Digital License</b><small>Zoom · CapCut · Figma နဲ့ အခြား</small></a>
+          <a class="about-card" href="#icfinder" data-icf-open><b>🛠️ Technician IC Finder</b><small>Model ၈၀၀ ကျော် IC အချက်အလက် ရှာရန်</small></a>
+          <a class="about-card" href="#repair-tracking"><b>🧾 Repair Tracking / Order</b><small>ပြင်ဆင်မှု အခြေအနေ စစ်ရန်</small></a>
+          <a class="about-card" href="#download"><b>💻 ဆိုင် Website / App နဲ့ Software</b><small>Shop Manager · Pharmacy · A3 Money</small></a>
+          <a class="about-card" href="https://t.me/athreetech" target="_blank" rel="noopener"><b>📣 ကြော်ငြာ နေရာ</b><small>Website / App မှာ ကြော်ငြာထည့်ရန် မေးရန်</small></a>
+          <a class="about-card" href="#payment"><b>💳 ငွေချေရန်</b><small>AYA Pay MMQR · Note မှာ Payment ရေးပါ</small></a>
+          <a class="about-card" href="#assistant"><b>🤖 AI မေးရန်</b><small>မြန်မာလို ဈေးနှုန်း မေးရန်</small></a>
+        </div>
       </div>
       <div class="contact-grid">
         <div>
@@ -6980,6 +7005,7 @@ function initAi(){
       <a href="#tools-2fa">2FA Code Tool</a>
       <a href="#faq">အမေးများသော မေးခွန်းများ</a>
       <a href="#download">App Download လုပ်ရန်</a>
+      <a href="#contact">ℹ️ About — ဝန်ဆောင်မှုများ</a>
       <a href="#inquiry">မေးမြန်းစာ ပြင်ဆင်ရန်</a>
     </nav>
   </div>
@@ -7005,7 +7031,7 @@ function initAi(){
     'repair-tracking':['repair-tracking'],
     'zoom-pro':['services'], 'digital-license':['services']
   };
-  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ဆက်သွယ်ရန်',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ'};
+  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ℹ️ About',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ'};
   function closeMenu(){ menu.hidden=true; }
   function show(id,push){
     var target=id?document.getElementById(id):null;
@@ -7110,7 +7136,7 @@ function initAi(){
         {t:'ဝန်ဆောင်မှု',label:'ငွေပေးချေရန် — QR',sub:'AYA Pay MMQR',go:'payment',kw:'payment qr ငွေချေ ငွေပေး aya pay mmqr'},
     {t:'ဝန်ဆောင်မှု',label:'App Download လုပ်ရန်',sub:'A3Tech App · IC Finder App',go:'download',kw:'app download apk ဒေါင်း'},
     {t:'ဝန်ဆောင်မှု',label:'AI ကို ဈေးနှုန်း မေးရန်',sub:'မြန်မာလို မေးနိုင်ပါတယ်',go:'assistant',kw:'ai မေး စျေး ဈေး'},
-    {t:'ဝန်ဆောင်မှု',label:'ဆက်သွယ်ရန်',sub:'09669292623 · Telegram · Viber',go:'contact',kw:'contact ဆက်သွယ် ဖုန်း telegram viber လိပ်စာ'},
+    {t:'ဝန်ဆောင်မှု',label:'ℹ️ About — ဝန်ဆောင်မှုများ',sub:'09669292623 · Telegram · Viber',go:'contact',kw:'about contact ဆက်သွယ် ဖုန်း telegram viber လိပ်စာ ဝန်ဆောင်မှု services'},
     {t:'ဝန်ဆောင်မှု',label:'Orders — အော်ဒါ မှတ်တမ်း',sub:'',go:'orders',kw:'order orders အော်ဒါ'},
     {t:'ဝန်ဆောင်မှု',label:'ပြင်ဆင်မှု အခြေအနေ စစ်ရန်',sub:'Tracking Code ဖြင့် စစ်ရန်',go:'repair-tracking',kw:'repair tracking status ပြင်ဆင်မှု အခြေအနေ စစ် code'},
     {t:'ဝန်ဆောင်မှု',label:'Digital License များ',sub:'Zoom · VPN · Canva · Netflix · Spotify · CapCut · Windows · Office · Figma',go:'digital-license',kw:'vpn canva netflix spotify capcut windows office figma digital license premium zoom'},
@@ -7200,7 +7226,7 @@ var KEY='a3-lang';
 var lang='my'; try{ lang=localStorage.getItem(KEY)==='en'?'en':'my'; }catch(e){}
 var D={
 'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
-'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact',
+'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact','ℹ️ About':'ℹ️ About','ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber':'Services · Call · Telegram · Viber','ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'ℹ️ About — Visit us / Contact us','AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ':'Services available at AAA','ℹ️ About — ဝန်ဆောင်မှုများ':'ℹ️ About — Services',
 'ရှာရန်':'Search','အားလုံး':'All','ဖုန်း':'Phones','နားကြပ်':'Earphones','ကြိုး':'Cables','ကားပစ္စည်း':'Car accessories',
 'နောက်ထပ် ☰':'More ☰','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
 'ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း':'Phones · Accessories · Prices','ဝန်ဆောင်မှု':'Services',
