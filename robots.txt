@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://genius09.github.io/a3tech-website/sitemap.xml
+Sitemap: https://a3techmm.com/sitemap.xml
