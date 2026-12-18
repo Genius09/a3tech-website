@@ -8583,6 +8583,218 @@ document.querySelectorAll('img:not([loading])').forEach(function(img){
 })();
 </script>
 
+<!-- A3 IC voice + missing report + data sync (2026-12-19) -->
+<style>
+.a3feat-btn{display:inline-block;margin:8px 6px 2px 0;padding:9px 14px;border-radius:999px;border:2px solid #e8c766;background:#0f2f58;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+.a3feat-btn:active{transform:scale(.98)}
+.a3feat-note{margin:8px 0;padding:9px 12px;border-radius:10px;background:rgba(232,199,102,.14);color:inherit;font-size:13px}
+</style>
+<script>
+(function(){
+"use strict";
+var IS_APP=!!(window.A3Lic&&window.A3Lic.prefGet);
+function prefGet(k){try{if(IS_APP)return window.A3Lic.prefGet(k)||"";return localStorage.getItem(k)||""}catch(e){return""}}
+function prefSet(k,v){try{if(IS_APP)window.A3Lic.prefSet(k,v);else localStorage.setItem(k,v)}catch(e){}}
+var voiceOn=prefGet("a3VoiceOn")!=="0";
+function speak(text){
+  if(!voiceOn||!text)return;
+  try{
+    if(window.A3Lic&&window.A3Lic.speak){window.A3Lic.speak(text);return}
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text);
+    var vs=speechSynthesis.getVoices()||[];
+    var my=null,en=null;
+    for(var i=0;i<vs.length;i++){var l=(vs[i].lang||"").toLowerCase();
+      if(!my&&(l.indexOf("my")===0||l.indexOf("burmese")>=0))my=vs[i];
+      if(!en&&l.indexOf("en")===0)en=vs[i];}
+    if(my){u.voice=my;u.lang=my.lang}else if(en){u.voice=en;u.lang=en.lang}
+    u.rate=0.92;speechSynthesis.speak(u);
+  }catch(e){}
+}
+function a3DecodeIc(raw){
+  var code=String(raw||"").toUpperCase().trim();
+  var c=code.replace(/[^A-Z0-9]/g,"");
+  if(c.length<4)return null;
+  var r={code:code,manufacturer:"",type:"",storage:null,ram:null,confidence:"နိမ့်"};
+  var ramLetter={"S":1,"K":2,"A":3,"B":3,"D":4,"C":6,"E":6,"J":8,"L":10,"M":12};
+  var m=code.match(/-(\d+)\s*G/);
+  if(/^SD/.test(c)){r.manufacturer="SanDisk";r.type="eMMC/eMCP";
+    if(m){r.storage=+m[1];r.confidence="မြင့်"}return r}
+  if(/^JZ/.test(c)||/^JW/.test(c)||/^JY/.test(c)){r.manufacturer="Micron";r.type="eMCP/uMCP (FBGA Code)";
+    r.confidence="Manufacturer သေချာ · Capacity မသိနိုင်";return r}
+  if(/^MT/.test(c)){r.manufacturer="Micron";r.type="eMMC/eMCP/UFS";return r}
+  if(/^THG/.test(c)){r.manufacturer="Kioxia (Toshiba)";
+    r.type=(c[3]==="L")?"UFS":"eMMC";r.confidence="အလယ်အလတ်";return r}
+  if(/^YM/.test(c)){r.manufacturer="YMTC";r.type="eMMC";
+    if(/^YMEC6/.test(c)){r.storage=32;r.confidence="အလယ်အလတ်"}
+    if(/^YMEC8/.test(c)){r.storage=128;r.confidence="အလယ်အလတ်"}
+    return r}
+  if(/^H9HQ/.test(c)){r.manufacturer="SK hynix";r.type="uMCP";
+    var d=c.slice(4,6);
+    if(d==="15"||d==="16")r.storage=128;
+    if(d==="21"||d==="22")r.storage=256;
+    var rl=c[7];if(rl==="F")r.ram=8;if(rl==="E")r.ram=6;
+    if(r.storage)r.confidence="မြင့်";return r}
+  if(/^H9/.test(c)){r.manufacturer="SK hynix";r.type="eMCP";r.confidence="အလယ်အလတ်";return r}
+  if(/^H28/.test(c)){r.manufacturer="SK hynix";r.type="UFS";return r}
+  if(/^KLM/.test(c)){r.manufacturer="Samsung";r.type="eMMC";r.confidence="အလယ်အလတ်";return r}
+  if(/^KLU/.test(c)){r.manufacturer="Samsung";r.type="UFS";r.confidence="အလယ်အလတ်";return r}
+  if(/^KM/.test(c)){r.manufacturer="Samsung";r.type="eMCP/uMCP";
+    var sLetter=c[3];
+    var sMap={"V":128,"H":64,"X":32};
+    if(sMap[sLetter])r.storage=sMap[sLetter];
+    var core=c.replace(/B\d{3,4}$/,"");
+    var rl2=core[core.length-2];
+    if(ramLetter[rl2]&&/[MA]$/.test(core))r.ram=ramLetter[rl2];
+    if(r.storage&&r.ram)r.confidence="မြင့်";
+    else if(r.storage||r.ram)r.confidence="အလယ်အလတ်";
+    return r}
+  if(/^TY/.test(c)){r.manufacturer="Kioxia (Toshiba)";r.type="eMCP";r.confidence="အလယ်အလတ်";return r}
+  if(/^(PA|PG)/.test(c)){r.manufacturer="Micron / SpecTek";r.type="eMCP";return r}
+  if(/^HQ/.test(c)){r.manufacturer="SK hynix";r.type="uMCP";return r}
+  if(m){r.manufacturer="မသိရ";r.type="Memory IC";r.storage=+m[1];r.confidence="အလယ်အလတ်";return r}
+  return null;
+}
+function voiceText(card){
+  var t=(card.innerText||card.textContent||"").replace(/\s+/g," ").trim();
+  var tag=card.querySelector(".icf-tag");
+  var group=tag?tag.textContent.trim():"";
+  var gbs=t.match(/\d+(?:\.\d+)?\s*GB/gi)||[];
+  var parts=[];
+  if(group)parts.push("Group "+group.replace(/(\d)([A-Za-z])$/,"$1 $2"));
+  if(gbs.length>=2){parts.push("RAM "+gbs[0].replace(/GB/i,"gigabytes"));parts.push("Storage "+gbs[1].replace(/GB/i,"gigabytes"))}
+  else if(gbs.length===1){parts.push("Storage "+gbs[0].replace(/GB/i,"gigabytes"))}
+  if(!parts.length){
+    var clean=t.replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
+    if(clean)parts.push(clean.slice(0,160));
+  }
+  return parts.join(". ");
+}
+function queryOf(card){
+  var pane=card.closest?card.closest("[id^='icfPane']"):null;
+  var inp=null;
+  if(pane)inp=pane.querySelector("input[type='search'],input:not([type='checkbox'])");
+  if(!inp)inp=document.getElementById("icfIcQ")||document.getElementById("icfQ");
+  return inp?inp.value.trim():"";
+}
+function reportBtn(card){
+  if(card.dataset.a3rep)return;card.dataset.a3rep="1";
+  var q=queryOf(card);
+  var b=document.createElement("button");b.type="button";b.className="a3feat-btn";
+  b.textContent="📩 IC မတွေ့ပါ — Report ပို့ရန်";
+  b.onclick=function(ev){
+    ev.stopPropagation();
+    var code=queryOf(card)||q||"(code မထည့်ထားပါ)";
+    var text="A3 IC Finder Report\nIC Code: "+code+"\nဒီ IC ကို IC Finder မှာ မတွေ့ပါ။ Chip Photo ကြည်ကြည်လင်လင် တွဲပို့ပေးပါမယ်။";
+    try{if(window.A3Lic&&window.A3Lic.copy)window.A3Lic.copy(text);
+        else if(navigator.clipboard)navigator.clipboard.writeText(text);}catch(e){}
+    window.open("https://t.me/athreetech","_blank");
+    b.textContent="✅ စာသား Copy ယူပြီး — Telegram မှာ Paste + Chip Photo ပို့ပါ";
+  };
+  card.appendChild(document.createElement("br"));card.appendChild(b);
+}
+function scan(){
+  var cards=document.querySelectorAll("#icfIcList .icf-card,#icfList .icf-card");
+  cards.forEach(function(card){
+    var t=card.textContent||"";
+    if(t.indexOf("မတွေ့ပါ")>=0){
+      var q0=queryOf(card);
+      if(q0&&!card.dataset.a3dec){card.dataset.a3dec="1";
+        var dr=a3DecodeIc(q0);
+        var dv=document.createElement("div");dv.className="a3feat-note";
+        if(dr){
+          dv.innerHTML="<b>🔍 IC Code Decoder</b><br>"+
+            "Manufacturer: "+dr.manufacturer+"<br>Type: "+dr.type+"<br>"+
+            (dr.storage?"Storage: <b>"+dr.storage+"GB</b><br>":"Storage: မသိနိုင်ပါ<br>")+
+            (dr.ram?"RAM: <b>"+dr.ram+"GB</b><br>":"")+
+            "ယုံကြည်မှု: "+dr.confidence+"<br>"+
+            "⚠️ Decoder ခန့်မှန်းချက် — Board/Datasheet နဲ့ အတည်ပြုပါ";
+          card.appendChild(dv);
+          if(dr.storage||dr.ram){
+            var vb=document.createElement("button");vb.type="button";vb.className="a3feat-btn";
+            vb.textContent="🔊 အသံဖတ်ပြရန်";
+            vb.onclick=function(ev){ev.stopPropagation();
+              speak((dr.ram?"RAM "+dr.ram+" gigabytes. ":"")+(dr.storage?"Storage "+dr.storage+" gigabytes.":""))};
+            card.appendChild(vb);
+          }
+        }else{
+          dv.textContent="🔍 Decoder နဲ့ မသိနိုင်ပါ — Code အပြည့်အစုံ စစ်ပြီး Report ပို့ပါ";
+          card.appendChild(dv);
+        }
+      }
+      if(q0)reportBtn(card);return}
+    if(card.dataset.a3voice)return;
+    if(!/GB|Group/i.test(t)&&!card.querySelector(".icf-tag"))return;
+    card.dataset.a3voice="1";
+    var b=document.createElement("button");b.type="button";b.className="a3feat-btn";
+    b.textContent="🔊 အသံဖတ်ပြရန်";
+    b.onclick=function(ev){ev.stopPropagation();speak(voiceText(card))};
+    card.appendChild(document.createElement("br"));card.appendChild(b);
+  });
+  var none=document.getElementById("icfPriceNone");
+  if(none&&!none.hidden&&none.textContent.indexOf("မတွေ့")>=0)reportBtn(none);
+}
+function addToggle(){
+  if(document.getElementById("a3VoiceToggle"))return;
+  var anchor=document.getElementById("icfIcQ");
+  if(!anchor)return;
+  var b=document.createElement("button");b.type="button";b.id="a3VoiceToggle";b.className="a3feat-btn";
+  function label(){b.textContent=voiceOn?"🔊 အသံ ဖွင့်ထားသည်":"🔇 အသံ ပိတ်ထားသည်"}
+  label();
+  b.onclick=function(){voiceOn=!voiceOn;prefSet("a3VoiceOn",voiceOn?"1":"0");label();
+    if(voiceOn)speak("Voice on");};
+  anchor.parentNode.insertBefore(b,anchor.nextSibling);
+  if(IS_APP){
+    var s=document.createElement("div");s.id="a3SyncNote";s.className="a3feat-note";
+    s.textContent="🔄 IC Data Sync စစ်နေပါတယ်…";
+    b.parentNode.insertBefore(s,b.nextSibling);
+  }
+}
+/* ---- IC data sync (apps): cached encrypted blob applied in place ---- */
+function applySyncData(){
+  try{
+    if(!window.A3Lic||!window.A3Lic.icSyncData)return false;
+    var raw=window.A3Lic.icSyncData();if(!raw)return false;
+    var d=JSON.parse(raw);
+    if(!d||!Array.isArray(d.m)||!Array.isArray(d.i)||d.m.length<1000)return false;
+    if(Array.isArray(window.__a3M)&&Array.isArray(window.__a3I)){
+      window.__a3M.length=0;Array.prototype.push.apply(window.__a3M,d.m);
+      window.__a3I.length=0;Array.prototype.push.apply(window.__a3I,d.i);
+    }else{window.__a3M=d.m;window.__a3I=d.i}
+    ["icfQ","icfIcQ"].forEach(function(id){var el=document.getElementById(id);
+      if(el&&el.value)el.dispatchEvent(new Event("input",{bubbles:true}))});
+    return true;
+  }catch(e){return false}
+}
+function syncNote(txt){var s=document.getElementById("a3SyncNote");if(s)s.textContent=txt}
+function startSync(){
+  if(!IS_APP||!window.A3Lic.icSync)return;
+  applySyncData();
+  try{window.A3Lic.icSync()}catch(e){}
+  var tries=0;
+  var iv=setInterval(function(){
+    tries++;
+    var st=null;try{st=JSON.parse(window.A3Lic.icSyncStatus()||"{}")}catch(e){}
+    if(st&&st.state==="updated"){
+      clearInterval(iv);applySyncData();
+      syncNote("✅ IC Data အသစ် Sync ပြီးပါပြီ — Model "+(st.models||"")+" မျိုး · IC "+(st.ics||"")+" လုံး (App Update မလိုပါ)");
+    }else if(st&&st.state==="current"){
+      clearInterval(iv);
+      syncNote("✅ IC Data နောက်ဆုံးအခြေအနေပါ — Model "+(st.models||"")+" မျိုး · IC "+(st.ics||"")+" လုံး");
+    }else if(st&&st.state==="error"){
+      clearInterval(iv);
+      syncNote("📡 IC Data Sync မရသေးပါ — ရှိပြီးသား Data နဲ့ ဆက်သုံးနိုင်ပါတယ်");
+    }else if(tries>20){clearInterval(iv);syncNote("🔄 IC Data Sync နောက်မှ ပြန်စစ်ပါမယ်")}
+  },1500);
+}
+function boot(){addToggle();scan();startSync();
+  try{new MutationObserver(function(){addToggle();scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+window.__a3VoiceSpeak=speak;
+})();
+</script>
 </body>
 
 </html>
