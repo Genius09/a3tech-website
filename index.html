@@ -1894,6 +1894,8 @@ input,select,textarea{font-size:16px}
           <div class="hero-suggest" id="heroSuggest" hidden></div>
         </div>
       <div class="hs-recent" id="hsRecent" hidden></div>
+      <div class="a3-home-row" id="a3RecentProducts" hidden></div>
+      <div class="a3-home-row" id="a3TopViewed" hidden></div>
       <div class="hs-chips" aria-label="အမျိုးအစား အမြန်ရွေးရန်">
         <button type="button" data-hs-cat="all">အားလုံး</button>
         <button type="button" data-hs-cat="phones">ဖုန်း</button>
@@ -1925,6 +1927,7 @@ input,select,textarea{font-size:16px}
       <a class="btn btn-icf" data-a3-dl="icfinder" style="width:100%;justify-content:center;margin-top:10px" href="https://drive.usercontent.google.com/download?id=1S_nBi3l1iCAf8XmCT4__ILygnUnCc4ji&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3 IC Finder App Download</a>
       <a class="hs-phone" href="tel:+959669292623">09669292623<small>ဖုန်းဆက်ရန် နှိပ်ပါ</small></a>
       <button class="hs-more" type="button" data-a3-menu aria-haspopup="dialog">နောက်ထပ် ☰</button>
+      <a class="a3-home-reviews" href="#reviews"><b>⭐ ဖောက်သည်များ၏ သုံးသပ်ချက်များ</b><small id="a3HomeReviewText">ဝယ်ယူ/ပြင်ဆင်ဖူးသူများ၏ အတွေ့အကြုံကို ကြည့်ရန် နှိပ်ပါ</small></a>
       <div class="hs-news" id="a3News"><h2>📰 နည်းပညာသတင်း</h2><div id="a3NewsList"><a href="https://www.gadgets360.com/mobiles/news/oneplus-turbo-7-price-launch-specifications-features-12480929" target="_blank" rel="noopener"><b>OnePlus Turbo 7 — Battery 10,000mAh နဲ့ ထွက်လာပြီ</b><small>2026-12-18 · တရုတ်မှာ စရောင်းနေပြီး နိုင်ငံတကာ ထွက်မယ့်ရက် မကြေညာသေးပါ။ (Gadgets 360)</small></a><a href="https://www.gadgets360.com/mobiles/news/redmi-18-pro-max-launch-date-announced-design-specifications-features-12471255" target="_blank" rel="noopener"><b>Redmi Note 18 Series ဒီဇင်ဘာ ၂၂ ရက် ထွက်မယ်</b><small>2026-12-18 · Model ၃ မျိုး ပါဝင်ပြီး Pro Max က တရုတ်ဈေးကွက်အတွက် ပထမဆုံး ဖြစ်ပါတယ်။ (Gadgets 360)</small></a><a href="https://turbo.gadgets360.com/en/mobiles/global-smartphone-sales-android-ios-share-counterpoint-q3-2026-report-12384212?utm_source=website&utm_medium=content&utm_campaign=gadgets360turbo" target="_blank" rel="noopener"><b>ကမ္ဘာ့ဖုန်းရောင်းအား Q3 မှာ ၁၆% ကျဆင်း</b><small>2026-12-18 · Counterpoint အရ Android ၇၄%၊ iOS ၂၁% ဈေးကွက်ဝေစု ရထားပါတယ်။ (Gadgets 360 / Counterpoint)</small></a></div></div>
     </div>
   </div>
@@ -2313,6 +2316,10 @@ input,select,textarea{font-size:16px}
               <option value="60-100">၆ သောင်း – ၁ သိန်း</option>
               <option value="100-500">၁ – ၅ သိန်း</option>
               <option value="o500">၅ သိန်းအထက်</option>
+              <option value="u300">၃ သိန်းအောက်</option>
+              <option value="300-500">၃ – ၅ သိန်း</option>
+              <option value="500-1000">၅ – ၁၀ သိန်း</option>
+              <option value="o1000">၁၀ သိန်းအထက်</option>
             </select>
           </div>
           <div class="tool-field">
@@ -3440,7 +3447,9 @@ input,select,textarea{font-size:16px}
   var PRICE_RANGES = {
     'u10':[0,10000,'၁ သောင်းအောက်'], '10-30':[10000,30000,'၁ – ၃ သောင်း'],
     '30-60':[30000,60000,'၃ – ၆ သောင်း'], '60-100':[60000,100000,'၆ သောင်း – ၁ သိန်း'],
-    '100-500':[100000,500000,'၁ – ၅ သိန်း'], 'o500':[500000,Infinity,'၅ သိန်းအထက်']
+    '100-500':[100000,500000,'၁ – ၅ သိန်း'], 'o500':[500000,Infinity,'၅ သိန်းအထက်'],
+    'u300':[0,300000,'၃ သိန်းအောက်'], '300-500':[300000,500000,'၃ – ၅ သိန်း'],
+    '500-1000':[500000,1000000,'၅ – ၁၀ သိန်း'], 'o1000':[1000000,Infinity,'၁၀ သိန်းအထက်']
   };
   /* Point the AYA Pay QR enlarge/save links at the embedded QR image. */
   var ayaQrImg = document.getElementById('ayaQrImg');
@@ -3790,7 +3799,7 @@ input,select,textarea{font-size:16px}
       }).join('');
       var orderText = 'မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ ' + p.name + ' (KBZPay စာရင်း) အကြောင်း မေးချင်ပါတယ်။ ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါခင်ဗျာ။';
       return '<div class="compare-col">' +
-        (productImg(p) ? '<img src="' + productImg(p) + '" alt="' + esc(p.name) + '" decoding="async" data-imgfile="' + esc(p.img || '') + '" data-initials="' + esc(initials(p.name)) + '" onerror="imgFallback(this)" />' : '') +
+        (productImg(p) ? '<img src="' + productImg(p) + '" alt="' + esc(p.name) + '" loading="lazy" decoding="async" width="400" height="400" data-imgfile="' + esc(p.img || '') + '" data-initials="' + esc(initials(p.name)) + '" onerror="imgFallback(this)" />' : '') +
         '<span class="cc-cat">' + esc(CAT_LABELS[p.cat] || p.cat) + '</span>' +
         '<h3>' + esc(p.name) + '</h3>' +
         '<div class="cc-price">' + esc(money(p._min)) + (productPrices(p).length > 1 ? ' မှစပြီး' : '') + '</div>' +
@@ -3821,7 +3830,7 @@ input,select,textarea{font-size:16px}
     }).join('');
     var desc = p.desc ? '<p class="product-desc">' + esc(p.desc) + '</p>' : '';
     var orderText = 'မင်္ဂလာပါ A³ TECHNOLOGY ခင်ဗျာ။ ' + p.name + ' (KBZPay စာရင်း) အကြောင်း မေးချင်ပါတယ်။ ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါခင်ဗျာ။';
-    return '<article class="product-card">' +
+    return '<article class="product-card" data-product-id="' + esc(p.id) + '" data-product-name="' + esc(p.name) + '" data-product-price="' + esc(p._min || '') + '">' +
       '<div class="product-media"><span class="source-badge">KBZPay စာရင်း</span>' + media + '</div>' +
       '<div class="product-body">' +
         '<span class="product-cat">' + esc(CAT_LABELS[p.cat] || p.cat) + '</span>' +
@@ -3838,7 +3847,7 @@ input,select,textarea{font-size:16px}
           '<button class="btn btn-soft compare-btn" type="button" data-compare="' + esc(p.id) +
             '" aria-pressed="' + (state.compare.indexOf(p.id) >= 0) + '">' +
             (state.compare.indexOf(p.id) >= 0 ? '✓ နှိုင်းယှဉ်ရန် ရွေးပြီး' : '＋ နှိုင်းယှဉ်ရန်') + '</button>' +
-          '<button class="btn btn-soft" type="button" data-a3-order-item="' + esc(p.name) + '" data-a3-order-price="' + esc(p._min || '') + '">အော်ဒါတင်ရန်</button>' +
+          '<button class="btn btn-order-clear" type="button" data-a3-order-item="' + esc(p.name) + '" data-a3-order-price="' + esc(p._min || '') + '">🛒 မှာယူရန်</button>' +
           '<a class="btn btn-primary" href="https://t.me/athreetech?text=' + encodeURIComponent(orderText) + '" target="_blank" rel="noopener">Telegram မှာရန်</a>' +
         '</div>' +
       '</div></article>';
@@ -4425,7 +4434,7 @@ function loadIcData(cb){
       finish(true);
     };
     sc.onerror=fail;
-    sc.src=base+'assets/ic-data.js?v=20261218oppo871
+    sc.src=base+'assets/ic-data.js?v=20261218gsm1212';
     (document.head||document.documentElement).appendChild(sc);
   }
   tryLoad();
@@ -7794,7 +7803,7 @@ if(isIOS){
     if(!/Android/.test(a.textContent))a.textContent=a.textContent.trim()+' (Android အတွက်သာ)';
   });
 }
-if('serviceWorker' in navigator&&location.protocol==='https:'&&/(^|\.)github\.io$/.test(location.hostname)){
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
   window.addEventListener('load',function(){
     navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
   });
@@ -8432,6 +8441,137 @@ body.a3-sub main{padding-bottom:calc(58px + max(env(safe-area-inset-bottom,0px),
   .a3-lang{left:8px}
 }
 </style>
+
+
+<!-- A3-UX-20261218: font size, recently viewed, most-viewed (this device),
+     offline notice, clearer order button, home reviews strip.
+     Additive only; existing features untouched. -->
+<style>
+.btn-order-clear{background:#f5b731!important;color:#0b1e4b!important;font-weight:800!important;border:1px solid #d99a16!important}
+.a3-home-row{margin:14px auto 0;max-width:640px;text-align:left}
+.a3-home-row h3{margin:0 0 8px;font-size:15px}
+.a3-home-row .row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.a3-home-row .row::-webkit-scrollbar{display:none}
+.a3-home-row button{flex:0 0 auto;max-width:220px;text-align:left;border:1px solid var(--line,#d8e2ec);
+  background:var(--surface,#fff);color:var(--ink,#10233b);border-radius:14px;padding:9px 12px;cursor:pointer;font:inherit}
+.a3-home-row button b{display:block;font-size:13.5px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a3-home-row button small{display:block;font-size:12px;color:var(--muted,#4d6070);margin-top:2px}
+.a3-home-reviews{display:block;max-width:640px;margin:16px auto 0;text-align:left;text-decoration:none;
+  border:1px solid var(--line,#d8e2ec);background:var(--surface,#fff);color:var(--ink,#10233b);
+  border-radius:16px;padding:13px 16px}
+.a3-home-reviews b{display:block;font-size:15.5px}
+.a3-home-reviews small{display:block;margin-top:3px;color:var(--muted,#4d6070);font-size:13px;line-height:1.55}
+#a3FontBtn{position:fixed;left:10px;bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  z-index:72;border:1.5px solid var(--line,#d8e2ec);background:var(--surface,#fff);color:var(--ink,#10233b);
+  border-radius:999px;padding:5px 11px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 14px rgba(4,12,28,.22);min-height:34px}
+#a3FontBtn[aria-pressed="true"]{background:#12314c;color:#fff}
+html.a3-font-large main{zoom:1.14}
+#a3OfflineBar{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top,0px));
+  z-index:200;background:#0b1e4b;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:700;
+  box-shadow:0 6px 20px rgba(4,12,28,.35);max-width:92vw;text-align:center}
+@media(max-width:430px){.a3-home-row,.a3-home-reviews{max-width:100%}}
+</style>
+<script>
+(function(){'use strict';
+function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v;}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function money(v){v=Number(v);return v>0?v.toLocaleString('en-US')+' Ks':'';}
+
+/* 4. Font size toggle (persisted) */
+var fontBtn=document.createElement('button');
+fontBtn.id='a3FontBtn';fontBtn.type='button';
+fontBtn.setAttribute('aria-label','စာလုံးအရွယ်အစား ပြောင်းရန်');
+function applyFont(large){
+  document.documentElement.classList.toggle('a3-font-large',!!large);
+  fontBtn.setAttribute('aria-pressed',large?'true':'false');
+  fontBtn.textContent=large?'စာလုံး ပုံမှန်':'စာလုံး ကြီး';
+  lsSet('a3-font-large',!!large);
+}
+fontBtn.addEventListener('click',function(){
+  applyFont(!document.documentElement.classList.contains('a3-font-large'));
+});
+document.body.appendChild(fontBtn);
+applyFont(lsGet('a3-font-large',false)===true);
+
+/* 5+10. Recently viewed + most viewed on THIS device (honest label) */
+function trackView(id,name,price){
+  if(!id||!name)return;
+  var recent=lsGet('a3-recent-products',[]).filter(function(x){return x&&x.id!==id;});
+  recent.unshift({id:id,name:name,price:price||''});
+  lsSet('a3-recent-products',recent.slice(0,10));
+  var views=lsGet('a3-product-views',{});
+  if(!views[id])views[id]={name:name,price:price||'',count:0};
+  views[id].count++;views[id].name=name;if(price)views[id].price=price;
+  lsSet('a3-product-views',views);
+  renderRows();
+}
+function rowHtml(title,items,note){
+  return '<h3>'+esc(title)+(note?' <small style="font-weight:500;color:var(--muted,#4d6070)">'+esc(note)+'</small>':'')+'</h3><div class="row">'
+    +items.map(function(x){
+      return '<button type="button" data-a3-view-q="'+esc(x.name)+'"><b>'+esc(x.name)+'</b><small>'
+        +esc([money(x.price),x.count?('ကြည့်ခဲ့သည် '+x.count+' ကြိမ်'):''].filter(Boolean).join(' · '))+'</small></button>';
+    }).join('')+'</div>';
+}
+function renderRows(){
+  var recent=lsGet('a3-recent-products',[]);
+  var rBox=document.getElementById('a3RecentProducts');
+  if(rBox){ if(recent.length){rBox.innerHTML=rowHtml('🕘 မကြာခင် ကြည့်ခဲ့သော ပစ္စည်းများ',recent.slice(0,8));rBox.hidden=false;}
+    else rBox.hidden=true; }
+  var views=lsGet('a3-product-views',{});
+  var top=Object.keys(views).map(function(id){var v=views[id];return{id:id,name:v.name,price:v.price,count:v.count||0};})
+    .filter(function(x){return x.count>=2;}).sort(function(a,b){return b.count-a.count;}).slice(0,8);
+  var tBox=document.getElementById('a3TopViewed');
+  if(tBox){ if(top.length){tBox.innerHTML=rowHtml('🔥 အကြည့်များသော ပစ္စည်းများ',top,'(ဒီဖုန်းမှာ ကြည့်ခဲ့သည့်အတိုင်း)');tBox.hidden=false;}
+    else tBox.hidden=true; }
+}
+document.addEventListener('click',function(e){
+  var card=e.target.closest?e.target.closest('.product-card[data-product-id]'):null;
+  if(card)trackView(card.getAttribute('data-product-id'),card.getAttribute('data-product-name'),card.getAttribute('data-product-price'));
+  var sug=e.target.closest?e.target.closest('[data-suggest]'):null;
+  if(sug)trackView('q:'+sug.getAttribute('data-suggest'),sug.getAttribute('data-suggest'),'');
+  var chip=e.target.closest?e.target.closest('[data-a3-view-q]'):null;
+  if(chip){
+    var input=document.getElementById('heroSearch'),form=document.getElementById('heroSearchForm');
+    if(input&&form){input.value=chip.getAttribute('data-a3-view-q');
+      form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));}
+  }
+},true);
+renderRows();
+
+/* 9. Home reviews strip: mirror first real review when feed provides one */
+var tries=0;
+var reviewTimer=setInterval(function(){
+  tries++;
+  var first=document.querySelector('#a3ReviewsGrid .a3-review-card p');
+  var slot=document.getElementById('a3HomeReviewText');
+  if(first&&slot){slot.textContent=first.textContent.slice(0,140);clearInterval(reviewTimer);}
+  else if(tries>20)clearInterval(reviewTimer);
+},500);
+
+/* 7. Offline notice */
+var bar=null;
+function setOffline(off){
+  if(off&&!bar){
+    bar=document.createElement('div');bar.id='a3OfflineBar';bar.setAttribute('role','status');
+    bar.textContent='📴 Internet မရှိပါ — သိမ်းထားသော စာမျက်နှာကို ပြထားပါတယ်';
+    document.body.appendChild(bar);
+  }else if(!off&&bar){bar.remove();bar=null;}
+}
+window.addEventListener('offline',function(){setOffline(true);});
+window.addEventListener('online',function(){setOffline(false);});
+if(navigator.onLine===false)setOffline(true);
+
+/* 6. Any remaining images: lazy + async decode + intrinsic size guard */
+document.querySelectorAll('img:not([loading])').forEach(function(img){
+  if(img.closest('.home-simple'))return; /* logo stays eager */
+  img.loading='lazy';img.decoding='async';
+  if(!img.getAttribute('width'))img.setAttribute('width','400');
+  if(!img.getAttribute('height'))img.setAttribute('height','400');
+});
+})();
+</script>
 
 </body>
 
