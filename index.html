@@ -8656,6 +8656,45 @@ function a3DecodeIc(raw){
   if(m){r.manufacturer="မသိရ";r.type="Memory IC";r.storage=+m[1];r.confidence="အလယ်အလတ်";return r}
   return null;
 }
+function a3PackageOf(raw,group,note){
+ var code=String(raw||"").toUpperCase().trim(),c=code.replace(/[^A-Z0-9]/g,"");
+ var n=String(note||"").toUpperCase(),g=String(group||"").toUpperCase();
+ var m=n.match(/BGA\s?(\d{3})/); if(m)return{pkg:m[1]+" FBGA",exact:true};
+ if(/^H28U74301AMR$/.test(c))return{pkg:"153 FBGA",exact:true};
+ if(/^THGLF/.test(c)||/^THGBM/.test(c)||/^YMEC/.test(c))return{pkg:"153 FBGA",exact:true};
+ if(/^TYE0HH/.test(c))return{pkg:"221 FBGA",exact:true};
+ if(/^PG022/.test(c))return{pkg:"254 FBGA",exact:true};
+ // JEDEC eMMC standard package 153-ball; standalone eMMC part families
+ if(/^KLM/.test(c)||/^H26M/.test(c)||/^THGB/.test(c)||/^SDINB/.test(c)||/^MTFC/.test(c))return{pkg:"153 FBGA",exact:false};
+ // SK hynix UFS 2.1 family H28U..301AMR datasheet lineup = 153FBGA
+ if(/^H28U\d301AMR$/.test(c))return{pkg:"153 FBGA",exact:false};
+ // uMCP (UFS+LPDDR4X) 705 group / H9HQ / Samsung KM..V.. : JEDEC 254-ball standard
+ if(/^H9HQ/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KM[0-9A-Z]V/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KMWV/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KMDV/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KMRV/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KM[0-9]L9/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KMAG9/.test(c)&&/^705/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^H9HP/.test(c)||/^HQ5/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^H9TQ/.test(c))return{pkg:"221 FBGA",exact:false};
+ if(/^TY[ER]/.test(c))return{pkg:"221 FBGA",exact:false};
+ if(/^SDAD/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KM4X600KM/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KM[0-9][PHCV]/.test(c)&&/^(515|705)/.test(g))return{pkg:"254 FBGA",exact:false};
+ if(/^KMD[HPCLXVD]/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KMW/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KMG[DX]/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KMGP/.test(c)||/^KM2Q/.test(c)||/^H9QT/.test(c))return{pkg:"254 FBGA",exact:false};
+ if(/^KM[QR]/.test(c))return{pkg:"221 FBGA",exact:false};
+ if(/^D60013M/.test(c))return{pkg:"221 FBGA",exact:false};
+ return null;
+}
+function a3PkgText(part,group,note){
+ var r=a3PackageOf(part,group,note);
+ if(!r)return "Package: TBC";
+ return "Package: <b>"+r.pkg+"</b>"+(r.exact?"":" (Standard ခန့်မှန်း)");
+}
 function voiceText(card){
   var t=(card.innerText||card.textContent||"").replace(/\s+/g," ").trim();
   var tag=card.querySelector(".icf-tag");
@@ -8756,6 +8795,7 @@ function scan(){
             "Manufacturer: "+dr.manufacturer+"<br>Type: "+dr.type+"<br>"+
             (dr.storage?"Storage: <b>"+dr.storage+"GB</b><br>":"Storage: မသိနိုင်ပါ<br>")+
             (dr.ram?"RAM: <b>"+dr.ram+"GB</b><br>":"")+
+            a3PkgText(q0,"","")+"<br>"+
             "ယုံကြည်မှု: "+dr.confidence+"<br>"+
             "⚠️ Decoder ခန့်မှန်းချက် — Board/Datasheet နဲ့ အတည်ပြုပါ";
           card.appendChild(dv);
@@ -8783,8 +8823,11 @@ function scan(){
         if(!/Tempered|မှန်မကွဲ/i.test(tagTxt)){
           var bb=card.querySelector("b");
           var part=bb?bb.textContent.trim():"";
-          if(part&&/[0-9]/.test(part)&&!/^(TBC|N\/A)$/i.test(part))
-            card.appendChild(dsBtn(part));
+          if(part&&/[0-9]/.test(part)&&!/^(TBC|N\/A)$/i.test(part)){
+            var pd=document.createElement("div");pd.className="a3feat-note";
+            pd.innerHTML="📦 "+a3PkgText(part,tagTxt,card.textContent||"");
+            card.appendChild(pd);
+            card.appendChild(dsBtn(part));}
         }
       }else{
         var sub=card.querySelector(".icf-sub");
