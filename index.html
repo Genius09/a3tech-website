@@ -8678,6 +8678,54 @@ function queryOf(card){
   if(!inp)inp=document.getElementById("icfIcQ")||document.getElementById("icfQ");
   return inp?inp.value.trim():"";
 }
+/* ---- Datasheet button: link-only to AllDatasheet search (no PDF copy/host) ---- */
+function dsClean(p){return String(p||"").trim().replace(/\s+/g,"")}
+function dsOpen(part){
+  var url="https://www.alldatasheet.com/view.jsp?Searchword="+encodeURIComponent(dsClean(part));
+  try{if(window.A3Lic&&window.A3Lic.openExternal){window.A3Lic.openExternal(url);return}}catch(e){}
+  var w=null;try{w=window.open(url,"_blank","noopener")}catch(e){}
+  if(!w)window.location.href=url;
+}
+function dsBtn(part,label){
+  var b=document.createElement("button");b.type="button";b.className="a3feat-btn a3ds-btn";
+  b.textContent="📄 Datasheet ကြည့်ရန်"+(label?" ("+label+")":"");
+  b.setAttribute("aria-label","Datasheet "+dsClean(part));
+  b.onclick=function(ev){ev.stopPropagation();ev.preventDefault();dsOpen(part)};
+  return b;
+}
+var DS_STOP={TBC:1,NA:1,NONE:1,UNKNOWN:1,INTEGRATED:1,MODEM:1,BGA:1,UFS:1,EMMC:1,
+  LPDDR:1,LPDDR3:1,LPDDR4:1,LPDDR4X:1,LPDDR5:1,LPDDR5X:1,SDR:1,DDR:1,GB:1,ISP:1,TEST:1,POINT:1};
+function dsCodes(text){
+  var s=String(text||"").replace(/\([^)]*\)/g," ");
+  if(/^\s*(tbc|n\/?a|none|unknown|-|—)\s*$/i.test(s))return[];
+  var out=[],seen={};
+  s.split(/[\/+,;&|]|\bor\b/i).forEach(function(part){
+    var hits=part.match(/[A-Za-z][A-Za-z0-9]*(?:[-_][A-Za-z0-9]+)*/g)||[];
+    hits.forEach(function(h){
+      var code=h.replace(/_/g,"-"),compact=code.replace(/-/g,"").toUpperCase();
+      if(compact.length<4||!/[0-9]/.test(code))return;
+      if(DS_STOP[compact])return;
+      if(/^(BGA|UFS|EMMC|LPDDR|DDR)[0-9]/.test(compact))return;
+      if(seen[compact])return;
+      seen[compact]=1;out.push(code);
+    });
+  });
+  return out.slice(0,3);
+}
+function dsScanDetail(){
+  document.querySelectorAll("#icfDBody .icf-row,#icfDBody .icf-sum-item").forEach(function(row){
+    if(row.dataset.a3ds)return;
+    var k=row.querySelector(".k"),v=row.querySelector(".v");
+    if(!k||!v)return;
+    var label=k.textContent||"";
+    if(!/(IC|CPU|eMMC|UFS|Chipset|Power|Charging|Network|WiFi|Audio|OVP|Backlight|Display|Baseband|Modem)/i.test(label))return;
+    if(/Stencil|Test Point|Tempered|မှန်မကွဲ|RAM\s*\/\s*Storage/i.test(label))return;
+    var span=v.querySelector("span");
+    var codes=dsCodes(span?span.textContent:v.textContent);
+    row.dataset.a3ds="1";
+    codes.forEach(function(c){row.appendChild(dsBtn(c,codes.length>1?c:""))});
+  });
+}
 function reportBtn(card){
   if(card.dataset.a3rep)return;card.dataset.a3rep="1";
   var q=queryOf(card);
@@ -8723,9 +8771,32 @@ function scan(){
           card.appendChild(dv);
         }
       }
-      if(q0)reportBtn(card);return}
-    if(card.dataset.a3voice)return;
+      if(q0){reportBtn(card);
+        if(!card.dataset.a3dsq&&/[0-9]/.test(q0)){card.dataset.a3dsq="1";
+          card.appendChild(dsBtn(q0));}
+      }return}
     if(!/GB|Group/i.test(t)&&!card.querySelector(".icf-tag"))return;
+    if(!card.dataset.a3ds){card.dataset.a3ds="1";
+      var tagEl=card.querySelector(".icf-tag");
+      var tagTxt=tagEl?tagEl.textContent:"";
+      if(card.closest&&card.closest("#icfIcList")){
+        if(!/Tempered|မှန်မကွဲ/i.test(tagTxt)){
+          var bb=card.querySelector("b");
+          var part=bb?bb.textContent.trim():"";
+          if(part&&/[0-9]/.test(part)&&!/^(TBC|N\/A)$/i.test(part))
+            card.appendChild(dsBtn(part));
+        }
+      }else{
+        var sub=card.querySelector(".icf-sub");
+        var st=sub?(sub.innerText||sub.textContent||""):"";
+        st.split("\n").forEach(function(line){
+          var m=line.trim().match(/^(CPU|eMMC\/UFS):\s*(.+)$/);
+          if(m)dsCodes(m[2]).slice(0,2).forEach(function(c){
+            card.appendChild(dsBtn(c,c));});
+        });
+      }
+    }
+    if(card.dataset.a3voice)return;
     card.dataset.a3voice="1";
     var b=document.createElement("button");b.type="button";b.className="a3feat-btn";
     b.textContent="🔊 အသံဖတ်ပြရန်";
@@ -8733,7 +8804,21 @@ function scan(){
     card.appendChild(document.createElement("br"));card.appendChild(b);
   });
   var none=document.getElementById("icfPriceNone");
-  if(none&&!none.hidden&&none.textContent.indexOf("မတွေ့")>=0)reportBtn(none);
+  if(none&&!none.hidden&&none.textContent.indexOf("မတွေ့")>=0){
+    reportBtn(none);
+    var pq=document.getElementById("icfPriceQ");
+    var pqv=pq?pq.value.trim():"";
+    if(pqv&&/[0-9]/.test(pqv)&&none.dataset.a3dsq!==pqv){
+      none.dataset.a3dsq=pqv;none.appendChild(dsBtn(pqv));}
+  }
+  var hit=document.getElementById("icfPriceHit");
+  if(hit&&!hit.hidden){
+    var hq=document.getElementById("icfPriceQ");
+    var hqv=hq?hq.value.trim():"";
+    if(hqv&&/[0-9]/.test(hqv)&&hit.dataset.a3dsq!==hqv){
+      hit.dataset.a3dsq=hqv;hit.appendChild(dsBtn(hqv));}
+  }
+  dsScanDetail();
 }
 function addToggle(){
   if(document.getElementById("a3VoiceToggle"))return;
