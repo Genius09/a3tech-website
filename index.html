@@ -1602,6 +1602,13 @@
   .hs-phone small{display:block;font-family:"Noto Sans Myanmar",sans-serif;font-size:15px;font-weight:600;color:#a9bcd6;letter-spacing:0;margin-top:2px}
   .hs-more{margin-top:20px;background:none;border:1.5px solid rgba(255,255,255,.4);color:#fff;font:inherit;font-size:18px;font-weight:800;padding:13px 34px;border-radius:999px;cursor:pointer;min-height:56px}
   .hs-more:hover,.hs-more:focus-visible{border-color:var(--a3-gold2);background:rgba(56,189,248,.14)}
+  .hs-news{margin:26px auto 0;max-width:640px;text-align:left;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);border-radius:20px;padding:18px 20px}
+  .hs-news h2{margin:0 0 10px;font-size:20px;color:#fff}
+  .hs-news a{display:block;padding:10px 0;border-top:1px solid rgba(255,255,255,.12);color:#fff;text-decoration:none}
+  .hs-news a:first-of-type{border-top:0}
+  .hs-news b{display:block;font-size:16px;line-height:1.6}
+  .hs-news small{display:block;color:#a9bcd6;font-size:13px;line-height:1.6;margin-top:2px}
+
   #a3BackBar{display:none;position:sticky;top:0;z-index:60;background:var(--a3-navy);color:#fff}
   body.a3-sub #a3BackBar{display:block!important}
   #a3BackBar .wrap{display:flex;align-items:center;gap:12px;min-height:64px;padding-top:8px;padding-bottom:8px}
@@ -1918,6 +1925,7 @@ input,select,textarea{font-size:16px}
       <a class="btn btn-icf" data-a3-dl="icfinder" style="width:100%;justify-content:center;margin-top:10px" href="https://drive.usercontent.google.com/download?id=1S_nBi3l1iCAf8XmCT4__ILygnUnCc4ji&amp;export=download&amp;confirm=t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>A3 IC Finder App Download</a>
       <a class="hs-phone" href="tel:+959669292623">09669292623<small>ဖုန်းဆက်ရန် နှိပ်ပါ</small></a>
       <button class="hs-more" type="button" data-a3-menu aria-haspopup="dialog">နောက်ထပ် ☰</button>
+      <div class="hs-news" id="a3News"><h2>📰 နည်းပညာသတင်း</h2><div id="a3NewsList"><a href="https://www.gadgets360.com/mobiles/news/oneplus-turbo-7-price-launch-specifications-features-12480929" target="_blank" rel="noopener"><b>OnePlus Turbo 7 — Battery 10,000mAh နဲ့ ထွက်လာပြီ</b><small>2026-12-18 · တရုတ်မှာ စရောင်းနေပြီး နိုင်ငံတကာ ထွက်မယ့်ရက် မကြေညာသေးပါ။ (Gadgets 360)</small></a><a href="https://www.gadgets360.com/mobiles/news/redmi-18-pro-max-launch-date-announced-design-specifications-features-12471255" target="_blank" rel="noopener"><b>Redmi Note 18 Series ဒီဇင်ဘာ ၂၂ ရက် ထွက်မယ်</b><small>2026-12-18 · Model ၃ မျိုး ပါဝင်ပြီး Pro Max က တရုတ်ဈေးကွက်အတွက် ပထမဆုံး ဖြစ်ပါတယ်။ (Gadgets 360)</small></a><a href="https://turbo.gadgets360.com/en/mobiles/global-smartphone-sales-android-ios-share-counterpoint-q3-2026-report-12384212?utm_source=website&utm_medium=content&utm_campaign=gadgets360turbo" target="_blank" rel="noopener"><b>ကမ္ဘာ့ဖုန်းရောင်းအား Q3 မှာ ၁၆% ကျဆင်း</b><small>2026-12-18 · Counterpoint အရ Android ၇၄%၊ iOS ၂၁% ဈေးကွက်ဝေစု ရထားပါတယ်။ (Gadgets 360 / Counterpoint)</small></a></div></div>
     </div>
   </div>
   <div id="a3BackBar"><div class="wrap">
@@ -7621,7 +7629,7 @@ obs.observe(document.body,{childList:true,subtree:true,characterData:true,attrib
 var BASE={a3tech:{code:79,name:'3.58',label:'A3Tech',codeKey:'versionCode',nameKey:'versionName',urlKey:'apkUrl',notesKey:'releaseNotes'},
           icfinder:{code:45,name:'1.44',label:'IC Finder',codeKey:'icFinderVersionCode',nameKey:'icFinderVersionName',urlKey:'icFinderApkUrl',notesKey:'icFinderReleaseNotes'}};
 var FEED='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='
-  +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes' or A='promoText' or A='promoSub' or A='promoUrl' or A='promo' or A='promotion' or A='digiZoomPrice' or A='digiVpnPrice' or A='digiCanvaPrice' or A='digiNetflixPrice' or A='digiSpotifyPrice' or A='digiCapcutPrice' or A='digiWindowsPrice' or A='digiOfficePrice' or A='digiFigmaPrice' or A='review1Name' or A='review1Text' or A='review2Name' or A='review2Text' or A='review3Name' or A='review3Text'");
+  +encodeURIComponent("select A,B where A='versionCode' or A='versionName' or A='apkUrl' or A='releaseNotes' or A='icFinderVersionCode' or A='icFinderVersionName' or A='icFinderApkUrl' or A='icFinderReleaseNotes' or A='promoText' or A='promoSub' or A='promoUrl' or A='promo' or A='promotion' or A='digiZoomPrice' or A='digiVpnPrice' or A='digiCanvaPrice' or A='digiNetflixPrice' or A='digiSpotifyPrice' or A='digiCapcutPrice' or A='digiWindowsPrice' or A='digiOfficePrice' or A='digiFigmaPrice' or A='review1Name' or A='review1Text' or A='review2Name' or A='review2Text' or A='review3Name' or A='review3Text' or A='newsItems'");
 var DISMISS_KEY='a3-update-dismissed';
 /* Burmese strings are translated by the site i18n dictionary (မြန်မာ|EN).
    EN strings here are only a fallback for copies without that mechanism. */
@@ -7747,7 +7755,20 @@ function applyReviews(map){
     }
   }
 }
-function handle(map){updateDownloadButtons(map);showBanner(newerApps(map));applyPromo(map);applyDigitalPrices(map);applyReviews(map);}
+function applyNews(map){
+  var list=document.getElementById('a3NewsList'); if(!list||!map.newsItems)return;
+  try{var items=JSON.parse(map.newsItems); if(!Array.isArray(items)||!items.length)return;
+    list.innerHTML='';
+    items.slice(0,5).forEach(function(it){
+      if(!it||!it.headline||!isHttps(it.url||''))return;
+      var a=el('a'); a.href=it.url; a.target='_blank'; a.rel='noopener';
+      a.appendChild(el('b',null,String(it.headline).slice(0,160)));
+      var meta=[it.date,it.summary,it.source?'('+it.source+')':''].filter(Boolean).join(' · ');
+      a.appendChild(el('small',null,meta.slice(0,260)));
+      list.appendChild(a);});
+  }catch(e){}
+}
+function handle(map){updateDownloadButtons(map);showBanner(newerApps(map));applyPromo(map);applyDigitalPrices(map);applyReviews(map);applyNews(map);}
 function load(){
   if(window.fetch){fetch(FEED,{cache:'no-store'}).then(function(r){return r.text();})
     .then(function(text){handle(parseFeed(text));}).catch(function(){});}
