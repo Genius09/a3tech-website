@@ -8588,6 +8588,16 @@ document.querySelectorAll('img:not([loading])').forEach(function(img){
 .a3feat-btn{display:inline-block;margin:8px 6px 2px 0;padding:9px 14px;border-radius:999px;border:2px solid #e8c766;background:#0f2f58;color:#fff;font-weight:700;cursor:pointer;font-size:14px}
 .a3feat-btn:active{transform:scale(.98)}
 .a3feat-note{margin:8px 0;padding:9px 12px;border-radius:10px;background:rgba(232,199,102,.14);color:inherit;font-size:13px}
+.a3browse{margin:10px 0;padding:12px;border:2px solid rgba(232,199,102,.55);border-radius:14px}
+.a3browse h3{margin:0 0 4px;font-size:16px}
+.a3browse .a3b-label{font-size:12.5px;font-weight:800;opacity:.85;margin:8px 0 4px}
+.a3browse .icf-chips{margin-bottom:2px}
+.a3browse-item{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(232,199,102,.6);background:rgba(232,199,102,.10);color:inherit;cursor:pointer;font-size:13.5px;line-height:1.55}
+.a3browse-item b{font-size:15px;word-break:break-all}
+.a3browse-guide{margin:10px 0;padding:10px 12px;border-radius:12px;background:rgba(232,199,102,.14);font-size:13.5px;line-height:1.75}
+.a3browse-guide summary{font-weight:800;cursor:pointer;font-size:15px}
+.a3browse-guide ul{margin:6px 0 2px;padding-left:20px}
+
 </style>
 <script>
 (function(){
@@ -8950,8 +8960,180 @@ function startSync(){
     }else if(tries>20){clearInterval(iv);syncNote("🔄 IC Data Sync နောက်မှ ပြန်စစ်ပါမယ်")}
   },1500);
 }
-function boot(){addToggle();scan();startSync();
-  try{new MutationObserver(function(){addToggle();scan()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+
+/* ---- Browse grouped Memory ICs by Capacity / Manufacturer / Grade ----
+   Own UI over A3 grouped IC data. Selecting a filter consumes one free
+   search exactly like existing group/category chips; prices stay locked
+   for free users (no price shown here). */
+var browseSel={cap:"",mfr:"",grade:""},browseShown=60,browseActive=false,browseRenderKey="";
+function browseEsc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function browseNum(s){var m=String(s||"").match(/(\d+(?:\.\d+)?)/);return m?parseFloat(m[1]):0}
+function browseRows(){
+  if(typeof I==="undefined"||!Array.isArray(I)||!I.length)return[];
+  return I.map(function(r){
+    var group=String(r[0]||""),part=String(r[1]||"");
+    var dec=null;try{dec=a3DecodeIc(part)}catch(e){}
+    var storage=browseNum(r[3]),ram=browseNum(r[2]);
+    if(!storage){
+      if(/^705/.test(group))storage=128;
+      else if(/^515/.test(group))storage=64;
+      else if(/^614/.test(group))storage=32;
+      else{var gm=group.match(/(\d{2,3})/);if(gm)storage=+gm[1]}
+    }
+    if(!ram){
+      var sp=group.match(/^(\d+)\+(\d+(?:\.\d+)?)$/);
+      if(sp)ram=parseFloat(sp[2]);
+      else if(group==="705A")ram=8;
+      else if(group==="705B")ram=6;
+      else if(group==="705C")ram=4;
+    }
+    if(dec){
+      if(!storage&&dec.storage)storage=dec.storage;
+      if(!ram&&dec.ram)ram=dec.ram;
+    }
+    var mfr=dec&&dec.manufacturer?dec.manufacturer:"မသိရ";
+    if(/Kioxia/.test(mfr))mfr="Kioxia";
+    if(/SpecTek/.test(mfr))mfr="Micron";
+    var type=dec&&dec.type?dec.type:(/^705|^515/.test(group)?"uMCP":(/^614/.test(group)?"eMCP":"Memory IC"));
+    var gr=a3GradeOf(storage,ram,type,group);
+    var pk=a3PackageOf(part,group,r[4]||"");
+    return{group:group,part:part,storage:storage,ram:ram,mfr:mfr,type:type,
+      grade:gr?gr.grade:"",pkg:pk?pk.pkg:"TBC",pkgExact:pk?pk.exact:false};
+  });
+}
+function browseCapMatch(row,cap){
+  if(!cap)return true;
+  if(cap==="256+")return row.storage>=256;
+  return row.storage===+cap;
+}
+function browseFiltered(rows){
+  return rows.filter(function(x){
+    return browseCapMatch(x,browseSel.cap)&&
+      (!browseSel.mfr||x.mfr===browseSel.mfr)&&
+      (!browseSel.grade||x.grade===browseSel.grade);
+  }).sort(function(a,b){
+    return b.storage-a.storage||b.ram-a.ram||(a.part<b.part?-1:1);
+  });
+}
+function browseChips(el,items,selVal,attr){
+  el.innerHTML=items.map(function(it){
+    var on=selVal===it.v;
+    return '<button type="button" '+attr+'="'+browseEsc(it.v)+'" aria-pressed="'+on+'">'+
+      browseEsc(it.label)+'<span class="chip-count">'+it.n+'</span></button>';
+  }).join("");
+}
+function renderBrowse(){
+  var box=document.getElementById("a3Browse");if(!box)return;
+  var rows=browseRows();
+  if(!rows.length)return;
+  var rkey=rows.length+"|"+rows[0].part+"|"+rows[rows.length-1].part+"|"+
+    browseSel.cap+"|"+browseSel.mfr+"|"+browseSel.grade+"|"+browseActive+"|"+browseShown;
+  if(rkey===browseRenderKey)return;
+  browseRenderKey=rkey;
+  function cnt(fn){return rows.filter(fn).length}
+  var caps=["8","16","32","64","128","256+"];
+  browseChips(box.querySelector(".a3b-cap"),
+    [{v:"",label:"အားလုံး",n:rows.length}].concat(caps.map(function(c){
+      return{v:c,label:c+"GB",n:cnt(function(x){return browseCapMatch(x,c)})}})),
+    browseSel.cap,"data-a3b-cap");
+  var mfrs=[];rows.forEach(function(x){if(mfrs.indexOf(x.mfr)<0)mfrs.push(x.mfr)});
+  mfrs.sort(function(a,b){
+    return cnt(function(x){return x.mfr===b})-cnt(function(x){return x.mfr===a})});
+  browseChips(box.querySelector(".a3b-mfr"),
+    [{v:"",label:"အားလုံး",n:rows.length}].concat(mfrs.map(function(m){
+      return{v:m,label:m,n:cnt(function(x){return x.mfr===m})}})),
+    browseSel.mfr,"data-a3b-mfr");
+  var grades=["A+++","A++","A+","A","B","C"];
+  browseChips(box.querySelector(".a3b-grade"),
+    [{v:"",label:"အားလုံး",n:rows.length}].concat(grades.map(function(g){
+      return{v:g,label:g,n:cnt(function(x){return x.grade===g})}})),
+    browseSel.grade,"data-a3b-grade");
+  var list=box.querySelector(".a3b-list");
+  if(!browseActive){
+    list.innerHTML='<div class="a3feat-note">Capacity / Manufacturer / Grade တစ်ခု ရွေးလိုက်ရင် '+
+      'Memory IC စာရင်း ပေါ်လာပါမယ်။ IC ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်။</div>';
+    return;
+  }
+  var all=browseFiltered(rows),out=all.slice(0,browseShown);
+  var head='<div class="a3feat-note">Memory IC '+rows.length+' လုံးထဲက <b>'+all.length+
+    ' လုံး</b> တွေ့ပါတယ်'+(all.length>out.length?" · အခု "+out.length+" လုံး ပြထားပါတယ်":"")+
+    ' · ဈေးနှုန်းက Paid/Trial မှာပဲ ကြည့်နိုင်ပါတယ်</div>';
+  list.innerHTML=head+(out.map(function(x){
+    return '<button type="button" class="a3browse-item" data-a3b-part="'+browseEsc(x.part)+'">'+
+      '<b>'+browseEsc(x.part)+'</b> · Group '+browseEsc(x.group)+'<br>'+
+      (x.storage?x.storage+"GB Storage":"Storage TBC")+
+      (x.ram?" + "+x.ram+"GB RAM":"")+" · "+browseEsc(x.type)+
+      " · "+browseEsc(x.mfr)+"<br>📦 Package: "+browseEsc(x.pkg)+
+      (x.pkg!=="TBC"&&!x.pkgExact?" (Standard ခန့်မှန်း)":"")+
+      (x.grade?" · 🏅 A3 Grade: <b>"+x.grade+"</b>":"")+"</button>";
+  }).join("")||'<div class="a3feat-note">ဒီ Filter နဲ့ IC မတွေ့ပါ — တခြား Capacity/Grade ရွေးကြည့်ပါ။</div>')+
+  (all.length>out.length?'<button type="button" class="a3feat-btn" data-a3b-more>နောက်ထပ် '+
+    Math.min(60,all.length-out.length)+' လုံး ကြည့်ရန် (ကျန် '+(all.length-out.length)+' လုံး)</button>':"");
+}
+function browseSelect(kind,val){
+  var prev=browseSel[kind];
+  if(prev===val&&browseActive)return;
+  var next={cap:browseSel.cap,mfr:browseSel.mfr,grade:browseSel.grade};
+  next[kind]=val;
+  var key="i|browse|"+next.cap+"|"+next.mfr+"|"+next.grade;
+  if(typeof consumeSearch==="function"&&!consumeSearch(key))return;
+  browseSel=next;browseActive=true;browseShown=60;renderBrowse();
+}
+function addBrowse(){
+  var paneIc=document.getElementById("icfPaneIc");if(!paneIc)return;
+  if(document.getElementById("a3Browse")){renderBrowse();return}
+  if(!browseRows().length)return;
+  var box=document.createElement("div");box.id="a3Browse";box.className="a3browse";
+  box.innerHTML="<h3>📚 Capacity အလိုက် IC ကြည့်ရန်</h3>"+
+    '<div class="a3b-label">Capacity (Storage)</div><div class="icf-chips a3b-cap"></div>'+
+    '<div class="a3b-label">Manufacturer</div><div class="icf-chips a3b-mfr"></div>'+
+    '<div class="a3b-label">🏅 A3 Grade</div><div class="icf-chips a3b-grade"></div>'+
+    '<button type="button" class="a3feat-btn" data-a3b-clear>Filter ရှင်းရန်</button>'+
+    '<div class="a3b-list"></div>'+
+    '<details class="a3browse-guide"><summary>📖 IC Code ဖတ်နည်း လမ်းညွှန်</summary><ul>'+
+    "<li><b>ပထမစာကြောင်းကို ဖတ်ပါ</b> — IC ပေါ်က အပေါ်ဆုံးစာကြောင်းက Part Number ပါ။ အောက်စာကြောင်းတွေက Lot/Date Code တွေဖြစ်လို့ ရှာလို့ မရပါဘူး။</li>"+
+    "<li><b>မှားတတ်တဲ့ စာလုံးတွေ သတိထားပါ</b> — 0 နဲ့ O၊ 1 နဲ့ I၊ 5 နဲ့ S၊ 8 နဲ့ B ဆင်တူပါတယ်။ မတွေ့ရင် ဒီစာလုံးတွေ ပြန်စစ်ပါ။</li>"+
+    "<li><b>အလင်းကို ဘေးက ထိုးပါ</b> — Laser စာသားက အပေါ်က အလင်းထိုးရင် မမြင်ရဘဲ၊ ဘေးစောင်းအလင်းနဲ့ဆို စာလုံးတွေ ထင်ရှားလာပါတယ်။</li>"+
+    "<li><b>Code တစ်ဝက်နဲ့လည်း ရှာနိုင်ပါတယ်</b> — နောက်စာလုံးတွေ ပျက်နေရင် ဖတ်လို့ရသလောက် ရိုက်ရှာပါ။ ဥပမာ KM8V7001JM လို့ ရှာရင် KM8V7001JM-B810 ပေါ်လာပါမယ်။</li>"+
+    "<li><b>eMMC နဲ့ UFS</b> — Storage ပဲပါတဲ့ IC တွေပါ။ UFS က ပိုမြန်တဲ့ အသစ်စနစ်၊ eMMC က ဈေးသက်သာတဲ့ ဖုန်းတွေမှာ သုံးပါတယ်။ ခြေထောက် (Ball) မတူလို့ အချင်းချင်း အစားထိုးလို့ မရပါ။</li>"+
+    "<li><b>eMCP နဲ့ uMCP</b> — Storage + RAM တစ်လုံးတည်း တွဲပါတဲ့ IC တွေပါ။ အစားထိုးရင် Storage တင်မက RAM ပါ တူမှ ဖုန်း Boot တက်ပါမယ်။</li>"+
+    "<li>သေချာမှ ဝယ်/ရောင်း/အစားထိုးပါ — Board Number / Revision နဲ့ IC Marking အတိအကျ တိုက်စစ်ပါ။</li>"+
+    "</ul></details>";
+  var anchor=document.getElementById("icfIcCount");
+  if(anchor&&anchor.parentNode===paneIc)paneIc.insertBefore(box,anchor);
+  else paneIc.appendChild(box);
+  box.addEventListener("click",function(ev){
+    var t=ev.target;
+    function closest(sel){return t.closest?t.closest(sel):null}
+    var cap=closest("[data-a3b-cap]"),mfr=closest("[data-a3b-mfr]"),
+        gr=closest("[data-a3b-grade]"),item=closest("[data-a3b-part]");
+    if(cap){browseSelect("cap",cap.getAttribute("data-a3b-cap"));return}
+    if(mfr){browseSelect("mfr",mfr.getAttribute("data-a3b-mfr"));return}
+    if(gr){browseSelect("grade",gr.getAttribute("data-a3b-grade"));return}
+    if(closest("[data-a3b-clear]")){
+      browseSel={cap:"",mfr:"",grade:""};browseActive=false;browseShown=60;renderBrowse();return}
+    if(closest("[data-a3b-more]")){browseShown+=60;renderBrowse();return}
+    if(item){
+      var part=item.getAttribute("data-a3b-part");
+      if(typeof cancelPendingSearch==="function")cancelPendingSearch();
+      if(typeof consumeSearch==="function"&&
+         !consumeSearch("i|"+(typeof icfNorm==="function"?icfNorm(part):part)+"|"))return;
+      try{icfGroupSel="";icfCatSel="";}catch(e){}
+      if(typeof renderGroupChips==="function")renderGroupChips();
+      if(typeof renderCatChips==="function")renderCatChips();
+      var q=document.getElementById("icfIcQ");if(q)q.value=part;
+      try{icfIcExpand={key:"Memory IC|"+part,mode:"models"};icfIcShown=60;}catch(e){}
+      if(typeof renderIcs==="function")renderIcs();
+      var lst=document.getElementById("icfIcList");
+      if(lst&&lst.scrollIntoView)lst.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  });
+  renderBrowse();
+}
+
+function boot(){addToggle();scan();addBrowse();startSync();
+  try{new MutationObserver(function(){addToggle();scan();addBrowse()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
 window.__a3VoiceSpeak=speak;
