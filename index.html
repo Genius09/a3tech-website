@@ -8695,6 +8695,25 @@ function a3PkgText(part,group,note){
  if(!r)return "Package: TBC";
  return "Package: <b>"+r.pkg+"</b>"+(r.exact?"":" (Standard ခန့်မှန်း)");
 }
+function a3GradeOf(storage,ram,type,group){
+ var s=+storage||0,r=+ram||0,g=String(group||"").toUpperCase(),t=String(type||"").toUpperCase();
+ if(!s){if(/^705/.test(g))s=128;else if(/^515/.test(g))s=64;else if(/^614/.test(g))s=32;}
+ if(!r){if(g==="705A")r=8;else if(g==="705B")r=6;else if(g==="705C")r=4;}
+ if(!s)return null;
+ var grade;
+ if(s>=256||(s>=128&&r>=6))grade="A+++";
+ else if(s>=128||(s>=64&&r>=6))grade="A++";
+ else if(s>=64||(s>=32&&r>=4))grade="A+";
+ else if(s>=32)grade="A";
+ else if(s>=16)grade="B";
+ else grade="C";
+ return{grade:grade,storage:s,ram:r};
+}
+function a3GradeText(storage,ram,type,group){
+ var x=a3GradeOf(storage,ram,type,group);
+ if(!x)return "A3 Grade: TBC";
+ return "A3 Grade: <b>"+x.grade+"</b> ("+x.storage+"GB"+(x.ram?"+"+x.ram+"GB RAM":"")+")";
+}
 function voiceText(card){
   var t=(card.innerText||card.textContent||"").replace(/\s+/g," ").trim();
   var tag=card.querySelector(".icf-tag");
@@ -8782,6 +8801,15 @@ function reportBtn(card){
   card.appendChild(document.createElement("br"));card.appendChild(b);
 }
 function scan(){
+  var paneIc=document.getElementById("icfPaneIc");
+  if(paneIc&&!document.getElementById("a3GradeGuide")){
+    var gd=document.createElement("div");gd.id="a3GradeGuide";gd.className="a3feat-note";
+    gd.innerHTML="<b>🏅 A3 Grade လမ်းညွှန်</b> (Board ဝယ်သူများအတွက်)<br>"+
+    "A+++ = 128GB+ RAM 6GB+ / 256GB+ · A++ = 128GB / 64GB+RAM6GB+<br>"+
+    "A+ = 64GB / 32GB+RAM4GB+ · A = 32GB · B = 16GB · C = 16GB အောက်<br>"+
+    "A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်။ ဈေးနှုန်း အာမခံချက် မဟုတ်ပါ၊ Board အခြေအနေ စစ်ပါ။";
+    paneIc.insertBefore(gd,paneIc.firstChild);
+  }
   var cards=document.querySelectorAll("#icfIcList .icf-card,#icfList .icf-card");
   cards.forEach(function(card){
     var t=card.textContent||"";
@@ -8796,6 +8824,8 @@ function scan(){
             (dr.storage?"Storage: <b>"+dr.storage+"GB</b><br>":"Storage: မသိနိုင်ပါ<br>")+
             (dr.ram?"RAM: <b>"+dr.ram+"GB</b><br>":"")+
             a3PkgText(q0,"","")+"<br>"+
+            "🏅 "+a3GradeText(dr.storage,dr.ram,dr.type,"")+"<br>"+
+            "A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်<br>"+
             "ယုံကြည်မှု: "+dr.confidence+"<br>"+
             "⚠️ Decoder ခန့်မှန်းချက် — Board/Datasheet နဲ့ အတည်ပြုပါ";
           card.appendChild(dv);
@@ -8825,7 +8855,11 @@ function scan(){
           var part=bb?bb.textContent.trim():"";
           if(part&&/[0-9]/.test(part)&&!/^(TBC|N\/A)$/i.test(part)){
             var pd=document.createElement("div");pd.className="a3feat-note";
-            pd.innerHTML="📦 "+a3PkgText(part,tagTxt,card.textContent||"");
+            var gbs=(card.textContent||"").match(/\d+(?:\.\d+)?\s*GB/gi)||[];
+            var gv=gbs.map(function(x){return parseFloat(x)});
+            var grm=gv.length>=2?gv[0]:0, gst=gv.length>=2?gv[1]:(gv[0]||0);
+            pd.innerHTML="📦 "+a3PkgText(part,tagTxt,card.textContent||"")+"<br>🏅 "+a3GradeText(gst,grm,"",tagTxt)+
+              "<br><small>A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်</small>";
             card.appendChild(pd);
             card.appendChild(dsBtn(part));}
         }
