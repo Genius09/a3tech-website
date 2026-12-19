@@ -8606,22 +8606,57 @@ var IS_APP=!!(window.A3Lic&&window.A3Lic.prefGet);
 function prefGet(k){try{if(IS_APP)return window.A3Lic.prefGet(k)||"";return localStorage.getItem(k)||""}catch(e){return""}}
 function prefSet(k,v){try{if(IS_APP)window.A3Lic.prefSet(k,v);else localStorage.setItem(k,v)}catch(e){}}
 var voiceOn=prefGet("a3VoiceOn")!=="0";
-function speak(text){
-  if(!voiceOn||!text)return;
+function numWords(n){
+  n=+n; if(!isFinite(n))return "";
+  var ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+  var tens=["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+  function under1000(x){var p=[];
+    if(x>=100){p.push(ones[Math.floor(x/100)]+" hundred");x=x%100}
+    if(x>=20){p.push(tens[Math.floor(x/10)]+(x%10?"-"+ones[x%10]:""))}
+    else if(x>0){p.push(ones[x])}
+    return p.join(" ")}
+  var whole=Math.floor(n), frac=String(n).split(".")[1]||"";
+  var out=whole>=1000?under1000(Math.floor(whole/1000))+" thousand"+(whole%1000?" "+under1000(whole%1000):""):(whole?under1000(whole):"zero");
+  if(frac){out+=" point "+frac.split("").map(function(d){return ones[+d]}).join(" ")}
+  return out;
+}
+function spellDigits(s){var w=["zero","one","two","three","four","five","six","seven","eight","nine"];
+  return String(s||"").split("").map(function(c){return /[0-9]/.test(c)?w[+c]:c}).join(" ")}
+function gradeSpoken(g){return String(g||"").replace(/\+/g," plus").replace(/\s+/g," ").trim()}
+function makeSpeech(storage,ram,grade,pkg,group){
+  var en=[],my=[];
+  if(storage){en.push("Storage "+numWords(storage)+" gigabytes");my.push("သိုလှောင်မှု "+storage+" ဂစ်ဂါဘိုက်")}
+  if(ram){en.push("RAM "+numWords(ram)+" gigabytes");my.push("RAM "+ram+" ဂစ်ဂါဘိုက်")}
+  if(grade){en.push("Grade "+gradeSpoken(grade));my.push("အဆင့် "+gradeSpoken(grade).replace(/plus/g,"အပေါင်း"))}
+  if(pkg){var pm=String(pkg).match(/(\d+)\s*FBGA/i);
+    if(pm){en.push("Package "+spellDigits(pm[1])+" F B G A");my.push("Package "+pm[1]+" FBGA")}}
+  if(group){en.push("Group "+spellDigits(String(group).toUpperCase()));my.push("Group "+group)}
+  return {en:en.join(". ")+(en.length?".":""),my:my.join("။ ")+(my.length?"။":"")};
+}
+function speakSpeech(sp){
+  if(!voiceOn||!sp||(!sp.en&&!sp.my))return;
   try{
-    if(window.A3Lic&&window.A3Lic.speak){window.A3Lic.speak(text);return}
+    if(window.A3Lic&&window.A3Lic.speak2){window.A3Lic.speak2(sp.en||"",sp.my||"");return}
+    if(window.A3Lic&&window.A3Lic.speak){window.A3Lic.speak(sp.en||sp.my);return}
     if(!window.speechSynthesis)return;
-    speechSynthesis.cancel();
-    var u=new SpeechSynthesisUtterance(text);
-    var vs=speechSynthesis.getVoices()||[];
-    var my=null,en=null;
-    for(var i=0;i<vs.length;i++){var l=(vs[i].lang||"").toLowerCase();
-      if(!my&&(l.indexOf("my")===0||l.indexOf("burmese")>=0))my=vs[i];
-      if(!en&&l.indexOf("en")===0)en=vs[i];}
-    if(my){u.voice=my;u.lang=my.lang}else if(en){u.voice=en;u.lang=en.lang}
-    u.rate=0.92;speechSynthesis.speak(u);
+    var doSpeak=function(){
+      var vs=speechSynthesis.getVoices()||[],my=null,en=null;
+      for(var i=0;i<vs.length;i++){var l=(vs[i].lang||"").toLowerCase().replace("_","-");
+        if(!my&&(l==="my"||l.indexOf("my-")===0))my=vs[i];
+        if(!en&&l.indexOf("en")===0)en=vs[i];}
+      speechSynthesis.cancel();
+      var u;
+      if(my&&sp.my){u=new SpeechSynthesisUtterance(sp.my);u.voice=my;u.lang=my.lang}
+      else{u=new SpeechSynthesisUtterance(sp.en||sp.my);if(en){u.voice=en;u.lang=en.lang}else u.lang="en-US"}
+      u.rate=0.85;u.pitch=1.0;speechSynthesis.speak(u);
+    };
+    if((speechSynthesis.getVoices()||[]).length)doSpeak();
+    else{var done=false;var h=function(){if(done)return;done=true;doSpeak()};
+      try{speechSynthesis.addEventListener("voiceschanged",h,{once:true})}catch(e){}
+      setTimeout(h,600);}
   }catch(e){}
 }
+function speak(text){speakSpeech({en:String(text||""),my:""})}
 function a3DecodeIc(raw){
   var code=String(raw||"").toUpperCase().trim();
   var c=code.replace(/[^A-Z0-9]/g,"");
@@ -8724,20 +8759,23 @@ function a3GradeText(storage,ram,type,group){
  if(!x)return "A3 Grade: TBC";
  return "A3 Grade: <b>"+x.grade+"</b> ("+x.storage+"GB"+(x.ram?"+"+x.ram+"GB RAM":"")+")";
 }
-function voiceText(card){
+function voiceSpeech(card){
   var t=(card.innerText||card.textContent||"").replace(/\s+/g," ").trim();
   var tag=card.querySelector(".icf-tag");
   var group=tag?tag.textContent.trim():"";
-  var gbs=t.match(/\d+(?:\.\d+)?\s*GB/gi)||[];
-  var parts=[];
-  if(group)parts.push("Group "+group.replace(/(\d)([A-Za-z])$/,"$1 $2"));
-  if(gbs.length>=2){parts.push("RAM "+gbs[0].replace(/GB/i,"gigabytes"));parts.push("Storage "+gbs[1].replace(/GB/i,"gigabytes"))}
-  else if(gbs.length===1){parts.push("Storage "+gbs[0].replace(/GB/i,"gigabytes"))}
-  if(!parts.length){
-    var clean=t.replace(/[^\x20-\x7E]/g," ").replace(/\s+/g," ").trim();
-    if(clean)parts.push(clean.slice(0,160));
+  if(group&&!/^\d{3}[A-Za-z]?$/.test(group))group="";
+  var gbs=(t.match(/\d+(?:\.\d+)?\s*GB/gi)||[]).map(function(x){return parseFloat(x)});
+  var ram=0,storage=0;
+  if(gbs.length>=2){ram=gbs[0];storage=gbs[1]}
+  else if(gbs.length===1){storage=gbs[0]}
+  var gm=t.match(/A3 Grade:\s*(A\+{0,3}|B|C)\b/);
+  var pm=t.match(/Package:\s*(\d+)\s*FBGA/i);
+  var sp=makeSpeech(storage,ram,gm?gm[1]:"",pm?pm[1]+" FBGA":"",group);
+  if(!sp.en){
+    var clean=t.replace(/[^ -~]/g," ").replace(/\s+/g," ").trim();
+    sp={en:clean.slice(0,120),my:""};
   }
-  return parts.join(". ");
+  return sp;
 }
 function queryOf(card){
   var pane=card.closest?card.closest("[id^='icfPane']"):null;
@@ -8843,7 +8881,7 @@ function scan(){
             var vb=document.createElement("button");vb.type="button";vb.className="a3feat-btn";
             vb.textContent="🔊 အသံဖတ်ပြရန်";
             vb.onclick=function(ev){ev.stopPropagation();
-              speak((dr.ram?"RAM "+dr.ram+" gigabytes. ":"")+(dr.storage?"Storage "+dr.storage+" gigabytes.":""))};
+              speakSpeech(makeSpeech(dr.storage,dr.ram,(a3GradeOf(dr.storage,dr.ram,dr.type,"")||{}).grade||"",(a3PackageOf(q0,"","")||{}).pkg||"",""))};
             card.appendChild(vb);
           }
         }else{
@@ -8887,7 +8925,7 @@ function scan(){
     card.dataset.a3voice="1";
     var b=document.createElement("button");b.type="button";b.className="a3feat-btn";
     b.textContent="🔊 အသံဖတ်ပြရန်";
-    b.onclick=function(ev){ev.stopPropagation();speak(voiceText(card))};
+    b.onclick=function(ev){ev.stopPropagation();speakSpeech(voiceSpeech(card))};
     card.appendChild(document.createElement("br"));card.appendChild(b);
   });
   var none=document.getElementById("icfPriceNone");
