@@ -9200,6 +9200,47 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 window.__a3VoiceSpeak=speak;
 })();
 </script>
+
+<script>
+/* A3 expiry reminder v1: banner when <=7 days or expired */
+(function(){
+  var KEY='a3-expiry-snooze-until';
+  function daysLeft(st){
+    if(!st) return null;
+    if(st.trial && st.trialDaysLeft) return st.trialDaysLeft;
+    if(!st.expiryDay) return null; /* lifetime/none */
+    return st.expiryDay - Math.floor(Date.now()/86400000);
+  }
+  function status(){
+    try{ if(window.A3Lic&&A3Lic.status) return JSON.parse(A3Lic.status()); }catch(e){}
+    try{ if(typeof licCurrent!=='undefined'&&licCurrent) return licCurrent; }catch(e){}
+    return null;
+  }
+  function show(){
+    if(document.getElementById('a3ExpiryBanner')) return;
+    var st=status(); if(!st) return;
+    var d=daysLeft(st);
+    var expired=(st.err==='expired'||st.err==='trialexpired'||(d!==null&&d<0));
+    if(!expired && (d===null||d>7)) return;
+    try{ if(!expired && Date.now()<(+localStorage.getItem(KEY)||0)) return; }catch(e){}
+    var msg=expired
+      ? '⚠️ သက်တမ်း ကုန်သွားပါပြီ — ဆက်သုံးရန် သက်တမ်းတိုးပါ။ Telegram/Viber 09669292623'
+      : '⚠️ သက်တမ်း '+d+' ရက်အတွင်း ကုန်ပါမယ် — သက်တမ်းတိုးရန် Telegram/Viber 09669292623';
+    var b=document.createElement('div'); b.id='a3ExpiryBanner';
+    b.style.cssText='position:fixed;left:10px;right:10px;bottom:64px;z-index:99999;background:#7c2d12;color:#fff;border:2px solid #f59e0b;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.45)';
+    b.innerHTML='<div>'+msg+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">'
+      +'<a href="https://t.me/athreetech" target="_blank" rel="noopener" style="background:#f59e0b;color:#111;padding:8px 14px;border-radius:9px;text-decoration:none;font-weight:700">Telegram ဆက်သွယ်ရန်</a>'
+      +'<a href="tel:+959669292623" style="background:#fff;color:#111;padding:8px 14px;border-radius:9px;text-decoration:none;font-weight:700">ဖုန်းခေါ်ရန်</a>'
+      +(expired?'':'<button id="a3ExpirySnooze" type="button" style="background:transparent;color:#fff;border:1px solid #fff;padding:8px 14px;border-radius:9px">နောက်မှ (၁ ရက်)</button>')
+      +'</div>';
+    document.body.appendChild(b);
+    var s=document.getElementById('a3ExpirySnooze');
+    if(s) s.onclick=function(){ try{localStorage.setItem(KEY,String(Date.now()+86400000));}catch(e){} b.remove(); };
+  }
+  var n=0, iv=setInterval(function(){ show(); if(++n>40||document.getElementById('a3ExpiryBanner')) clearInterval(iv); },1500);
+  document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 </body>
 
 </html>
