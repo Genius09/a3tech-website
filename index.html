@@ -8899,7 +8899,8 @@ function rcApply(){
   var st=document.getElementById("a3RcStyle");
   if(!st){st=document.createElement("style");st.id="a3RcStyle";
     (document.head||document.documentElement).appendChild(st);}
-  st.textContent=".a3feat-btn{border-color:"+RC.accentColor+"!important}";
+  st.textContent=".a3feat-btn{border-color:"+RC.accentColor+"!important}"+
+    (RC.showDatasheet?"":".a3ds-btn{display:none!important}");
   rcAnnouncement();
   /* remove previously injected feature UI, then rebuild with new flags */
   ["a3GradeGuide","a3Browse","a3VoiceToggle"].forEach(function(id){
@@ -8915,24 +8916,43 @@ function rcApply(){
   browseRenderKey="";
   if(document.body){addToggle();scan();addBrowse();}
 }
+function rcFetch(){
+  /* JSONP script tag, NOT fetch(): the gviz endpoint sends no CORS
+     header, so fetch() is blocked in browsers and app WebViews and
+     the config never updated (stale cache kept Datasheet visible).
+     Same method as adBanners loading above. */
+  try{
+    window.__a3RcCb=function(data){
+      try{
+        var rows=(data&&data.table&&data.table.rows)||[],fresh="";
+        rows.forEach(function(r){var c=r&&r.c;
+          if(c&&c[0]&&c[0].v==="remoteConfig"&&c[1]&&c[1].v!=null)fresh=String(c[1].v);});
+        if(!fresh)return;
+        var cfg=rcSanitize(JSON.parse(fresh));if(!cfg)return;
+        prefSet("a3RemoteConfig",JSON.stringify(cfg));
+        if(JSON.stringify(cfg)!==JSON.stringify(RC)){RC=cfg;rcApply();}
+      }catch(e){}
+    };
+    var sc=document.createElement("script");
+    sc.src="https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?headers=0&sheet=Feed&tqx="
+      +encodeURIComponent("out:json;responseHandler:__a3RcCb")
+      +"&tq="+encodeURIComponent("select A,B where A='remoteConfig'")
+      +"&_="+Date.now();
+    sc.onload=sc.onerror=function(){try{sc.remove()}catch(e){}};
+    (document.head||document.documentElement).appendChild(sc);
+  }catch(e){}
+}
 function rcLoad(){
   try{var c=rcSanitize(JSON.parse(prefGet("a3RemoteConfig")||"null"));
     if(c)RC=c;}catch(e){}
-  try{
-    var url="https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq="
-      +encodeURIComponent("select A,B where A='remoteConfig'")+"&_="+Date.now();
-    fetch(url,{cache:"no-store"}).then(function(r){return r.text()})
-    .then(function(text){
-      var m=String(text||"").match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
-      var data=JSON.parse(m?m[1]:text),rows=(data.table&&data.table.rows)||[],fresh="";
-      rows.forEach(function(r){var c=r&&r.c;
-        if(c&&c[0]&&c[0].v==="remoteConfig"&&c[1]&&c[1].v!=null)fresh=String(c[1].v);});
-      if(!fresh)return;
-      var cfg=rcSanitize(JSON.parse(fresh));if(!cfg)return;
-      if(JSON.stringify(cfg)!==JSON.stringify(RC)){
-        RC=cfg;prefSet("a3RemoteConfig",JSON.stringify(cfg));rcApply();}
-    }).catch(function(){});
-  }catch(e){}
+  /* Datasheet stays OFF until a FRESH feed read confirms true, so a
+     stale cached true (or a failed feed read) can never show it. */
+  RC.showDatasheet=false;
+  rcFetch();
+  /* pick up owner toggles without reopening the page/app */
+  setInterval(function(){if(!document.hidden)rcFetch()},60000);
+  document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)rcFetch();});
 }
 window.__a3RemoteConfig=function(){return RC;};
 rcLoad();
