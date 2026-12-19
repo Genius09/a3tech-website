@@ -8240,6 +8240,30 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 .a3ad-dots{position:absolute;right:10px;top:8px;display:flex;gap:4px;z-index:2}
 .a3ad-dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.55)}
 .a3ad-dots i.on{background:#f5c542}
+/* Desktop-only extra ad placements (owner 2026-12-19): sidebar / top wide /
+   in-grid every 8 products / IC Finder sidebar. Phone layout unchanged. */
+.a3ad-desktop{display:none}
+@media(min-width:1024px){
+ .a3ad-dtop{display:block;max-width:1160px;margin:14px auto 0;padding:0 20px;box-sizing:border-box}
+ .a3ad-wide{position:relative;display:flex;gap:18px;align-items:center;background:#fff;color:#14213d;border:1px solid #d7deee;border-radius:16px;padding:14px 20px;text-decoration:none;box-shadow:0 2px 12px rgba(11,30,75,.10)}
+ .a3ad-wide img{width:280px;height:110px;object-fit:contain;border-radius:12px;flex:0 0 auto;background:#fff}
+ .a3ad-wide .a3ad-title{font-size:19px;margin-top:14px}
+ .a3ad-wide .a3ad-sub{font-size:14px}
+ .a3ad-wide .a3ad-cta{font-size:14px}
+ .a3ad-dside,.a3ad-dicf{display:block;position:fixed;top:300px;width:200px;z-index:55}
+ .a3ad-desktop .a3ad-tag{position:absolute;top:6px;left:10px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px;z-index:2}
+ .a3ad-dside{right:14px}
+ .a3ad-dicf{left:14px}
+ .a3ad-side{position:relative;display:block;background:#fff;color:#14213d;border:1px solid #d7deee;border-radius:16px;padding:14px;text-decoration:none;box-shadow:0 4px 18px rgba(11,30,75,.16);text-align:center}
+ .a3ad-side img{width:100%;height:170px;object-fit:contain;border-radius:12px;background:#fff}
+ .a3ad-side .a3ad-title{display:block;font-size:15px;margin-top:16px}
+ .a3ad-side .a3ad-sub{display:block;font-size:12.5px;margin-top:4px}
+ .a3ad-close{position:absolute;top:6px;right:6px;z-index:3;width:28px;height:28px;border:0;border-radius:999px;background:rgba(11,30,75,.85);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+ .a3ad-grid-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#fff;color:#14213d;border:2px dashed #f5c542;border-radius:var(--radius,16px);padding:18px;text-decoration:none;text-align:center;box-shadow:0 2px 10px rgba(11,30,75,.08)}
+ .a3ad-grid-card img{width:100%;height:150px;object-fit:contain;border-radius:12px;background:#fff}
+ .a3ad-grid-card .a3ad-title{font-size:16px;margin-top:14px}
+ .a3ad-grid-card .a3ad-sub{font-size:13px}
+}
 </style>
 <script>
 (function(){
@@ -8252,7 +8276,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  var DEFAULT_ADS=[{title:'ထားဝယ်သူ Mobile — Brand New & Good Second',sub:'100% Original Second · Redmi 10A 4/128 အနည်းငယ်ရပါမယ် · 09422206496 / 0973209748 · အမှတ်-၅၇၂ တကောင်းလမ်း၊ ၅ ရပ်ကွက်၊ တောင်ဥက္ကလာပ၊ ရန်ကုန်',img:'https://a3techmm.com/assets/ads/dawei-thu-mobile.svg',logo:'https://a3techmm.com/assets/ads/dawei-thu-logo.svg',link:'https://www.facebook.com/share/1A3CzC5CjD/',cta:'Facebook Page ကြည့်ရန်',placement:['home','product','license','icfinder']}];
  var ads=DEFAULT_ADS.map(norm),tick=0,paused=false;
  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
- function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)||(slot==='icfinder'&&a.placement.indexOf('home')>=0)});return list.length?list:[norm(SHOP)]}
+ function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)||(slot==='icfinder'&&a.placement.indexOf('home')>=0)});if(!list.length&&/desktop/.test(slot))list=ads.slice();return list.length?list:[norm(SHOP)]}
  function pick(slot,offset){var list=eligible(slot);return{ad:list[(tick+offset)%list.length],count:list.length,idx:(tick+offset)%list.length}}
  var slots=[];
  function openAd(link){if(!/^https:\/\//.test(link||''))return;
@@ -8264,12 +8288,68 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   if(!w)window.location.href=link;}
  function renderSmall(el,slot,offset){var a=pick(slot,offset).ad;
   el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag">ကြော်ငြာ · Ad</span><img src="'+esc(a.logo)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
- function renderAll(){slots.forEach(function(s){renderSmall(s.el,s.slot,s.offset)})}
+ function adInner(a,cls){return '<a class="'+cls+'" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag">ကြော်ငြာ · Ad</span><img src="'+esc(a.img)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>'}
+ function renderKind(el,slot,offset,kind){var a=pick(slot,offset).ad;
+  if(kind==='top')el.innerHTML=adInner(a,'a3ad-wide');
+  else if(kind==='side')el.innerHTML='<button type="button" class="a3ad-close" aria-label="ကြော်ငြာ ပိတ်ရန်">×</button>'+adInner(a,'a3ad-side');
+  else renderSmall(el,slot,offset);}
+ function renderAll(){slots.forEach(function(s){renderKind(s.el,s.slot,s.offset,s.kind)});renderGridAds()}
  function addSmall(anchor,slot,offset,cls,mode){if(!anchor||document.querySelector('[data-a3-ad-slot="'+slot+'"]'))return;var d=document.createElement('div');d.className='a3ad'+(cls?' '+cls:'');d.setAttribute('data-a3-ad-slot',slot);/* 'inside' = card lives inside its screen section, so it hides with
    that screen. As a sibling it stayed visible on Home under the old
    banner = the duplicate ad the owner reported. */
  if(mode==='after'){if(!anchor.parentNode)return;anchor.parentNode.insertBefore(d,anchor.nextSibling)}else anchor.appendChild(d);slots.push({el:d,slot:slot,offset:offset});d.addEventListener('click',function(e){var a=e.target.closest?e.target.closest('a.a3ad-card'):null;if(!a)return;e.preventDefault();openAd(a.getAttribute('href'))});}
+ function addDesktop(slot,offset,cls,kind,parent,before){
+  if(document.querySelector('[data-a3-ad-slot="'+slot+'"]'))return;
+  var d=document.createElement('div');d.className='a3ad-desktop '+cls;
+  d.setAttribute('data-a3-ad-slot',slot);
+  if(before&&before.parentNode)before.parentNode.insertBefore(d,before);
+  else (parent||document.body).appendChild(d);
+  slots.push({el:d,slot:slot,offset:offset,kind:kind});
+  d.addEventListener('click',function(e){
+   if(e.target.closest&&e.target.closest('.a3ad-close')){d.style.display='none';return}
+   var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+   e.preventDefault();openAd(a.getAttribute('href'))});}
+ var gridBusy=false;
+ function renderGridAds(){
+  var grid=document.getElementById('productGrid');if(!grid||gridBusy)return;
+  gridBusy=true;
+  try{
+   grid.querySelectorAll('.a3ad-grid-card').forEach(function(n){n.remove()});
+   if(window.matchMedia&&window.matchMedia('(min-width:1024px)').matches){
+    var cards=Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
+    for(var i=8;i<=cards.length;i+=8){
+     var a=pick('desktop-grid',i/8).ad;
+     var d=document.createElement('div');d.innerHTML=adInner(a,'a3ad-grid-card');
+     var node=d.firstChild;node.setAttribute('data-a3-ad-slot','desktop-grid');
+     node.addEventListener('click',function(e){e.preventDefault();openAd(this.getAttribute('href'))});
+     var ref=cards[i-1];
+     if(ref.nextSibling)grid.insertBefore(node,ref.nextSibling);else grid.appendChild(node);
+    }
+   }
+  }catch(e){}
+  gridBusy=false;}
+ function watchGrid(){
+  var grid=document.getElementById('productGrid');if(!grid)return;
+  var mo=new MutationObserver(function(muts){
+   var onlyAds=muts.every(function(m){
+    return Array.prototype.slice.call(m.addedNodes).concat(Array.prototype.slice.call(m.removedNodes))
+     .every(function(n){return n.nodeType!==1||n.classList.contains('a3ad-grid-card')})});
+   if(!onlyAds)renderGridAds();});
+  mo.observe(grid,{childList:true});
+  if(window.matchMedia){var mq=window.matchMedia('(min-width:1024px)');
+   if(mq.addEventListener)mq.addEventListener('change',renderGridAds);}}
+ function syncIcfSide(){
+  var el=document.querySelector('[data-a3-ad-slot="icfinder-desktop"]');
+  var sec=document.getElementById('icfinder');if(!el||!sec)return;
+  var on=sec.classList.contains('a3-view-on')||sec.offsetParent!==null&&getComputedStyle(sec).display!=='none'&&document.body.classList.contains('a3-sub');
+  el.style.visibility=on?'visible':'hidden';}
  function init(){
+  /* Desktop-only extra placements (hidden below 1024px by CSS). */
+  addDesktop('desktop-top',10,'a3ad-dtop','top',null,document.querySelector('main'));
+  addDesktop('desktop-sidebar',11,'a3ad-dside','side');
+  addDesktop('icfinder-desktop',12,'a3ad-dicf','side');
+  watchGrid();
+  setInterval(syncIcfSide,800);syncIcfSide();
   /* Home: only the small card at the bottom (no big banner). */
   addSmall(document.querySelector('.home-simple .wrap'),'home',0,'a3ad-home','inside');
   /* One small card per sub-screen, inside that screen, never stacked. */
@@ -8282,7 +8362,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
    el.addEventListener('mouseenter',function(){paused=true});
    el.addEventListener('mouseleave',function(){paused=false});});
   if(!reduce)setInterval(function(){if(paused||document.hidden)return;
-   var max=Math.max(eligible('home').length,eligible('product').length,eligible('license').length,eligible('icfinder').length);
+   var max=Math.max(eligible('home').length,eligible('product').length,eligible('license').length,eligible('icfinder').length,eligible('desktop-top').length,eligible('desktop-sidebar').length,eligible('desktop-grid').length,eligible('icfinder-desktop').length);
    if(max>1){tick++;renderAll()}},8000);
   /* Advertiser ads from Ad Manager feed (Keygen) rotate in all slots;
      no advertiser = A3Tech own shop banner, as before. */
