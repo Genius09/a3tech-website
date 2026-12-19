@@ -8629,6 +8629,86 @@ var IS_APP=!!(window.A3Lic&&window.A3Lic.prefGet);
 function prefGet(k){try{if(IS_APP)return window.A3Lic.prefGet(k)||"";return localStorage.getItem(k)||""}catch(e){return""}}
 function prefSet(k,v){try{if(IS_APP)window.A3Lic.prefSet(k,v);else localStorage.setItem(k,v)}catch(e){}}
 var voiceOn=prefGet("a3VoiceOn")!=="0";
+/* ---- Remote Config (2026-12-19): small UI changes from Feed Sheet
+   'remoteConfig' JSON, no APK download needed. Cached on device;
+   built-in defaults used offline / on any error. Owner edits via
+   Keygen "Remote Config" (Apps Script v5.3) or Feed Sheet directly. ---- */
+var RC_DEFAULT={showDatasheet:false,showVoice:true,showDecoder:true,
+  showGrade:true,showCapacityBrowse:true,announcementShow:false,
+  announcementText:"",accentColor:"#e8c766"};
+var RC={};for(var _k in RC_DEFAULT)RC[_k]=RC_DEFAULT[_k];
+function rcSanitize(o){
+  if(!o||typeof o!=="object")return null;
+  var out={};for(var k in RC_DEFAULT)out[k]=RC_DEFAULT[k];
+  ["showDatasheet","showVoice","showDecoder","showGrade",
+   "showCapacityBrowse","announcementShow"].forEach(function(k){
+    if(typeof o[k]==="boolean")out[k]=o[k];});
+  if(typeof o.announcementText==="string")
+    out.announcementText=o.announcementText.replace(/[<>]/g,"").slice(0,300);
+  if(typeof o.accentColor==="string"&&/^#[0-9a-fA-F]{6}$/.test(o.accentColor.trim()))
+    out.accentColor=o.accentColor.trim();
+  return out;
+}
+function rcAnnouncement(){
+  var old=document.getElementById("a3RcBanner");if(old)old.remove();
+  if(!RC.announcementShow||!RC.announcementText||!document.body)return;
+  var seen="";try{seen=prefGet("a3RcAnnSeen")}catch(e){}
+  if(seen===RC.announcementText)return;
+  var b=document.createElement("div");b.id="a3RcBanner";
+  b.style.cssText="position:fixed;left:10px;right:10px;top:10px;z-index:99998;"+
+    "background:#0f2f58;color:#fff;border:2px solid "+RC.accentColor+
+    ";border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.55;"+
+    "box-shadow:0 8px 24px rgba(0,0,0,.45)";
+  var t=document.createElement("div");t.textContent="📢 "+RC.announcementText;
+  var x=document.createElement("button");x.type="button";x.textContent="ပိတ်ရန်";
+  x.style.cssText="margin-top:8px;background:"+RC.accentColor+
+    ";color:#111;border:0;padding:8px 16px;border-radius:9px;font-weight:700;cursor:pointer";
+  x.onclick=function(){prefSet("a3RcAnnSeen",RC.announcementText);b.remove();};
+  b.appendChild(t);b.appendChild(x);document.body.appendChild(b);
+}
+function rcApply(){
+  try{document.documentElement.style.setProperty("--a3-accent",RC.accentColor);}catch(e){}
+  var st=document.getElementById("a3RcStyle");
+  if(!st){st=document.createElement("style");st.id="a3RcStyle";
+    (document.head||document.documentElement).appendChild(st);}
+  st.textContent=".a3feat-btn{border-color:"+RC.accentColor+"!important}";
+  rcAnnouncement();
+  /* remove previously injected feature UI, then rebuild with new flags */
+  ["a3GradeGuide","a3Browse","a3VoiceToggle"].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.remove();});
+  document.querySelectorAll(
+    "#icfIcList .a3feat-btn,#icfIcList .a3feat-note,"+
+    "#icfList .a3feat-btn,#icfList .a3feat-note,.a3ds-btn"
+  ).forEach(function(el){el.remove();});
+  document.querySelectorAll("#icfIcList .icf-card,#icfList .icf-card,#icfDBody .icf-row,#icfDBody .icf-sum-item,#icfPriceNone,#icfPriceHit")
+    .forEach(function(el){
+      ["a3dec","a3ds","a3voice","a3rep","a3dsq"].forEach(function(k){
+        try{delete el.dataset[k]}catch(e){}});});
+  browseRenderKey="";
+  if(document.body){addToggle();scan();addBrowse();}
+}
+function rcLoad(){
+  try{var c=rcSanitize(JSON.parse(prefGet("a3RemoteConfig")||"null"));
+    if(c)RC=c;}catch(e){}
+  try{
+    var url="https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq="
+      +encodeURIComponent("select A,B where A='remoteConfig'")+"&_="+Date.now();
+    fetch(url,{cache:"no-store"}).then(function(r){return r.text()})
+    .then(function(text){
+      var m=String(text||"").match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
+      var data=JSON.parse(m?m[1]:text),rows=(data.table&&data.table.rows)||[],fresh="";
+      rows.forEach(function(r){var c=r&&r.c;
+        if(c&&c[0]&&c[0].v==="remoteConfig"&&c[1]&&c[1].v!=null)fresh=String(c[1].v);});
+      if(!fresh)return;
+      var cfg=rcSanitize(JSON.parse(fresh));if(!cfg)return;
+      if(JSON.stringify(cfg)!==JSON.stringify(RC)){
+        RC=cfg;prefSet("a3RemoteConfig",JSON.stringify(cfg));rcApply();}
+    }).catch(function(){});
+  }catch(e){}
+}
+window.__a3RemoteConfig=function(){return RC;};
+rcLoad();
+
 function numWords(n){
   n=+n; if(!isFinite(n))return "";
   var ones=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
@@ -8808,17 +8888,17 @@ function queryOf(card){
   return inp?inp.value.trim():"";
 }
 /* ---- Datasheet button: link-only to AllDatasheet search (no PDF copy/host) ---- */
-var A3_DATASHEET_ENABLED=false; /* temporarily disabled 2026-12-19 per owner; set true to re-enable */
+/* Datasheet on/off now via Remote Config showDatasheet (default false). */
 function dsClean(p){return String(p||"").trim().replace(/\s+/g,"")}
 function dsOpen(part){
-  if(!A3_DATASHEET_ENABLED)return;
+  if(!RC.showDatasheet)return;
   var url="https://www.alldatasheet.com/view.jsp?Searchword="+encodeURIComponent(dsClean(part));
   try{if(window.A3Lic&&window.A3Lic.openExternal){window.A3Lic.openExternal(url);return}}catch(e){}
   var w=null;try{w=window.open(url,"_blank","noopener")}catch(e){}
   if(!w)window.location.href=url;
 }
 function dsBtn(part,label){
-  if(!A3_DATASHEET_ENABLED)return document.createComment("datasheet-disabled");
+  if(!RC.showDatasheet)return document.createComment("datasheet-disabled");
   var b=document.createElement("button");b.type="button";b.className="a3feat-btn a3ds-btn";
   b.textContent="📄 Datasheet ကြည့်ရန်"+(label?" ("+label+")":"");
   b.setAttribute("aria-label","Datasheet "+dsClean(part));
@@ -8845,7 +8925,7 @@ function dsCodes(text){
   return out.slice(0,3);
 }
 function dsScanDetail(){
-  if(!A3_DATASHEET_ENABLED)return;
+  if(!RC.showDatasheet)return;
   document.querySelectorAll("#icfDBody .icf-row,#icfDBody .icf-sum-item").forEach(function(row){
     if(row.dataset.a3ds)return;
     var k=row.querySelector(".k"),v=row.querySelector(".v");
@@ -8877,7 +8957,7 @@ function reportBtn(card){
 }
 function scan(){
   var paneIc=document.getElementById("icfPaneIc");
-  if(paneIc&&!document.getElementById("a3GradeGuide")){
+  if(RC.showGrade&&paneIc&&!document.getElementById("a3GradeGuide")){
     var gd=document.createElement("div");gd.id="a3GradeGuide";gd.className="a3feat-note";
     gd.innerHTML="<b>🏅 A3 Grade လမ်းညွှန်</b> (Board ဝယ်သူများအတွက်)<br>"+
     "A+++ = 128GB+ RAM 6GB+ / 256GB+ · A++ = 128GB / 64GB+RAM6GB+<br>"+
@@ -8890,7 +8970,7 @@ function scan(){
     var t=card.textContent||"";
     if(t.indexOf("မတွေ့ပါ")>=0){
       var q0=queryOf(card);
-      if(q0&&!card.dataset.a3dec){card.dataset.a3dec="1";
+      if(RC.showDecoder&&q0&&!card.dataset.a3dec){card.dataset.a3dec="1";
         var dr=a3DecodeIc(q0);
         var dv=document.createElement("div");dv.className="a3feat-note";
         if(dr){
@@ -8899,12 +8979,12 @@ function scan(){
             (dr.storage?"Storage: <b>"+dr.storage+"GB</b><br>":"Storage: မသိနိုင်ပါ<br>")+
             (dr.ram?"RAM: <b>"+dr.ram+"GB</b><br>":"")+
             a3PkgText(q0,"","")+"<br>"+
-            "🏅 "+a3GradeText(dr.storage,dr.ram,dr.type,"")+"<br>"+
-            "A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်<br>"+
+            (RC.showGrade?"🏅 "+a3GradeText(dr.storage,dr.ram,dr.type,"")+"<br>":"")+
+            (RC.showGrade?"A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်<br>":"")+
             "ယုံကြည်မှု: "+dr.confidence+"<br>"+
             "⚠️ Decoder ခန့်မှန်းချက် — Board/Datasheet နဲ့ အတည်ပြုပါ";
           card.appendChild(dv);
-          if(dr.storage||dr.ram){
+          if(RC.showVoice&&(dr.storage||dr.ram)){
             var vb=document.createElement("button");vb.type="button";vb.className="a3feat-btn";
             vb.textContent="🔊 အသံဖတ်ပြရန်";
             vb.onclick=function(ev){ev.stopPropagation();
@@ -8933,8 +9013,9 @@ function scan(){
             var gbs=(card.textContent||"").match(/\d+(?:\.\d+)?\s*GB/gi)||[];
             var gv=gbs.map(function(x){return parseFloat(x)});
             var grm=gv.length>=2?gv[0]:0, gst=gv.length>=2?gv[1]:(gv[0]||0);
-            pd.innerHTML="📦 "+a3PkgText(part,tagTxt,card.textContent||"")+"<br>🏅 "+a3GradeText(gst,grm,"",tagTxt)+
-              "<br><small>A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်</small>";
+            pd.innerHTML="📦 "+a3PkgText(part,tagTxt,card.textContent||"")+
+              (RC.showGrade?"<br>🏅 "+a3GradeText(gst,grm,"",tagTxt)+
+              "<br><small>A3 Grade — Storage/RAM/Type အပေါ် အခြေခံတွက်ထားသည်</small>":"");
             card.appendChild(pd);
             card.appendChild(dsBtn(part));}
         }
@@ -8948,7 +9029,7 @@ function scan(){
         });
       }
     }
-    if(card.dataset.a3voice)return;
+    if(!RC.showVoice||card.dataset.a3voice)return;
     card.dataset.a3voice="1";
     var b=document.createElement("button");b.type="button";b.className="a3feat-btn";
     b.textContent="🔊 အသံဖတ်ပြရန်";
@@ -8973,6 +9054,7 @@ function scan(){
   dsScanDetail();
 }
 function addToggle(){
+  if(!RC.showVoice)return;
   if(document.getElementById("a3VoiceToggle"))return;
   var anchor=document.getElementById("icfIcQ");
   if(!anchor)return;
@@ -9109,7 +9191,9 @@ function renderBrowse(){
     [{v:"",label:"အားလုံး",n:rows.length}].concat(mfrs.map(function(m){
       return{v:m,label:m,n:cnt(function(x){return x.mfr===m})}})),
     browseSel.mfr,"data-a3b-mfr");
-  var grades=["A+++","A++","A+","A","B","C"];
+  var grades=RC.showGrade?["A+++","A++","A+","A","B","C"]:[];
+  var _gl=box.querySelector(".a3b-grade-label");if(_gl)_gl.style.display=RC.showGrade?"":"none";
+  var _gc=box.querySelector(".a3b-grade");if(_gc)_gc.style.display=RC.showGrade?"":"none";
   browseChips(box.querySelector(".a3b-grade"),
     [{v:"",label:"အားလုံး",n:rows.length}].concat(grades.map(function(g){
       return{v:g,label:g,n:cnt(function(x){return x.grade===g})}})),
@@ -9131,7 +9215,7 @@ function renderBrowse(){
       (x.ram?" + "+x.ram+"GB RAM":"")+" · "+browseEsc(x.type)+
       " · "+browseEsc(x.mfr)+"<br>📦 Package: "+browseEsc(x.pkg)+
       (x.pkg!=="TBC"&&!x.pkgExact?" (Standard ခန့်မှန်း)":"")+
-      (x.grade?" · 🏅 A3 Grade: <b>"+x.grade+"</b>":"")+"</button>";
+      (RC.showGrade&&x.grade?" · 🏅 A3 Grade: <b>"+x.grade+"</b>":"")+"</button>";
   }).join("")||'<div class="a3feat-note">ဒီ Filter နဲ့ IC မတွေ့ပါ — တခြား Capacity/Grade ရွေးကြည့်ပါ။</div>')+
   (all.length>out.length?'<button type="button" class="a3feat-btn" data-a3b-more>နောက်ထပ် '+
     Math.min(60,all.length-out.length)+' လုံး ကြည့်ရန် (ကျန် '+(all.length-out.length)+' လုံး)</button>':"");
@@ -9146,6 +9230,7 @@ function browseSelect(kind,val){
   browseSel=next;browseActive=true;browseShown=60;renderBrowse();
 }
 function addBrowse(){
+  if(!RC.showCapacityBrowse)return;
   var paneIc=document.getElementById("icfPaneIc");if(!paneIc)return;
   if(document.getElementById("a3Browse")){renderBrowse();return}
   if(!browseRows().length)return;
@@ -9153,7 +9238,7 @@ function addBrowse(){
   box.innerHTML="<h3>📚 Capacity အလိုက် IC ကြည့်ရန်</h3>"+
     '<div class="a3b-label">Capacity (Storage)</div><div class="icf-chips a3b-cap"></div>'+
     '<div class="a3b-label">Manufacturer</div><div class="icf-chips a3b-mfr"></div>'+
-    '<div class="a3b-label">🏅 A3 Grade</div><div class="icf-chips a3b-grade"></div>'+
+    '<div class="a3b-label a3b-grade-label">🏅 A3 Grade</div><div class="icf-chips a3b-grade"></div>'+
     '<button type="button" class="a3feat-btn" data-a3b-clear>Filter ရှင်းရန်</button>'+
     '<div class="a3b-list"></div>'+
     '<details class="a3browse-guide"><summary>📖 IC Code ဖတ်နည်း လမ်းညွှန်</summary><ul>'+
@@ -9197,7 +9282,7 @@ function addBrowse(){
   renderBrowse();
 }
 
-function boot(){addToggle();scan();addBrowse();startSync();
+function boot(){rcAnnouncement();addToggle();scan();addBrowse();startSync();
   try{new MutationObserver(function(){addToggle();scan();addBrowse()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
