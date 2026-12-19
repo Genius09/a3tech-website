@@ -8808,14 +8808,17 @@ function queryOf(card){
   return inp?inp.value.trim():"";
 }
 /* ---- Datasheet button: link-only to AllDatasheet search (no PDF copy/host) ---- */
+var A3_DATASHEET_ENABLED=false; /* temporarily disabled 2026-12-19 per owner; set true to re-enable */
 function dsClean(p){return String(p||"").trim().replace(/\s+/g,"")}
 function dsOpen(part){
+  if(!A3_DATASHEET_ENABLED)return;
   var url="https://www.alldatasheet.com/view.jsp?Searchword="+encodeURIComponent(dsClean(part));
   try{if(window.A3Lic&&window.A3Lic.openExternal){window.A3Lic.openExternal(url);return}}catch(e){}
   var w=null;try{w=window.open(url,"_blank","noopener")}catch(e){}
   if(!w)window.location.href=url;
 }
 function dsBtn(part,label){
+  if(!A3_DATASHEET_ENABLED)return document.createComment("datasheet-disabled");
   var b=document.createElement("button");b.type="button";b.className="a3feat-btn a3ds-btn";
   b.textContent="📄 Datasheet ကြည့်ရန်"+(label?" ("+label+")":"");
   b.setAttribute("aria-label","Datasheet "+dsClean(part));
@@ -8842,6 +8845,7 @@ function dsCodes(text){
   return out.slice(0,3);
 }
 function dsScanDetail(){
+  if(!A3_DATASHEET_ENABLED)return;
   document.querySelectorAll("#icfDBody .icf-row,#icfDBody .icf-sum-item").forEach(function(row){
     if(row.dataset.a3ds)return;
     var k=row.querySelector(".k"),v=row.querySelector(".v");
