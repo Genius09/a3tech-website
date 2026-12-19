@@ -2034,14 +2034,14 @@ input,select,textarea{font-size:16px}
           <h3><span class="latin">A3 Shop Manager</span></h3>
           <p>Barcode Scan ပြီး ရောင်းရန်၊ ပစ္စည်းလက်ကျန်၊ ဝယ်သူကြွေးနဲ့ ဘောက်ချာ ထုတ်ရန် ဆိုင်စီမံခန့်ခွဲမှု App ဖြစ်ပါတယ်။</p>
           <div class="dl-meta"><span>Android</span><span>Version 1.6</span></div>
-          <a class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=1JZ3KGk_FenQn8altTgHEsv7BcoxBSJRi&amp;export=download&amp;confirm=t">A3 Shop Manager Download</a>
+          <a class="btn btn-primary" data-a3-dl="shopmanager" href="https://drive.usercontent.google.com/download?id=1JZ3KGk_FenQn8altTgHEsv7BcoxBSJRi&amp;export=download&amp;confirm=t">A3 Shop Manager Download</a>
         </div>
         <div class="dl-card">
           <span class="dl-who">ငွေလွှဲ / ငွေစာရင်း လုပ်ငန်းများအတွက်</span>
           <h3><span class="latin">A3 Money</span></h3>
           <p>ငွေလွှဲ၊ ငွေထုတ်၊ ငွေဝင်ငွေထွက် စာရင်းများကို မှတ်သားပြီး အစီရင်ခံစာ ကြည့်နိုင်တဲ့ App ဖြစ်ပါတယ်။</p>
           <div class="dl-meta"><span>Android</span><span>Version 2.9</span></div>
-          <a class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=1-_Pjty3VxDSFPuHoY7bLh7rXWaoS9Lrw&amp;export=download&amp;confirm=t">A3 Money Download</a>
+          <a class="btn btn-primary" data-a3-dl="money" href="https://drive.usercontent.google.com/download?id=1-_Pjty3VxDSFPuHoY7bLh7rXWaoS9Lrw&amp;export=download&amp;confirm=t">A3 Money Download</a>
         </div>
         <div class="dl-card">
           <span class="dl-who">ဆေးဆိုင် / ဆေးခန်းများအတွက်</span>
@@ -7613,6 +7613,28 @@ obs.observe(document.body,{childList:true,subtree:true,characterData:true,attrib
   sc.src = ENDPOINT + "?action=" + action + "&source=website&callback=" + cb;
   document.body.appendChild(sc);
   setTimeout(cleanup, 15000);
+})();
+</script>
+
+<script>
+/* A3 download counter: anonymous aggregate only, once per browser/app/day.
+   Fire-and-forget; never blocks the download. Silent if backend not deployed yet. */
+(function(){
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbwHzoDdNCOpoo2AER3EuqRC4LXNhPTxEYASlDY7XSkvn23sB93QcgZBveCGvpwHrqmI/exec";
+  function yangonToday(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Yangon",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+  document.addEventListener("click",function(e){
+    var a=e.target&&e.target.closest?e.target.closest("[data-a3-dl]"):null;
+    if(!a)return;
+    var app=a.getAttribute("data-a3-dl"),today=yangonToday(),key="a3-dl-counted-"+app;
+    try{if(localStorage.getItem(key)===today)return;localStorage.setItem(key,today);}catch(err){}
+    var cb="a3DlCb"+Math.floor(Math.random()*1e9);
+    window[cb]=function(){try{delete window[cb];}catch(err){}};
+    var sc=document.createElement("script");
+    sc.onerror=function(){try{delete window[cb];}catch(err){}};
+    sc.src=ENDPOINT+"?action=download&app="+encodeURIComponent(app)+"&callback="+cb;
+    document.body.appendChild(sc);
+    setTimeout(function(){if(sc.parentNode)sc.parentNode.removeChild(sc);},15000);
+  },true);
 })();
 </script>
 <!-- A3 app update notice: checks the update feed on load; floating bottom banner, dismissible per version -->
