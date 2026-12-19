@@ -1294,6 +1294,16 @@
   .icf-xref-chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;min-height:40px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:"Archivo","Noto Sans Myanmar",sans-serif;overflow-wrap:anywhere;text-align:left}
   .icf-xref-chips button:hover{border-color:#c2410c;color:#c2410c}
   .icf-xref-chips button.more{border-color:rgba(249,115,22,.55);color:#c2410c;background:rgba(249,115,22,.1)}
+  /* Dedicated tempered-glass search (2026-12-19): big easy button + pane */
+  .icf-glass-btn{width:100%;min-height:58px;border:0;border-radius:14px;background:#c2410c;color:#fff;font-size:18px;font-weight:900;cursor:pointer;margin:0 0 10px;padding:12px 16px;line-height:1.5;font-family:"Archivo","Noto Sans Myanmar",sans-serif}
+  .icf-glass-btn small{display:block;font-size:13px;font-weight:700;opacity:.92}
+  .icf-glass-btn[aria-pressed="true"]{background:#7c2d12}
+  #icfGlassQ{min-height:58px;border-radius:999px;border:2px solid rgba(249,115,22,.65);padding:14px 20px;font-size:17px;box-shadow:0 6px 18px rgba(124,45,18,.10)}
+  .icf-glass-top{background:rgba(249,115,22,.10);border:1.5px solid rgba(249,115,22,.5);border-radius:14px;padding:13px 15px;margin:0 0 14px;line-height:1.7}
+  .icf-glass-top h4{margin:0 0 6px;font-size:16.5px;line-height:1.6;color:#c2410c}
+  @media (prefers-color-scheme: dark){ .icf-glass-top h4{color:#fdba74} }
+  .icf-glass-top .gv{font-weight:700;overflow-wrap:anywhere;margin-bottom:8px}
+  .icf-glass-top .none{color:var(--muted);font-size:14px}
   .icf-row .v .icf-copy-btn{margin-top:0;flex:none}
   .msg-actions button{
     border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:13.5px;
@@ -3117,6 +3127,7 @@ input,select,textarea{font-size:16px}
           <button type="button" id="icfGoPaid">Paid လိုင်စင် ထည့်ရန် / ဝယ်ရန်</button>
         </div>
       </div>
+      <button type="button" id="icfGlassBtn" class="icf-glass-btn" aria-pressed="false">🪟 မှန်မကွဲ ရှာရန်<small>Model နာမည် ရိုက်လိုက်ပါ — မှန်မကွဲ တူသော Model များ တန်းပြပေးပါမယ်</small></button>
       <div class="icf-tabs" role="group" aria-label="IC Finder အပိုင်းများ">
         <button type="button" data-icftab="model" class="on" aria-pressed="true">ဖုန်း Model</button>
         <button type="button" data-icftab="ic" aria-pressed="false">IC နံပါတ်</button>
@@ -3157,6 +3168,12 @@ input,select,textarea{font-size:16px}
         <div class="icf-count" id="icfCount" aria-live="polite"></div>
         <div id="icfList"></div>
         <button class="icf-more" type="button" id="icfMore" hidden>နောက်ထပ် Model များ ကြည့်ရန်</button>
+      </div>
+      <div id="icfPaneGlass" hidden>
+        <input type="search" id="icfGlassQ" placeholder="Model နာမည် ရိုက်ပါ (ဥပမာ Galaxy A10)" aria-label="မှန်မကွဲ တူသော Model ရှာရန်" autocomplete="off" />
+        <div class="icf-count" id="icfGlassCount" aria-live="polite"></div>
+        <div id="icfGlassList"></div>
+        <button class="icf-more" type="button" id="icfGlassMore" hidden>နောက်ထပ် Model များ ကြည့်ရန်</button>
       </div>
       <div id="icfPaneIc" hidden>
         <input type="search" id="icfIcQ" placeholder="Model / IC နံပါတ် / WiFi / OVP / မှန်မကွဲ ရှာရန်…" aria-label="IC နံပါတ် / မှန်မကွဲ ရှာရန်" autocomplete="off" />
@@ -5328,6 +5345,8 @@ function icfShowTab(name){
     x.setAttribute('aria-pressed',on?'true':'false');
   });
   $('icfPaneModel').hidden=name!=='model';
+  $('icfPaneGlass').hidden=name!=='glass';
+  var _gb=$('icfGlassBtn');if(_gb)_gb.setAttribute('aria-pressed',name==='glass'?'true':'false');
   $('icfPaneIc').hidden=name!=='ic';
   $('icfPanePrice').hidden=name!=='price';
   $('icfPaneCalc').hidden=name!=='calc';
@@ -5673,6 +5692,53 @@ function icfGlassXrefHtml(i){
   return '<div class="icf-xref">'+head+
     icfGlassChipsHtml(same,'data-icf-glass-xref')+'</div>';
 }
+function icfGlassTopHtml(i){
+  var r=M[i],same=(GLASS[i]&&GLASS[i].same)||[];
+  var head='<h4>🪟 မှန်မကွဲ တူသော Model များ'+(same.length?' ('+same.length+' မျိုး)':'')+'</h4>';
+  if(!icfUsable(r[9])) return '<div class="icf-glass-top">'+head+
+    '<div class="none">ဒီ Model အတွက် မှန်မကွဲ အချက်အလက် မရှိသေးပါ။</div></div>';
+  var body='<div class="gv">'+esc(r[9])+'</div>';
+  body+=same.length?icfGlassChipsHtml(same,'data-icf-glass-xref')
+    :'<div class="none">ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။</div>';
+  return '<div class="icf-glass-top">'+head+body+'</div>';
+}
+var icfGlassShown=30;
+function renderGlassPane(){
+  if(!M) return;
+  var q=$('icfGlassQ').value.trim();
+  if(!q){
+    $('icfGlassCount').textContent='Model နာမည် ရိုက်ရှာပါ — မှန်မကွဲ တူသော Model များ ပြပေးပါမယ်။';
+    $('icfGlassList').innerHTML='<div class="icf-card">ဥပမာ — <b>Galaxy A10</b>၊ <b>Redmi 9A</b> လို့ ရိုက်ရှာကြည့်ပါ။'+
+      (activated?'':' ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို အခမဲ့ အကြိမ်ထဲက ၁ ကြိမ် ရေတွက်ပါတယ်။')+'</div>';
+    $('icfGlassMore').hidden=true;
+    return;
+  }
+  var all=icfSearchGlass(q),out=all.slice(0,icfGlassShown);
+  $('icfGlassCount').textContent=all.length+' မျိုး တွေ့ပါတယ်'+
+    (all.length>out.length?' · အခု '+out.length+' မျိုး ပြထားပါတယ်':'')+
+    ' — Model ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်';
+  $('icfGlassList').innerHTML=out.map(function(g){
+    var has=icfUsable(g.value);
+    var sameHtml=!has
+      ? '<div class="icf-xref"><div class="none">ဒီ Model အတွက် မှန်မကွဲ အချက်အလက် မရှိသေးပါ။</div></div>'
+      : (g.same.length
+        ? '<div class="icf-xref"><h5><span>မှန်မကွဲ တူသော Model များ</span> ('+g.same.length+')</h5>'+
+          icfGlassChipsHtml(g.same,'data-icf-glass-model')+'</div>'
+        : '<div class="icf-xref"><div class="none">ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။</div></div>');
+    return '<div class="icf-card"><span class="icf-tag">🪟 မှန်မကွဲ</span><b>'+
+      esc(icfName(M[g.mi]))+'</b>'+
+      '<div class="icf-sub">'+(has?'<span>မှန်မကွဲ တူညီသော Model</span>: '+esc(g.value):'မှန်မကွဲ အချက်အလက် မရှိသေးပါ')+'</div>'+
+      sameHtml+
+      '<div class="icf-ic-actions"><button type="button" data-icf-glass-model="'+g.mi+'">Model အသေးစိတ်</button></div></div>';
+  }).join('')||'<div class="icf-card">မတွေ့ပါ — Model နာမည် စာလုံးပေါင်း စစ်ကြည့်ပါ။ ဥပမာ — Galaxy A10</div>';
+  var more=$('icfGlassMore');
+  more.hidden=all.length<=out.length;
+  if(!more.hidden) more.textContent='နောက်ထပ် '+Math.min(30,all.length-out.length)+
+    ' မျိုး ကြည့်ရန် (ကျန် '+(all.length-out.length)+' မျိုး)';
+  $('icfGlassList').querySelectorAll('[data-icf-glass-model]').forEach(function(btn){
+    btn.addEventListener('click',function(){showModel(+btn.getAttribute('data-icf-glass-model'));});
+  });
+}
 function renderCatChips(){
   var counts={};
   ALL_ICS.forEach(function(e){counts[e.cat]=(counts[e.cat]||0)+1;});
@@ -5935,6 +6001,7 @@ function showModel(i){
     esc(r[2])+'">မှန်မကွဲ တူညီသော Model များ</button>';
   var html='<div class="icf-summary"><h3>'+esc(icfName(r))+'</h3>'+
     '<div class="is-code">'+esc([r[3],r[4],r[5]].filter(Boolean).join(' · '))+'</div>'+
+    icfGlassTopHtml(i)+
     '<div class="icf-sum-grid">'+sumItems+'</div>'+
     '<div class="icf-detail-actions">'+actions+'</div></div>';
   html+='<h3 style="margin:4px 0 8px">အသေးစိတ် အားလုံး</h3>';
@@ -6027,13 +6094,12 @@ function showModel(i){
   if(gotoGlass) gotoGlass.addEventListener('click',function(){
     var name=gotoGlass.getAttribute('data-icf-goto-glass');
     cancelPendingSearch();
-    if(!consumeSearch('i|'+icfNorm(name)+'|Tempered Glass')) return;
+    if(!consumeSearch('i|'+icfNorm(name)+'||Tempered Glass')) return;
     detail.classList.remove('open');
     detail.setAttribute('aria-hidden','true');
-    icfShowTab('ic');
-    icfGroupSel='';icfCatSel='Tempered Glass';renderGroupChips();renderCatChips();
-    $('icfIcQ').value=name;
-    icfIcExpand=null;icfIcShown=60;renderIcs();
+    icfShowTab('glass');
+    $('icfGlassQ').value=name;
+    icfGlassShown=30;renderGlassPane();
     $('icfWrap').scrollTop=0;
   });
 }
@@ -6151,7 +6217,7 @@ function renderGlassList(){
       : '<div class="icf-xref"><div class="none">ချိတ်ဆက်ထားသော တခြား Model မတွေ့ပါ — အပေါ်က မှန်မကွဲ စာရင်းအတိုင်း စစ်ပါ။</div></div>';
     return '<div class="icf-card"><span class="icf-tag">Tempered Glass / မှန်မကွဲ</span><b>'+
       esc(icfName(M[g.mi]))+'</b>'+
-      '<div class="icf-sub"><span>မှန်မကွဲ တူညီသော Model</span>: '+esc(g.value)+'</div>'+
+      '<div class="icf-sub">'+(icfUsable(g.value)?'<span>မှန်မကွဲ တူညီသော Model</span>: '+esc(g.value):'မှန်မကွဲ အချက်အလက် မရှိသေးပါ')+'</div>'+
       sameHtml+
       '<div class="icf-ic-actions">'+
       '<button type="button" data-icf-glass-model="'+g.mi+'">Model အသေးစိတ်</button>'+
@@ -6291,6 +6357,26 @@ $('icfGroupChips').addEventListener('click',function(e){
   icfIcExpand=null; icfIcShown=60; renderGroupChips(); renderIcs();
 });
 $('icfIcMore').addEventListener('click',function(){icfIcShown+=60;renderIcs();});
+$('icfGlassBtn').addEventListener('click',function(){
+  if(!flushPendingSearch()) return;
+  icfShowTab('glass');
+  renderGlassPane();
+  var inp=$('icfGlassQ');if(inp)inp.focus();
+  $('icfWrap').scrollTop=0;
+});
+$('icfGlassQ').addEventListener('input',function(){
+  icfGlassShown=30;
+  var q=this.value.trim();
+  if(!q){cancelPendingSearch();lastCountedKey='';renderGlassPane();return;}
+  var key='i|'+icfNorm(q)+'||Tempered Glass';
+  if(searchBlocked(key)){showPaywall(true);return;}
+  scheduleSearchCount(key);
+  renderGlassPane();
+});
+$('icfGlassQ').addEventListener('keydown',function(e){
+  if(e.key==='Enter'){e.preventDefault();flushPendingSearch();}
+});
+$('icfGlassMore').addEventListener('click',function(){icfGlassShown+=30;renderGlassPane();});
 
 // ---- one big search: route Model / IC number / WiFi / OVP / glass ----
 var icfPendingRoute=null;
@@ -6319,6 +6405,15 @@ function icfRouteWorthy(q){
 function icfRouteSearch(q,cat){
   q=String(q||'').trim();
   cancelPendingSearch();
+  if(cat==='Tempered Glass'){
+    var gq=q.replace(/tempered\s*glass|tempered|glass|screen\s*protector|protector|မှန်မကွဲ|မှန်ကပ်|မှန်/gi,' ').replace(/\s+/g,' ').trim();
+    icfShowTab('glass');
+    $('icfGlassQ').value=gq;
+    if(gq&&!consumeSearch('i|'+icfNorm(gq)+'||Tempered Glass')) return false;
+    icfGlassShown=30;renderGlassPane();
+    $('icfWrap').scrollTop=0;
+    return true;
+  }
   if(cat){
     icfShowTab('ic');
     icfGroupSel='';icfCatSel=cat;renderGroupChips();renderCatChips();
