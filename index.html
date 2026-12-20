@@ -8374,11 +8374,11 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 .a3ad-home{width:100%;margin:14px auto 2px;padding:0}
 .a3ad-card{position:relative;display:flex;gap:9px;align-items:center;background:#fff;color:#14213d;border:1px solid #d7deee;border-radius:13px;padding:9px 12px 20px;text-decoration:none;box-shadow:0 2px 10px rgba(11,30,75,.08)}
 .a3ad-card img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:0 0 auto}
-.a3ad .a3ad-tag{position:absolute;bottom:6px;right:8px;z-index:2;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px}
+.a3ad .a3ad-tag{position:absolute;bottom:6px;right:8px;z-index:2;font-size:7.5px;letter-spacing:.04em;background:#eef1f6;color:#8a93a6;font-weight:600;border-radius:999px;padding:1px 6px;line-height:1.4}
 .a3ad-title{font-weight:700;font-size:13px;line-height:1.3}
 .a3ad-sub{font-size:11px;opacity:.85;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .a3ad-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.a3ad .a3ad-tag.own{background:#123a8f;color:#fff}
+.a3ad .a3ad-tag.own{background:#eef1f6;color:#8a93a6}
 
 .a3ad-card img{background:#fff;object-fit:contain}
 .a3ad-cta{display:inline-block;margin-top:3px;font-size:11px;font-weight:800;color:#123a8f}
@@ -8402,7 +8402,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  .a3ad-wide .a3ad-cta{font-size:14px}
  .a3ad-dside,.a3ad-dicf{display:none;position:fixed;top:300px;width:200px;z-index:55}
 @media(min-width:1440px){.a3ad-dside,.a3ad-dicf{display:block}}
- .a3ad-desktop .a3ad-tag{position:absolute;bottom:6px;right:8px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px;z-index:2}
+ .a3ad-desktop .a3ad-tag{position:absolute;bottom:6px;right:8px;font-size:7.5px;letter-spacing:.04em;background:#eef1f6;color:#8a93a6;font-weight:600;border-radius:999px;padding:1px 6px;line-height:1.4;z-index:2}
  .a3ad-dside{right:14px}
  .a3ad-dicf{left:14px}
  .a3ad-side{position:relative;display:block;background:#fff;color:#14213d;border:1px solid #d7deee;border-radius:16px;padding:14px 14px 26px;text-decoration:none;box-shadow:0 4px 18px rgba(11,30,75,.16);text-align:center}
@@ -8449,8 +8449,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   var w=null;try{w=window.open(link,'_blank','noopener')}catch(e){}
   if(!w)window.location.href=link;}
  function renderSmall(el,slot,offset){var a=pick(slot,offset).ad;
-  el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech · အထူး':'ကြော်ငြာ · Ad')+'</span><img src="'+esc(a.logo)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
- function adInner(a,cls){return '<a class="'+cls+'" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech · အထူး':'ကြော်ငြာ · Ad')+'</span><img src="'+esc(a.img)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>'}
+  el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.logo)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
+ function adInner(a,cls){return '<a class="'+cls+'" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.img)+'" alt="" loading="lazy"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>'}
  function renderKind(el,slot,offset,kind){var a=pick(slot,offset).ad;
   if(kind==='top')el.innerHTML=adInner(a,'a3ad-wide');
   else if(kind==='side')el.innerHTML='<button type="button" class="a3ad-close" aria-label="ကြော်ငြာ ပိတ်ရန်">×</button>'+adInner(a,'a3ad-side');
