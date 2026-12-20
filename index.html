@@ -8376,7 +8376,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 .a3ad-card img{width:44px;height:44px;object-fit:cover;border-radius:10px;flex:0 0 auto}
 .a3ad .a3ad-tag{position:absolute;top:6px;left:10px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px}
 .a3ad-title{font-weight:700;font-size:13px;line-height:1.3;margin-top:11px}
-.a3ad-sub{font-size:11px;opacity:.85;line-height:1.35}
+.a3ad-sub{font-size:11px;opacity:.85;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.a3ad-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.a3ad .a3ad-tag.own{background:#123a8f;color:#fff}
 
 .a3ad-card img{background:#fff;object-fit:contain}
 .a3ad-cta{display:inline-block;margin-top:3px;font-size:11px;font-weight:800;color:#123a8f}
@@ -8398,7 +8400,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  .a3ad-wide .a3ad-title{font-size:19px;margin-top:14px}
  .a3ad-wide .a3ad-sub{font-size:14px}
  .a3ad-wide .a3ad-cta{font-size:14px}
- .a3ad-dside,.a3ad-dicf{display:block;position:fixed;top:300px;width:200px;z-index:55}
+ .a3ad-dside,.a3ad-dicf{display:none;position:fixed;top:300px;width:200px;z-index:55}
+@media(min-width:1440px){.a3ad-dside,.a3ad-dicf{display:block}}
  .a3ad-desktop .a3ad-tag{position:absolute;top:6px;left:10px;font-size:9px;letter-spacing:.08em;background:#f5c542;color:#0b1e4b;font-weight:700;border-radius:999px;padding:2px 8px;z-index:2}
  .a3ad-dside{right:14px}
  .a3ad-dicf{left:14px}
@@ -8420,9 +8423,20 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)} /* local date, not UTC: a from=today ad must show from local midnight */
  function active(a){var t=today();if(!a||a.active===false)return false;if(a.from&&t<a.from)return false;if(a.to&&t>a.to)return false;return !!(a.title||a.img)}
  function okUrl(u){return /^https:\/\//.test(u||'')}
- function norm(a){return{title:a.title||SHOP.title,sub:a.sub||'',img:okUrl(a.img)?a.img:SHOP.img,logo:okUrl(a.logo)?a.logo:(okUrl(a.img)?a.img:SHOP.img),link:okUrl(a.link)?a.link:SHOP.link,cta:a.cta||'',hasImg:okUrl(a.img),placement:Array.isArray(a.placement)?a.placement:null}}
+ function norm(a){return{title:a.title||SHOP.title,sub:a.sub||'',img:okUrl(a.img)?a.img:SHOP.img,logo:okUrl(a.logo)?a.logo:(okUrl(a.img)?a.img:SHOP.img),link:okUrl(a.link)?a.link:SHOP.link,cta:a.cta||'',hasImg:okUrl(a.img),own:!!a.own,placement:Array.isArray(a.placement)?a.placement:null}}
  var DEFAULT_ADS=[{title:'ထားဝယ်သူ Mobile — Brand New & Good Second',sub:'100% Original Second · Redmi 10A 4/128 အနည်းငယ်ရပါမယ် · 09422206496 / 0973209748 · အမှတ်-၅၇၂ တကောင်းလမ်း၊ ၅ ရပ်ကွက်၊ တောင်ဥက္ကလာပ၊ ရန်ကုန်',img:'https://a3techmm.com/assets/ads/dawei-thu-mobile.svg',logo:'https://a3techmm.com/assets/ads/dawei-thu-logo.svg',link:'https://www.facebook.com/share/1A3CzC5CjD/',cta:'Facebook Page ကြည့်ရန်',placement:['home','product','license','icfinder']}];
- var ads=DEFAULT_ADS.map(norm),tick=0,paused=false;
+ var OWN_PROMOS=[
+  {title:'🪟 A3 Glass Finder — အခမဲ့',sub:'မှန်မကွဲ တူတဲ့ Model ကို စက္ကန့်ပိုင်းအတွင်း ရှာရန် · Internet မလိုပါ',img:'https://a3techmm.com/icon-192.png',logo:'https://a3techmm.com/icon-192.png',link:'https://drive.usercontent.google.com/download?id=1QNP3WiEXpGJS27Qmd3TgmKhof_tnVuU3&export=download&confirm=t',cta:'အခမဲ့ Download',own:true,placement:['home','product','icfinder']},
+  {title:'🔎 A3 IC Finder — Model ၁,၂၁၂ ခု',sub:'CPU / eMMC / UFS / Power IC + မှန်မကွဲ ရှာရန် · ၇ ရက် အခမဲ့ စမ်းရန်',img:'https://a3techmm.com/icon-192.png',logo:'https://a3techmm.com/icon-192.png',link:'https://a3techmm.com/#icfinder',cta:'အခုစမ်းရန်',own:true,placement:['home','product']},
+  {title:'🚚 အိမ်အရောက် ငွေချေ ရပါပြီ',sub:'Cash on Delivery · မှာယူရန် Telegram @athreetech · 09669292623',img:'https://a3techmm.com/icon-192.png',logo:'https://a3techmm.com/icon-192.png',link:'https://t.me/athreetech',cta:'မှာယူရန်',own:true,placement:['home','product','license']},
+  {title:'🔑 Digital License ရပါပြီ',sub:'CapCut Pro 10,500 Ks · Figma 28,000 Ks · Zoom Pro',img:'https://a3techmm.com/icon-192.png',logo:'https://a3techmm.com/icon-192.png',link:'https://t.me/athreetech',cta:'ဝယ်ယူရန်',own:true,placement:['home','license']}];
+ function mergeAds(feed){
+  var seen={},out=[];
+  (feed||[]).concat(DEFAULT_ADS).concat(OWN_PROMOS).forEach(function(a){
+   if(!active(a))return;var k=String(a.title||'').trim().toLowerCase();
+   if(seen[k])return;seen[k]=1;var n=norm(a);n.own=!!a.own;out.push(n);});
+  return out.length?out:[norm(SHOP)];}
+ var ads=mergeAds([]),tick=0,paused=false;
  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
  function eligible(slot){var list=ads.filter(function(a){return !a.placement||a.placement.indexOf(slot)>=0||(slot==='license'&&a.placement.indexOf('product')>=0)||(slot==='icfinder'&&a.placement.indexOf('home')>=0)});if(!list.length&&/desktop/.test(slot))list=ads.slice();return list.length?list:[norm(SHOP)]}
  function pick(slot,offset){var list=eligible(slot);return{ad:list[(tick+offset)%list.length],count:list.length,idx:(tick+offset)%list.length}}
@@ -8521,7 +8535,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
    var act=arr.filter(active).map(norm);
    act=act.filter(function(a){return a.hasImg||!act.some(function(b){return b.hasImg&&b.link===a.link})});
    if(sig)adsSig=sig;
-   ads=act.length?act:[norm(SHOP)];tick=0;
+   ads=mergeAds(arr);tick=0;
    ads.forEach(function(a){var i=new Image();i.src=a.img;var j=new Image();j.src=a.logo});
    renderAll();
   }
@@ -8582,7 +8596,9 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
  '💻 Zoom Pro — 100P 19,000 Ks / 1 လ',
  '💳 ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ',
  '📞 ဆက်သွယ်ရန် 09669292623 · Telegram/Viber @athreetech',
- '🔧 ဖုန်းပြင်ဆင်မှု အခြေအနေကို Tracking Code နဲ့ စစ်နိုင်ပါတယ်'];
+ '🔧 ဖုန်းပြင်ဆင်မှု အခြေအနေကို Tracking Code နဲ့ စစ်နိုင်ပါတယ်',
+  '🪟 A3 Glass Finder အခမဲ့ — မှန်မကွဲ တူတဲ့ Model ရှာရန်',
+  '🚚 အိမ်အရောက် ငွေချေ (Cash on Delivery) ရပါပြီ'];
  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  var bar=document.createElement('div');bar.className='a3tick';bar.setAttribute('role','marquee');
  function render(items){
@@ -8602,13 +8618,19 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   bar.classList.toggle('paused');
  });
  function init(){document.body.insertBefore(bar,document.body.firstChild);
-  try{var url='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='+encodeURIComponent("select A,B where A='tickerText'");
-   fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(text){
-    var m=String(text||'').match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
-    var data=JSON.parse(m?m[1]:text),rows=(data.table&&data.table.rows)||[],fresh='';
-    rows.forEach(function(r){var c=r&&r.c;if(c&&c[0]&&c[0].v==='tickerText'&&c[1]&&c[1].v!=null)fresh=String(c[1].v)});
-    if(fresh.trim())render(fresh.split(/\s*\|\s*|\n+/));
-   }).catch(function(){});}catch(e){}}
+  /* JSONP (not fetch): gviz sends no CORS header, fetch() silently failed
+     on website + app WebView, so the feed ticker never arrived. */
+  try{window.__a3TickCb=function(data){
+    try{var rows=(data&&data.table&&data.table.rows)||[],fresh='';
+     rows.forEach(function(r){var c=r&&r.c;if(c&&c[0]&&c[0].v==='tickerText'&&c[1]&&c[1].v!=null)fresh=String(c[1].v)});
+     if(fresh.trim()){var items=fresh.split(/\s*\|\s*|\n+/).map(function(x){return x.trim()}).filter(Boolean);
+      items.push('🪟 A3 Glass Finder အခမဲ့ — မှန်မကွဲ တူတဲ့ Model ရှာရန်');
+      items.push('🚚 အိမ်အရောက် ငွေချေ (Cash on Delivery) ရပါပြီ');
+      render(items);}
+    }catch(e){}};
+   var sc=document.createElement('script');
+   sc.src='https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?headers=0&sheet=Feed&tqx='+encodeURIComponent('out:json;responseHandler:__a3TickCb')+'&tq='+encodeURIComponent("select A,B where A='tickerText'")+'&_='+Date.now();
+   document.head.appendChild(sc);}catch(e){}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
