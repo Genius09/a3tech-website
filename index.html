@@ -7032,6 +7032,49 @@ function initAi(){
 
   /* ---------- news filter ---------- */
   var newsItems = document.querySelectorAll('#a3xNewsList .a3x-news-item');
+  /* Admin Panel news: Feed row 'newsItems' JSON replaces built-in cards
+     when present; empty/missing keeps the built-in cards below. */
+  (function(){
+    var list = document.getElementById('a3xNewsList');
+    if (!list) return;
+    var url = 'https://docs.google.com/spreadsheets/d/1n4ym7u5I6-VwYWyu6-KhAOc79AHJgoSADdVNjb3ww7s/gviz/tq?tqx=out:json&headers=0&sheet=Feed&tq='
+      + encodeURIComponent("select A,B where A='newsItems'");
+    fetch(url, {cache:'no-store'}).then(function(r){return r.text();}).then(function(text){
+      var m = String(text || '').match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
+      var data = JSON.parse(m ? m[1] : text), rows = (data.table && data.table.rows) || [], raw = '';
+      rows.forEach(function(r){ var c = r && r.c;
+        if (c && c[0] && c[0].v === 'newsItems' && c[1] && c[1].v != null) raw = String(c[1].v); });
+      var items; try { items = JSON.parse(raw || '[]'); } catch (e) { return; }
+      if (!Array.isArray(items) || !items.length) return;
+      list.innerHTML = '';
+      items.slice(0, 10).forEach(function(n){
+        if (!n || !n.title) return;
+        var art = document.createElement('article');
+        art.className = 'a3x-news-item';
+        art.setAttribute('data-kind', n.kind === 'note' ? 'note' : 'new');
+        var meta = document.createElement('div'); meta.className = 'meta';
+        var kind = document.createElement('span');
+        kind.className = 'kind ' + (n.kind === 'note' ? 'kind-note' : 'kind-new');
+        kind.textContent = n.kind === 'note' ? 'ကြေညာချက်' : 'အသစ် · NEW';
+        var time = document.createElement('time');
+        time.setAttribute('datetime', String(n.date || ''));
+        time.textContent = String(n.date || '');
+        meta.appendChild(kind); meta.appendChild(time);
+        var h = document.createElement('h3'); h.textContent = String(n.title);
+        var body = document.createElement('p'); body.textContent = String(n.body || '');
+        art.appendChild(meta); art.appendChild(h); art.appendChild(body);
+        if (/^https:\/\//.test(String(n.link || ''))) {
+          var a = document.createElement('a');
+          a.href = String(n.link); a.textContent = 'အသေးစိတ် ကြည့်ရန်';
+          var lp = document.createElement('p'); lp.appendChild(a); art.appendChild(lp);
+        }
+        list.appendChild(art);
+      });
+      newsItems = document.querySelectorAll('#a3xNewsList .a3x-news-item');
+      var cnt = document.getElementById('a3xNewsCount');
+      if (cnt) cnt.textContent = newsItems.length + ' updates';
+    }).catch(function(){});
+  })();
   var newsCount = $('a3xNewsCount');
   document.querySelectorAll('[data-a3x-news]').forEach(function(btn){
     btn.addEventListener('click', function(){
