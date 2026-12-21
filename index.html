@@ -364,14 +364,41 @@
     font-size:clamp(19px,2.6vw,24px);font-weight:700;line-height:1.9;margin:0 0 14px;
   }
   .contact-note{color:var(--muted);margin:0;max-width:32em}
-  /* About services (keep in every future update; update list when services change) */
+  /* About — trust design 2026-12-21 (keep About + services list in every future update) */
+  .about-hero{background:linear-gradient(150deg,#081c33 0%,#0d2b4d 55%,#0d5cc4 130%);color:#f2f6ff;border-radius:26px;padding:clamp(22px,4vw,40px);margin:0 0 26px;box-shadow:0 24px 54px rgba(8,28,51,.35);overflow:hidden}
+  .about-hero-top{display:grid;grid-template-columns:200px 1fr;gap:26px;align-items:center}
+  .about-hero-logo{width:200px;height:auto;border-radius:18px;background:#fff;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+  .about-hero h3{margin:0 0 8px;font-size:clamp(23px,3.6vw,34px);line-height:1.45;font-weight:800}
+  .about-hero .about-lead{margin:0;color:#c9d9ee;font-size:clamp(15px,2vw,17px);line-height:1.85;max-width:42em}
+  .about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 0}
+  .about-stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:14px 12px;text-align:center}
+  .about-stat b{display:block;font-family:"Archivo","Noto Sans Myanmar",sans-serif;font-size:clamp(19px,3vw,26px);line-height:1.3;color:#fff}
+  .about-stat small{display:block;color:#b3c6d8;font-size:12.5px;line-height:1.6;margin-top:2px}
+  .about-trust{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 22px;margin:22px 0 0;padding:0;list-style:none}
+  .about-trust li{display:flex;gap:10px;align-items:flex-start;color:#e6eefb;font-size:15px;line-height:1.7}
+  .about-trust svg{width:20px;height:20px;flex:none;color:#4ade80;margin-top:4px}
+  .about-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+  .about-cta a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:16px;border-radius:14px;padding:15px 14px;min-height:54px;display:flex;align-items:center;justify-content:center}
+  .about-cta .cta-call{background:#d92b20;color:#fff}
+  .about-cta .cta-tg{background:#229ed9;color:#fff}
+  .about-cta .cta-shop{background:#fff;color:#0d2b4d}
+  .about-cta a:active{transform:scale(.98)}
+  .about-address-line{margin:20px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);color:#c9d9ee;font-size:15px;line-height:1.85}
+  .about-address-line b{color:#fff}
+  @media (max-width:700px){
+    .about-hero-top{grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px}
+    .about-hero-logo{width:150px}
+    .about-stats{grid-template-columns:repeat(2,1fr)}
+    .about-trust{grid-template-columns:1fr}
+    .about-cta a{flex:1 1 100%}
+  }
   .about-services{margin:0 0 34px}
   .about-services h3{margin:0 0 14px;font-size:20px}
   .about-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;min-width:0}
-  .about-card{display:block;text-decoration:none;color:var(--ink);background:var(--card,#fff);border:1.5px solid var(--line,#e2e8f0);border-radius:16px;padding:16px 14px;min-width:0;min-height:44px}
-  .about-card b{display:block;font-size:15px;line-height:1.45;margin-bottom:5px}
-  .about-card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.55}
-  .about-card:hover{border-color:var(--brand)}
+  .about-card{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px 14px;min-width:0;min-height:44px;box-shadow:0 6px 18px rgba(10,25,60,.06);transition:border-color .15s ease,transform .15s ease}
+  .about-card b{display:block;font-size:15px;line-height:1.5;margin-bottom:5px}
+  .about-card small{display:block;color:var(--muted);font-size:12.5px;line-height:1.6}
+  .about-card:hover{border-color:var(--brand);transform:translateY(-2px)}
   @media (max-width:900px){ .about-grid{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:560px){ .about-grid{grid-template-columns:repeat(2,1fr);gap:10px} .about-card{padding:13px 11px} }
   .phone-list{display:grid;gap:12px}
@@ -2657,6 +2684,33 @@ input,select,textarea{font-size:16px}
         <span class="kicker">About</span>
         <h2>ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်</h2>
       </div>
+      <div class="about-hero">
+        <div class="about-hero-top">
+          <img class="about-hero-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="contact" alt="A³ TECHNOLOGY logo" width="840" height="528" loading="lazy" decoding="async" />
+          <div>
+            <h3>A³ TECHNOLOGY — ရန်ကုန်မြို့က ဖုန်းဆိုင်</h3>
+            <p class="about-lead">ဖုန်းအသစ်၊ Second ဖုန်း၊ ဆက်စပ်ပစ္စည်းနဲ့ ဖုန်းပြင်ဆင်ရေး — တစ်နေရာတည်းမှာ ရပါတယ်။ ဝယ်ယူခင် ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိကို ဖုန်း / Telegram / Viber ကနေ အရင် မေးမြန်းအတည်ပြုနိုင်ပါတယ်။</p>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="about-stat"><b>၁,၂၂၁</b><small>IC Finder ဖုန်း Model</small></div>
+          <div class="about-stat"><b>၂၇၈ မျိုး</b><small>ဆိုင်ပစ္စည်း စာရင်း</small></div>
+          <div class="about-stat"><b>COD</b><small>အိမ်အရောက် ငွေချေ ရပါတယ်</small></div>
+          <div class="about-stat"><b>ရန်ကုန်</b><small>ဆိုင်သို့ တိုက်ရိုက် လာနိုင်ပါတယ်</small></div>
+        </div>
+        <ul class="about-trust">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>ငွေမချေခင် ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်းကို ဆိုင်မှာ အရင် အတည်ပြုပေးပါတယ်</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>AYA Pay MMQR လက်ခံသူအမည် <b>AAA(A3)</b> — စစ်ပြီးမှ ငွေချေပါ</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>အိမ်အရောက် ငွေချေ (Cash on Delivery) — ပစ္စည်းရောက်မှ ငွေချေလို့ ရပါတယ်</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Technician များအတွက် IC Finder နဲ့ Glass Finder — Model ၁,၂၂၁ ခု အချက်အလက်</span></li>
+        </ul>
+        <div class="about-cta">
+          <a class="cta-call" href="tel:+959669292623">📞 ဖုန်းဆက်ရန်</a>
+          <a class="cta-tg" href="https://t.me/athreetech" target="_blank" rel="noopener">✈️ Telegram ဖြင့် မေးရန်</a>
+          <a class="cta-shop" href="#catalog">🛒 ပစ္စည်းများ ကြည့်ရန်</a>
+        </div>
+        <p class="about-address-line">📍 <b>ဆိုင်လိပ်စာ</b> — တိုက်-5 / အခန်း 10၊ ဇီဇဝါအိမ်ယာနှင့် သံသုမာလမ်း၊ 15 ရပ်ကွက် / ဇီဇဝါလမ်း၊ ရန်ကုန်မြို့<br />📞 <b>09669292623</b> (Call / Telegram / Viber)</p>
+      </div>
       <div class="about-services">
         <h3>AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ</h3>
         <div class="about-grid">
@@ -2664,7 +2718,7 @@ input,select,textarea{font-size:16px}
           <a class="about-card" href="#problems"><b>🔧 ဖုန်းပြင်ဆင်ခြင်း</b><small>မှန်ကွဲ · Battery · Software</small></a>
           <a class="about-card" href="#catalog"><b>🎧 ဆက်စပ်ပစ္စည်း</b><small>ကာဗာ · မှန်ကပ် · နားကြပ် · အားသွင်းကြိုး</small></a>
           <a class="about-card" href="#digital-license"><b>🔑 Digital License</b><small>Zoom · CapCut · Figma နဲ့ အခြား</small></a>
-          <a class="about-card" href="#icfinder" data-icf-open><b>🛠️ Technician IC Finder</b><small>Model ၈၀၀ ကျော် IC အချက်အလက် ရှာရန်</small></a>
+          <a class="about-card" href="#icfinder" data-icf-open><b>🛠️ Technician IC Finder</b><small>Model ၁,၂၂၁ ခု IC အချက်အလက် ရှာရန်</small></a>
           <a class="about-card" href="#repair-tracking"><b>🧾 Repair Tracking / Order</b><small>ပြင်ဆင်မှု အခြေအနေ စစ်ရန်</small></a>
           <a class="about-card" href="#download"><b>💻 ဆိုင် Website / App နဲ့ Software</b><small>Shop Manager · Pharmacy · A3 Money</small></a>
           <a class="about-card" href="https://t.me/athreetech" target="_blank" rel="noopener"><b>📣 ကြော်ငြာ နေရာ</b><small>Website / App မှာ ကြော်ငြာထည့်ရန် မေးရန်</small></a>
@@ -2675,8 +2729,7 @@ input,select,textarea{font-size:16px}
       </div>
       <div class="contact-grid">
         <div>
-          <img class="contact-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="contact" alt="A³ TECHNOLOGY logo" width="840" height="528" loading="lazy" decoding="async" />
-          <p class="contact-address">တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့</p>
+          <p class="contact-address">တိုက်-5 / အခန်း 10၊ ဇီဇဝါအိမ်ယာနှင့် သံသုမာလမ်း၊<br />15 ရပ်ကွက် / ဇီဇဝါလမ်း၊ ရန်ကုန်မြို့</p>
           <p class="contact-note">ဖုန်းအသစ်၊ second ဖုန်းနှင့် ဆက်စပ်ပစ္စည်းများ ကြည့်ရှုဝယ်ယူရန်၊ ဖုန်းပြင်ဆင်ရန် ဆိုင်သို့ တိုက်ရိုက် လာရောက်နိုင်ပါတယ်။ မလာခင် ဖုန်းဆက် မေးမြန်းထားရင်လည်း ရပါတယ်။</p>
         </div>
         <div>
@@ -7500,7 +7553,8 @@ var KEY='a3-lang';
 var lang='my'; try{ lang=localStorage.getItem(KEY)==='en'?'en':'my'; }catch(e){}
 var D={
 'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
-'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact','ℹ️ About':'ℹ️ About','ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber':'Services · Call · Telegram · Viber','ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'ℹ️ About — Visit us / Contact us','AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ':'Services available at AAA','ℹ️ About — ဝန်ဆောင်မှုများ':'ℹ️ About — Services',
+'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact','ℹ️ About':'ℹ️ About','ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber':'Services · Call · Telegram · Viber','ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'ℹ️ About — Visit us / Contact us','AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ':'Services available at AAA',
+'A³ TECHNOLOGY — ရန်ကုန်မြို့က ဖုန်းဆိုင်':'A³ TECHNOLOGY — a phone shop in Yangon','ဖုန်းအသစ်၊ Second ဖုန်း၊ ဆက်စပ်ပစ္စည်းနဲ့ ဖုန်းပြင်ဆင်ရေး — တစ်နေရာတည်းမှာ ရပါတယ်။ ဝယ်ယူခင် ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိကို ဖုန်း / Telegram / Viber ကနေ အရင် မေးမြန်းအတည်ပြုနိုင်ပါတယ်။':'New phones, second-hand phones, accessories and phone repair — all in one place. Before you buy, confirm price and stock by phone, Telegram or Viber.','၁,၂၂၁':'1,221','IC Finder ဖုန်း Model':'IC Finder phone models','၂၇၈ မျိုး':'278 items','ဆိုင်ပစ္စည်း စာရင်း':'products in our catalogue','အိမ်အရောက် ငွေချေ ရပါတယ်':'Cash on Delivery available','ရန်ကုန်':'Yangon','ဆိုင်သို့ တိုက်ရိုက် လာနိုင်ပါတယ်':'visit our shop in person','ငွေမချေခင် ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်းကို ဆိုင်မှာ အရင် အတည်ပြုပေးပါတယ်':'We confirm stock and price before you pay','အိမ်အရောက် ငွေချေ (Cash on Delivery) — ပစ္စည်းရောက်မှ ငွေချေလို့ ရပါတယ်':'Cash on Delivery — pay when your item arrives','Technician များအတွက် IC Finder နဲ့ Glass Finder — Model ၁,၂၂၁ ခု အချက်အလက်':'IC Finder & Glass Finder for technicians — 1,221 models','📞 ဖုန်းဆက်ရန်':'📞 Call us','✈️ Telegram ဖြင့် မေးရန်':'✈️ Ask on Telegram','🛒 ပစ္စည်းများ ကြည့်ရန်':'🛒 Browse products','ဆိုင်လိပ်စာ':'Shop address','ℹ️ About — ဝန်ဆောင်မှုများ':'ℹ️ About — Services',
 'ရှာရန်':'Search','အားလုံး':'All','ဖုန်း':'Phones','နားကြပ်':'Earphones','ကြိုး':'Cables','ကားပစ္စည်း':'Car accessories',
 'နောက်ထပ် ☰':'More ☰','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
 'ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း':'Phones · Accessories · Prices','ဝန်ဆောင်မှု':'Services',
