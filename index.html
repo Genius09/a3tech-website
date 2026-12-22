@@ -1908,6 +1908,39 @@ input,select,textarea{font-size:16px}
  .product-actions .btn{flex:1 1 42%}
 }
 </style>
+<style id="a3-home-simple-20261222">
+/* 2026-12-22 owner: homepage too cluttered. Front = logo + 5 big buttons + 1 search + menu + phone.
+   Everything else stays in the page, reached via နောက်ထပ် menu (nothing deleted). */
+.home-simple{align-items:flex-start!important;padding:22px 0 28px!important}
+.home-simple .wrap{display:flex;flex-direction:column}
+.home-simple .hs-logo{width:64px;height:64px;border-radius:20px;margin-bottom:10px}
+.home-simple h1{font-size:clamp(26px,6vw,36px);margin:0 0 4px}
+.home-simple .a3-choice-title{font-size:18px;margin:0 0 12px}
+.home-simple .a3-choice-grid{margin:0 0 14px;gap:10px}
+.home-simple .a3-choice{min-height:82px;padding:12px 14px}
+.home-simple .a3-choice:nth-child(5){grid-column:1/-1;min-height:64px}
+.home-simple .hero-search-wrap{margin:0 0 12px}
+.home-simple .hs-chips,.home-simple .hs-grid,.home-simple .hs-divider,.home-simple .hs-icf,
+.home-simple>.wrap>.btn-icf,.home-simple .a3-cod,.home-simple .a3-home-reviews,.home-simple .hs-news,
+.home-simple .hs-recent,.home-simple .a3-home-row{display:none!important}
+.home-simple .hs-more{order:1;width:100%;margin:2px 0 0;min-height:58px;font-size:19px}
+.home-simple .hs-phone{order:2;margin:16px 0 0;font-size:26px}
+.home-simple .hs-phone small{font-size:14px}
+.home-simple .hs-logo{width:56px;height:56px;margin-bottom:6px}
+.home-simple h1{font-size:25px}
+.home-simple .a3-choice-title{font-size:16px;margin-bottom:8px}
+.home-simple .a3-choice-grid{gap:8px;margin-bottom:10px}
+.home-simple .a3-choice{min-height:74px;gap:2px}
+.home-simple .a3-choice .a3-choice-ic{font-size:22px}
+.home-simple .a3-choice b{font-size:18px}
+.home-simple .a3-choice small{font-size:13px}
+.home-simple .a3-choice:nth-child(5){min-height:58px}
+.home-simple .hero-search input{min-height:48px;padding:9px 16px}
+.home-simple .hero-search button{min-height:48px;padding:9px 22px}
+.home-simple .hs-more{min-height:52px}
+.home-simple .hs-phone{margin-top:10px;font-size:23px}
+.home-simple .a3ad{order:3;margin-top:20px}
+</style>
 </head>
 <body>
 
@@ -7319,7 +7352,11 @@ function initAi(){
   <div class="a3-menu-inner">
     <div class="a3-menu-head"><b>နောက်ထပ်</b><button type="button" id="a3MenuClose">✕ ပိတ်ရန်</button></div>
     <nav class="a3-menu-links" aria-label="နောက်ထပ် မီနူး">
+      <a href="#catalog">🛒 ပစ္စည်းဝယ်ရန် — ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း</a>
+      <a href="#services">🔧 ဝန်ဆောင်မှု — ဖုန်းပြင် · ငွေဖြည့် · Zoom Pro</a>
       <a href="#icfinder" data-icf-open>🔧 Technician IC Finder</a>
+      <a href="#reviews">⭐ ဖောက်သည်များ၏ သုံးသပ်ချက်များ</a>
+      <a href="https://t.me/athreetech" target="_blank" rel="noopener">🚚 အိမ်အရောက် ငွေချေ (COD) — Telegram ဖြင့် မှာရန်</a>
       <a href="#orders">Orders — အော်ဒါ မှတ်တမ်း</a>
       <a href="#profile">Profile — ကျွန်ုပ်၏ Account</a>
       <a href="#problems">ဖုန်းပြင်ရန်</a>
