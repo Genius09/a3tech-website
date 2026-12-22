@@ -1935,7 +1935,7 @@ input,select,textarea{font-size:16px}
 .home-simple .a3-choice b{font-size:18px}
 .home-simple .a3-choice small{font-size:13px}
 .home-simple .a3-choice:nth-child(5),.home-simple .a3-choice:nth-child(6){min-height:74px}
-.home-simple .hero-search input{min-height:48px;padding:9px 16px}
+.home-simple .hero-search-wrap{margin:4px 0 14px}.home-simple .hero-search input{min-height:48px;padding:9px 16px}
 .home-simple .hero-search button{min-height:48px;padding:9px 22px}
 .home-simple .hs-more{min-height:52px}
 .home-simple .hs-phone{margin-top:10px;font-size:23px}
@@ -1993,6 +1993,13 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       <h1>A³ TECHNOLOGY</h1>
       <p class="hs-shop">📍 ဇီဇဝါအိမ်ယာ၊ သံသုမာလမ်း၊ ရန်ကုန် · <a href="https://maps.app.goo.gl/a85dhWQGD5eDLs6X8?g_st=ac" target="_blank" rel="noopener">မြေပုံကြည့်ရန် ↗</a><br />🕗 ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀</p>
       <div id="a3LangSlot"></div>
+      <div class="hero-search-wrap">
+          <form class="hero-search" id="heroSearchForm" autocomplete="off" role="search">
+            <input id="heroSearch" type="search" placeholder="ပစ္စည်း ရှာရန် — BW29, နားကြပ်" aria-label="ပစ္စည်း ရှာရန်" />
+            <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>ရှာရန်</button>
+          </form>
+          <div class="hero-suggest" id="heroSuggest" hidden></div>
+        </div>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
         <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၁ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
@@ -2002,13 +2009,6 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-choice-ic">📱</span><b>IMEI Model စစ်ရန်</b><small>ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ</small></a>
         <a class="a3-choice" href="#tools" data-a3-tool-open="go"><span class="a3-choice-ic">🌍</span><b>IP · Speed Test</b><small>တန်းစစ်ရန်</small></a>
       </nav>
-      <div class="hero-search-wrap">
-          <form class="hero-search" id="heroSearchForm" autocomplete="off" role="search">
-            <input id="heroSearch" type="search" placeholder="ပစ္စည်း ရှာရန် — BW29, နားကြပ်" aria-label="ပစ္စည်း ရှာရန်" />
-            <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>ရှာရန်</button>
-          </form>
-          <div class="hero-suggest" id="heroSuggest" hidden></div>
-        </div>
       <nav class="hs-quick" aria-label="ပြင်ရန် မေးရန် နှင့် အာမခံ">
         <a href="#inquiry">🔧 ပြင်ရန် မေးရန်</a>
         <a href="#faq">🛡️ အာမခံ / FAQ</a>
