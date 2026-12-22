@@ -1721,6 +1721,14 @@
     .hs-divider{margin:16px 0 10px}
     .hs-phone{margin:14px 0 0;font-size:27px}
   }
+.shop-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 4px}
+.shop-photos figure{margin:0;min-width:0}
+.shop-photos img{width:100%;height:clamp(110px,22vw,210px);object-fit:cover;border-radius:16px;display:block;border:1.5px solid rgba(125,211,252,.45)}
+.shop-photos figcaption{color:#c9d9ee;font-size:13px;text-align:center;margin-top:6px;line-height:1.5}
+.home-shop{margin:12px 0 4px;text-align:left}
+.home-shop h2{color:#fff;font-size:19px;margin:0 0 8px}
+.home-shop .shop-photos{margin:0}
+@media(max-width:560px){.shop-photos{gap:7px}.shop-photos img{height:104px;border-radius:12px}.shop-photos figcaption{font-size:11.5px}}
 </style>
 <!-- A3-RESPONSIVE: auto-adapt to phone/tablet/desktop screens -->
 <style>
@@ -2013,6 +2021,11 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         <a href="#inquiry">🔧 ပြင်ရန်</a>
         <a href="#faq">🛡️ အာမခံ / FAQ</a>
       </nav>
+      <div class="home-shop"><h2>🏪 ကျွန်တော်တို့ဆိုင် အစစ်</h2><div class="shop-photos" aria-label="A3 ဆိုင်ပုံများ">
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopFront" alt="A3 ဆိုင်ရှေ့မြင်ကွင်း" loading="lazy" decoding="async" width="900" height="1200"><figcaption>ဆိုင်ရှေ့</figcaption></figure>
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopRepair" alt="A3 ဖုန်းပြင်ဆင်ရေးနေရာ" loading="lazy" decoding="async" width="1200" height="900"><figcaption>ပြင်ဆင်ရေးနေရာ</figcaption></figure>
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopAccessories" alt="A3 ဆက်စပ်ပစ္စည်းများ" loading="lazy" decoding="async" width="1200" height="900"><figcaption>ဆက်စပ်ပစ္စည်းများ</figcaption></figure>
+</div></div>
       <div class="hs-recent" id="hsRecent" hidden></div>
       <div class="a3-home-row" id="a3RecentProducts" hidden></div>
       <div class="a3-home-row" id="a3TopViewed" hidden></div>
@@ -2754,6 +2767,11 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
             <p class="about-lead">ဖုန်းအသစ်၊ Second ဖုန်း၊ ဆက်စပ်ပစ္စည်းနဲ့ ဖုန်းပြင်ဆင်ရေး — တစ်နေရာတည်းမှာ ရပါတယ်။ ဝယ်ယူခင် ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိကို ဖုန်း / Telegram / Viber ကနေ အရင် မေးမြန်းအတည်ပြုနိုင်ပါတယ်။</p>
           </div>
         </div>
+        <div class="shop-photos" aria-label="A3 ဆိုင်ပုံများ">
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopFront" alt="A3 ဆိုင်ရှေ့မြင်ကွင်း" loading="lazy" decoding="async" width="900" height="1200"><figcaption>ဆိုင်ရှေ့</figcaption></figure>
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopRepair" alt="A3 ဖုန်းပြင်ဆင်ရေးနေရာ" loading="lazy" decoding="async" width="1200" height="900"><figcaption>ပြင်ဆင်ရေးနေရာ</figcaption></figure>
+<figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopAccessories" alt="A3 ဆက်စပ်ပစ္စည်းများ" loading="lazy" decoding="async" width="1200" height="900"><figcaption>ဆက်စပ်ပစ္စည်းများ</figcaption></figure>
+</div>
         <div class="about-stats">
           <div class="about-stat"><b>၁,၂၂၁</b><small>IC Finder ဖုန်း Model</small></div>
           <div class="about-stat"><b>၂၇၈ မျိုး</b><small>ဆိုင်ပစ္စည်း စာရင်း</small></div>
@@ -8233,7 +8251,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   function load(){
     if(state!=='idle')return; state='loading';
     var sc=document.createElement('script');
-    sc.src='assets/static-images.js?v=20261215'; sc.async=true;
+    sc.src='assets/static-images.js?v=20261223shop'; sc.async=true;
     sc.onload=function(){state='ready';apply();};
     sc.onerror=function(){state='idle';};
     document.head.appendChild(sc);
