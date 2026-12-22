@@ -7619,7 +7619,15 @@ function initAi(){
 <script>
 (function(){'use strict';
 var KEY='a3-lang';
-var lang='my'; try{ lang=localStorage.getItem(KEY)==='en'?'en':'my'; }catch(e){}
+var lang='my';
+try{
+  var savedLang=localStorage.getItem(KEY);
+  if(savedLang==='en'||savedLang==='my'){ lang=savedLang; }
+  else{
+    var devLang=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+    lang=/^en/i.test(devLang)?'en':'my'; /* device language auto-select */
+  }
+}catch(e){}
 var D={
 'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
 'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact','ℹ️ About':'ℹ️ About','ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber':'Services · Call · Telegram · Viber','ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'ℹ️ About — Visit us / Contact us','AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ':'Services available at AAA',
@@ -8951,17 +8959,29 @@ function money(v){v=Number(v);return v>0?v.toLocaleString('en-US')+' Ks':'';}
 var fontBtn=document.createElement('button');
 fontBtn.id='a3FontBtn';fontBtn.type='button';
 fontBtn.setAttribute('aria-label','စာလုံးအရွယ်အစား ပြောင်းရန်');
-function applyFont(large){
+function applyFont(large,persist){
   document.documentElement.classList.toggle('a3-font-large',!!large);
   fontBtn.setAttribute('aria-pressed',large?'true':'false');
   fontBtn.textContent=large?'စာလုံး ပုံမှန်':'စာလုံး ကြီး';
-  lsSet('a3-font-large',!!large);
+  if(persist!==false)lsSet('a3-font-large',!!large);
 }
 fontBtn.addEventListener('click',function(){
-  applyFont(!document.documentElement.classList.contains('a3-font-large'));
+  applyFont(!document.documentElement.classList.contains('a3-font-large'),true);
 });
 document.body.appendChild(fontBtn);
-applyFont(lsGet('a3-font-large',false)===true);
+(function(){
+  var stored=lsGet('a3-font-large',null);
+  if(stored!==null){applyFont(stored===true,false);return;}
+  /* No manual choice yet: auto-select from the device.
+     Enlarged device/browser font, or a small screen, gets large text. */
+  var auto=false;
+  try{
+    var base=parseFloat(getComputedStyle(document.documentElement).fontSize)||16;
+    var w=Math.min(window.innerWidth||9999,(window.screen&&screen.width)||9999);
+    auto=base>16.5||w<=360;
+  }catch(e){}
+  applyFont(auto,false);
+})();
 
 /* 5+10. Recently viewed + most viewed on THIS device (honest label) */
 function trackView(id,name,price){
@@ -9946,7 +9966,15 @@ v5:'⚡ <b>Very fast</b> — everything should feel quick.',
 pingHigh:'📶 High ping — games may feel slow.',
 pingGood:'📶 Good ping — fine for games and video calls.'}
 };
-var lang='my';try{lang=localStorage.getItem('a3-lang')==='en'?'en':'my'}catch(e){}
+var lang='my';
+try{
+ var savedToolLang=localStorage.getItem('a3-lang');
+ if(savedToolLang==='en'||savedToolLang==='my'){lang=savedToolLang}
+ else{
+  var devToolLang=(navigator.languages&&navigator.languages[0])||navigator.language||'';
+  lang=/^en/i.test(devToolLang)?'en':'my';
+ }
+}catch(e){}
 function T(k){return L[lang][k]}
 var wrap=document.getElementById('a3IpWrap'),res=document.getElementById('a3IpResult');
 var speedRes=document.getElementById('a3SpeedResult'),speedBtn=document.getElementById('a3SpeedGo');
