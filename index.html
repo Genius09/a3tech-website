@@ -1996,7 +1996,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
         <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၁ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
-        <a class="a3-choice" href="#icfinder" data-icf-open data-a3-glass-open><span class="a3-choice-ic">🪟</span><b>Glass Finder</b><small>မှန်မကွဲ တူတဲ့ Model ရှာရန်</small></a>
+        <a class="a3-choice" href="#glass" data-a3-glass-open><span class="a3-choice-ic">🪟</span><b>Glass Finder</b><small>မှန်မကွဲ တူတဲ့ Model ရှာရန်</small></a>
         <a class="a3-choice pos" href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🏪</span><b>POS ဆိုင်ဖွင့်ရန်</b><small>၇ ရက် အခမဲ့ စမ်းသုံးရန်</small></a>
         <a class="a3-choice" href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🌐</span><b>Website Builder</b><small>ကိုယ့်ဆိုင် Website / App ဆောက်ရန်</small></a>
         <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-choice-ic">📱</span><b>IMEI Model စစ်ရန်</b><small>ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ</small></a>
@@ -5258,8 +5258,11 @@ $('icfRegForm').addEventListener('submit',function(e){
   if(freeRemaining()>0){enterFree();return;}
   showPaywall(true);
 });
+var glassFreeMode=false;
 function openPanel(e){
   if(e) e.preventDefault();
+  glassFreeMode=false;
+  if(typeof icfShowTab==='function') icfShowTab('model');
   var wrap=$('icfWrap');
   wrap.classList.add('open');
   wrap.setAttribute('aria-hidden','false');
@@ -5291,6 +5294,31 @@ function closePanel(){
 document.querySelectorAll('[data-icf-open]').forEach(function(b){
   b.addEventListener('click',openPanel);
 });
+/* Glass Finder home button: free, direct to the glass pane.
+   No account/register/paywall, and glass searches are not counted. */
+window.A3_OPEN_GLASS=function(){
+  glassFreeMode=true;
+  var wrap=$('icfWrap');
+  wrap.classList.add('open');
+  wrap.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  $('icfLic').hidden=true;
+  $('icfReg').hidden=true;
+  $('icfMain').hidden=false;
+  var fb=$('icfFreeBar'); if(fb) fb.hidden=true;
+  if(typeof icfShowTab==='function') icfShowTab('glass');
+  if(!booted&&!_d){
+    var c=$('icfGlassCount'); if(c) c.textContent='အချက်အလက် ရယူနေပါတယ်…';
+    loadIcData(function(ok){ if(ok&&glassFreeMode) window.A3_OPEN_GLASS(); });
+    return;
+  }
+  if(!booted){
+    try{ initData(decryptData()); booted=true; }catch(e){}
+  }
+  if(typeof renderGlassPane==='function') renderGlassPane();
+  var inp=$('icfGlassQ'); if(inp) inp.focus();
+  wrap.scrollTop=0;
+};
 $('icfClose').addEventListener('click',closePanel);
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape') return;
@@ -5877,7 +5905,7 @@ function renderGlassPane(){
   if(!q){
     $('icfGlassCount').textContent='Model နာမည် ရိုက်ရှာပါ — မှန်မကွဲ တူသော Model များ ပြပေးပါမယ်။';
     $('icfGlassList').innerHTML='<div class="icf-card">ဥပမာ — <b>Galaxy A10</b>၊ <b>Redmi 9A</b> လို့ ရိုက်ရှာကြည့်ပါ။'+
-      (activated?'':' ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို အခမဲ့ အကြိမ်ထဲက ၁ ကြိမ် ရေတွက်ပါတယ်။')+'</div>';
+      ((activated||glassFreeMode)?'':' ရှာဖွေမှုအသစ် တစ်ကြိမ်စီကို အခမဲ့ အကြိမ်ထဲက ၁ ကြိမ် ရေတွက်ပါတယ်။')+'</div>';
     $('icfGlassMore').hidden=true;
     return;
   }
@@ -6556,8 +6584,10 @@ $('icfGlassQ').addEventListener('input',function(){
   var q=this.value.trim();
   if(!q){cancelPendingSearch();lastCountedKey='';renderGlassPane();return;}
   var key='i|'+icfNorm(q)+'||Tempered Glass';
-  if(searchBlocked(key)){showPaywall(true);return;}
-  scheduleSearchCount(key);
+  if(!glassFreeMode){
+    if(searchBlocked(key)){showPaywall(true);return;}
+    scheduleSearchCount(key);
+  }
   renderGlassPane();
 });
 $('icfGlassQ').addEventListener('keydown',function(e){
@@ -9806,17 +9836,12 @@ window.__a3VoiceSpeak=speak;
 })();
 </script>
 <script>
-/* Glass choice: open IC Finder, then switch to glass pane when main is visible */
+/* Glass Finder: direct free glass pane */
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('[data-a3-glass-open]');
   if(!a)return;
-  var tries=0;
-  var t=setInterval(function(){
-    tries++;
-    var main=document.getElementById('icfMain'),btn=document.getElementById('icfGlassBtn');
-    if(main&&!main.hidden&&btn){clearInterval(t);btn.click();}
-    else if(tries>40)clearInterval(t);
-  },250);
+  e.preventDefault();
+  if(window.A3_OPEN_GLASS)window.A3_OPEN_GLASS();
 });
 </script>
 <!-- A3 IMEI checker 2026-12-22: local TAC lookup, full IMEI never stored/sent -->
