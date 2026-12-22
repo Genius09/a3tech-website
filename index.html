@@ -3173,7 +3173,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
 
 <div id="icfWrap" role="dialog" aria-modal="true" aria-label="IC Finder" aria-hidden="true">
   <div class="icf-head">
-    <img id="icfLogo" alt="A3 logo" width="40" height="40" style="width:40px;height:40px;border-radius:11px;object-fit:cover;flex:none;border:1.5px solid rgba(242,213,126,.7)"><h2>IC Finder</h2>
+    <img id="icfLogo" alt="A3 logo" width="40" height="40" style="width:40px;height:40px;border-radius:11px;object-fit:cover;flex:none;border:1.5px solid rgba(242,213,126,.7)"><h2 id="icfTitle">IC Finder</h2>
     <span class="icf-head-brand">AAA TECH · Ko Ye Htut</span>
     <button id="icfClose" type="button">✕ ပိတ်ရန်</button>
   </div>
@@ -5259,9 +5259,16 @@ $('icfRegForm').addEventListener('submit',function(e){
   showPaywall(true);
 });
 var glassFreeMode=false;
+function icfGlassUI(on){
+  var t=$('icfTitle'); if(t) t.textContent=on?'Glass Finder':'IC Finder';
+  var tabs=document.querySelector('#icfWrap .icf-tabs'); if(tabs) tabs.style.display=on?'none':'';
+  var acct=$('icfAcct'); if(acct&&on) acct.hidden=true;
+  var fb=$('icfFreeBar'); if(fb&&on) fb.hidden=true;
+}
 function openPanel(e){
   if(e) e.preventDefault();
   glassFreeMode=false;
+  icfGlassUI(false);
   if(typeof icfShowTab==='function') icfShowTab('model');
   var wrap=$('icfWrap');
   wrap.classList.add('open');
@@ -5298,6 +5305,7 @@ document.querySelectorAll('[data-icf-open]').forEach(function(b){
    No account/register/paywall, and glass searches are not counted. */
 window.A3_OPEN_GLASS=function(){
   glassFreeMode=true;
+  icfGlassUI(true);
   var wrap=$('icfWrap');
   wrap.classList.add('open');
   wrap.setAttribute('aria-hidden','false');
