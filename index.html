@@ -1943,6 +1943,7 @@ input,select,textarea{font-size:16px}
         <a class="a3-choice" href="#icfinder" data-icf-open data-a3-glass-open><span class="a3-choice-ic">🪟</span><b>Glass Finder</b><small>မှန်မကွဲ တူတဲ့ Model ရှာရန်</small></a>
         <a class="a3-choice pos" href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🏪</span><b>POS ဆိုင်ဖွင့်ရန်</b><small>၇ ရက် အခမဲ့ စမ်းသုံးရန်</small></a>
         <a class="a3-choice" href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🌐</span><b>Website Builder</b><small>ကိုယ့်ဆိုင် Website / App ဆောက်ရန်</small></a>
+        <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-choice-ic">📱</span><b>IMEI Model စစ်ရန်</b><small>IMEI ထည့်ပြီး Brand/Model သိရန်</small></a>
       </nav>
       <div class="hero-search-wrap">
           <form class="hero-search" id="heroSearchForm" autocomplete="off" role="search">
@@ -9730,6 +9731,76 @@ document.addEventListener('click',function(e){
   },250);
 });
 </script>
+<!-- A3 IMEI checker 2026-12-22: local TAC lookup, full IMEI never stored/sent -->
+<div id="a3ImeiWrap" role="dialog" aria-modal="true" aria-label="IMEI စစ်ရန်" style="display:none;position:fixed;inset:0;z-index:10060;background:rgba(3,10,22,.92);overflow-y:auto;font-family:system-ui,sans-serif;color:#f7f9fc">
+ <div style="max-width:520px;margin:0 auto;padding:26px 16px 60px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+   <h2 style="margin:0;font-size:23px">📱 IMEI နဲ့ Model စစ်ရန်</h2>
+   <button type="button" id="a3ImeiClose" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #e8c766;background:#132f52;color:#f2d57e;font-weight:800;font-size:16px;cursor:pointer">✕ ပိတ်ရန်</button>
+  </div>
+  <p style="line-height:1.75;color:#dbe7f5">IMEI ၁၅ လုံး ရိုက်ထည့်ပါ။ ရှေ့ဆုံး ၈ လုံး (TAC) နဲ့ Brand / Model ရှာပေးပါမယ်။<br>🔒 IMEI အပြည့်အစုံကို <b>မသိမ်း၊ မပို့</b>ပါ — ဒီဖုန်း/ဒီ Browser ထဲမှာပဲ စစ်ပါတယ်။</p>
+  <input id="a3ImeiInput" type="text" inputmode="numeric" autocomplete="off" maxlength="19" placeholder="IMEI ၁၅ လုံး ရိုက်ထည့်ပါ" aria-label="IMEI" style="width:100%;box-sizing:border-box;padding:16px;font-size:20px;letter-spacing:1px;border-radius:14px;border:2px solid #e8c766;background:#0d2442;color:#fff">
+  <button type="button" id="a3ImeiGo" style="width:100%;min-height:58px;margin-top:12px;border:0;border-radius:14px;background:#d4af37;color:#071426;font-size:19px;font-weight:900;cursor:pointer">🔍 Model စစ်ရန်</button>
+  <div id="a3ImeiResult" aria-live="polite" style="margin-top:16px;line-height:1.75"></div>
+  <p style="font-size:13px;color:#a9bcd3;line-height:1.7;margin-top:22px">မှတ်ချက် — TAC တစ်ခုက Model တစ်ခုထက်ပို ဖြစ်နိုင်ပါတယ်။ ဒီစစ်ဆေးမှုက Brand/Model သာဖြစ်ပြီး Blacklist / CEIR အခွန် / ခိုးဖုန်း ဟုတ်/မဟုတ် မစစ်နိုင်ပါ။ CEIR အတွက် ceir.gov.mm မှာ ကိုယ်တိုင် စစ်ပါ။<br>Data: MoazEb TAC Database (MIT License) မှ အသုံးများသော Brand များ ရွေးထားခြင်း။</p>
+ </div>
+</div>
+<script>
+(function(){
+var wrap=document.getElementById('a3ImeiWrap'),inp=document.getElementById('a3ImeiInput'),res=document.getElementById('a3ImeiResult');
+var tacMap=null,loading=null;
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function luhnOk(d){var s=0;for(var i=0;i<15;i++){var n=+d[i];if(i%2===1){n*=2;if(n>9)n-=9}s+=n}return s%10===0}
+function loadTacData(){return new Promise(function(resolve,reject){if(window.A3_TAC_GZ)return resolve(window.A3_TAC_GZ);var s=document.createElement('script');s.src='assets/tac-data.js?v=20261222';s.onload=function(){window.A3_TAC_GZ?resolve(window.A3_TAC_GZ):reject(new Error('no data'))};s.onerror=reject;document.head.appendChild(s)})}
+function parseData(text){tacMap={};text.split('\n').forEach(function(line){var p=line.split('\t');if(p.length===2)tacMap[p[0]]=p[1]})}
+function ensureData(){
+ if(tacMap)return Promise.resolve();
+ if(loading)return loading;
+ loading=loadTacData().then(function(b64){
+  var bin=atob(b64),bytes=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).text();
+ }).then(parseData);
+ return loading;
+}
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(samsung|xiaomi|redmi|poco|oppo|vivo|realme|huawei|honor|apple|infinix|tecno|itel|oneplus|google|sony|lg|nokia|motorola|asus|zte|meizu|lenovo|tcl|wiko|iqoo|galaxy|iphone)\b/g,' ').replace(/\s+/g,' ').trim()}
+function icMatches(model){
+ var models=window.A3_IC_MODELS||[],target=norm(model),out=[];
+ if(!target)return out;
+ for(var i=0;i<models.length;i++){var m=norm(models[i]);if(m&&(m===target||target.indexOf(m)>=0||m.indexOf(target)>=0))out.push(models[i]);if(out.length>=3)break}
+ return out;
+}
+function show(html){res.innerHTML=html}
+function check(){
+ var d=inp.value.replace(/\D/g,'');
+ if(d.length!==15&&d.length!==8){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ IMEI ၁၅ လုံး အပြည့် ရိုက်ထည့်ပေးပါ။ (လက်ရှိ '+d.length+' လုံး)</div>');return}
+ if(d.length===15&&!luhnOk(d)){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ IMEI နံပါတ် မှားနေပုံရပါတယ် (Check digit မကိုက်)။ *#06# နဲ့ ပြန်စစ်ပြီး ထည့်ပေးပါ။</div>');return}
+ var tac=d.slice(0,8);
+ show('<div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:14px">⏳ စစ်နေပါတယ်…</div>');
+ ensureData().then(function(){
+  var hit=tacMap[tac];
+  if(!hit){show('<div style="background:#0d2442;border:1.5px solid #e8c766;border-radius:14px;padding:14px">ℹ️ TAC <b>'+esc(tac)+'</b> ကို Data ထဲမှာ မတွေ့ပါ။ Model အသစ် ဖြစ်နိုင်သလို Data မပြည့်စုံတာလည်း ဖြစ်နိုင်ပါတယ် — IMEI အတု လို့ မဆိုလိုပါ။</div>');return}
+  var items=hit.split(';'),html='<div style="background:#0d2442;border:1.5px solid #e8c766;border-radius:14px;padding:16px"><div style="font-size:14px;color:#a9bcd3">TAC '+esc(tac)+' · ✅ IMEI ပုံစံ မှန်ပါတယ်</div>';
+  items.forEach(function(it){var p=it.split('|');html+='<div style="font-size:22px;font-weight:900;margin-top:8px">'+esc(p[1]||it)+'</div><div style="color:#f2d57e;font-weight:700">Brand — '+esc(p[0]||'')+'</div>'});
+  var seen={},btns='';
+  items.forEach(function(it){var model=(it.split('|')[1]||'');icMatches(model).forEach(function(m){if(!seen[m]){seen[m]=1;btns+='<button type="button" data-a3-imei-ic="'+esc(m)+'" style="display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:12px;background:#d4af37;color:#071426;font-size:17px;font-weight:900;cursor:pointer">🔍 IC Finder မှာ '+esc(m)+' ရှာရန်</button>'}})});
+  html+=btns||'<div style="margin-top:10px;color:#a9bcd3">IC Finder Model စာရင်း (၁,၂၂၁ ခု) ထဲမှာ တိုက်ရိုက်တူတာ မတွေ့ပါ။</div>';
+  html+='</div>';show(html);
+  res.querySelectorAll('[data-a3-imei-ic]').forEach(function(b){b.addEventListener('click',function(){
+   var q=b.getAttribute('data-a3-imei-ic');wrap.style.display='none';
+   var open=document.querySelector('[data-icf-open]')||document.getElementById('icfBtn');if(open)open.click();
+   setTimeout(function(){var s=document.getElementById('icfQ');if(s){s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}))}},700);
+  })});
+ }).catch(function(){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ Data ဖွင့်မရပါ။ Internet စစ်ပြီး ပြန်စမ်းပေးပါ။</div>')});
+}
+document.getElementById('a3ImeiGo').addEventListener('click',check);
+inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
+document.getElementById('a3ImeiClose').addEventListener('click',function(){wrap.style.display='none'});
+document.querySelectorAll('[data-a3-imei-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();wrap.style.display='block';setTimeout(function(){inp.focus()},80)})});
+})();
+</script>
+
 </body>
 
 </html>
