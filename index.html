@@ -1918,7 +1918,7 @@ input,select,textarea{font-size:16px}
 .home-simple .a3-choice-title{font-size:18px;margin:0 0 12px}
 .home-simple .a3-choice-grid{margin:0 0 14px;gap:10px}
 .home-simple .a3-choice{min-height:82px;padding:12px 14px}
-.home-simple .a3-choice:nth-child(5){grid-column:1/-1;min-height:64px}
+.home-simple .a3-choice:nth-child(5),.home-simple .a3-choice:nth-child(6){min-height:82px}
 .home-simple .hero-search-wrap{margin:0 0 12px}
 .home-simple .hs-chips,.home-simple .hs-grid,.home-simple .hs-divider,.home-simple .hs-icf,
 .home-simple>.wrap>.btn-icf,.home-simple .a3-cod,.home-simple .a3-home-reviews,.home-simple .hs-news,
@@ -1934,7 +1934,7 @@ input,select,textarea{font-size:16px}
 .home-simple .a3-choice .a3-choice-ic{font-size:22px}
 .home-simple .a3-choice b{font-size:18px}
 .home-simple .a3-choice small{font-size:13px}
-.home-simple .a3-choice:nth-child(5){min-height:58px}
+.home-simple .a3-choice:nth-child(5),.home-simple .a3-choice:nth-child(6){min-height:74px}
 .home-simple .hero-search input{min-height:48px;padding:9px 16px}
 .home-simple .hero-search button{min-height:48px;padding:9px 22px}
 .home-simple .hs-more{min-height:52px}
@@ -1999,6 +1999,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         <a class="a3-choice pos" href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🏪</span><b>POS ဆိုင်ဖွင့်ရန်</b><small>၇ ရက် အခမဲ့ စမ်းသုံးရန်</small></a>
         <a class="a3-choice" href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🌐</span><b>Website Builder</b><small>ကိုယ့်ဆိုင် Website / App ဆောက်ရန်</small></a>
         <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-choice-ic">📱</span><b>IMEI Model စစ်ရန်</b><small>ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ</small></a>
+        <a class="a3-choice" href="#ip" data-a3-ip-open><span class="a3-choice-ic">🌍</span><b>IP စစ်ရန်</b><small>ကိုယ့် IP · နိုင်ငံ · VPN စစ်ရန်</small></a>
       </nav>
       <div class="hero-search-wrap">
           <form class="hero-search" id="heroSearchForm" autocomplete="off" role="search">
@@ -7398,6 +7399,7 @@ function initAi(){
       <a href="#assistant">AI ကို ဈေးနှုန်း မေးရန်</a>
       <a href="#news">📰 သတင်း / ကြေညာချက်များ</a>
       <a href="#tools-2fa">2FA Code Tool</a>
+      <a href="#ip" data-a3-ip-open>🌍 IP စစ်ရန် — ကိုယ့် IP · နိုင်ငံ · VPN</a>
       <a href="#download">App Download လုပ်ရန်</a>
       <a href="#contact">ℹ️ About — ဝန်ဆောင်မှုများ</a>
     </nav>
@@ -7622,7 +7624,7 @@ var D={
 'ပစ္စည်းကြည့်ရန်':'Shop products','🔑 Digital License':'Digital License','ဆက်သွယ်ရန်':'Contact','ℹ️ About':'ℹ️ About','ဝန်ဆောင်မှုများ · ဖုန်း · Telegram · Viber':'Services · Call · Telegram · Viber','ℹ️ About — ဆိုင်သို့ လာရောက်ရန် / ဆက်သွယ်ရန်':'ℹ️ About — Visit us / Contact us','AAA မှာ ရနိုင်တဲ့ ဝန်ဆောင်မှုများ':'Services available at AAA',
 'A³ TECHNOLOGY — ရန်ကုန်မြို့က ဖုန်းဆိုင်':'A³ TECHNOLOGY — a phone shop in Yangon','ဖုန်းအသစ်၊ Second ဖုန်း၊ ဆက်စပ်ပစ္စည်းနဲ့ ဖုန်းပြင်ဆင်ရေး — တစ်နေရာတည်းမှာ ရပါတယ်။ ဝယ်ယူခင် ဈေးနှုန်းနဲ့ ပစ္စည်းရှိမရှိကို ဖုန်း / Telegram / Viber ကနေ အရင် မေးမြန်းအတည်ပြုနိုင်ပါတယ်။':'New phones, second-hand phones, accessories and phone repair — all in one place. Before you buy, confirm price and stock by phone, Telegram or Viber.','၁,၂၂၁':'1,221','IC Finder ဖုန်း Model':'IC Finder phone models','၂၇၈ မျိုး':'278 items','ဆိုင်ပစ္စည်း စာရင်း':'products in our catalogue','အိမ်အရောက် ငွေချေ ရပါတယ်':'Cash on Delivery available','ရန်ကုန်':'Yangon','ဆိုင်သို့ တိုက်ရိုက် လာနိုင်ပါတယ်':'visit our shop in person','ငွေမချေခင် ပစ္စည်းရှိမရှိနဲ့ ဈေးနှုန်းကို ဆိုင်မှာ အရင် အတည်ပြုပေးပါတယ်':'We confirm stock and price before you pay','အိမ်အရောက် ငွေချေ (Cash on Delivery) — ပစ္စည်းရောက်မှ ငွေချေလို့ ရပါတယ်':'Cash on Delivery — pay when your item arrives','Technician များအတွက် IC Finder နဲ့ Glass Finder — Model ၁,၂၂၁ ခု အချက်အလက်':'IC Finder & Glass Finder for technicians — 1,221 models','📞 ဖုန်းဆက်ရန်':'📞 Call us','✈️ Telegram ဖြင့် မေးရန်':'✈️ Ask on Telegram','🛒 ပစ္စည်းများ ကြည့်ရန်':'🛒 Browse products','ဆိုင်လိပ်စာ':'Shop address','ℹ️ About — ဝန်ဆောင်မှုများ':'ℹ️ About — Services',
 'ရှာရန်':'Search','အားလုံး':'All','ဖုန်း':'Phones','နားကြပ်':'Earphones','ကြိုး':'Cables','ကားပစ္စည်း':'Car accessories',
-'နောက်ထပ် ☰':'More ☰','မြေပုံကြည့်ရန် ↗':'View map ↗','ဇီဇဝါအိမ်ယာ၊ သံသုမာလမ်း၊ ရန်ကုန် ·':'Zizawa Housing, Than Thu Mar Road, Yangon ·','🔧 ပြင်ရန် မေးရန်':'🔧 Ask about repair','🛡️ အာမခံ / FAQ':'🛡️ Warranty / FAQ','🔧 ပြင်ရန် မေးရန် — မေးမြန်းစာ ပြင်ဆင်ရန်':'🔧 Ask about repair — prepare enquiry','🛡️ အာမခံ / FAQ — အမေးများသော မေးခွန်းများ':'🛡️ Warranty / FAQ','📍 ဆိုင်လိပ်စာ — မြေပုံကြည့်ရန်':'📍 Shop address — view map','🕗 ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀':'🕗 Shop hours 8:00 AM – 6:30 PM','ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀':'Shop hours 8:00 AM – 6:30 PM','📰 သတင်း / ကြေညာချက်များ':'📰 News / announcements','📞 ဖုန်းဆက်ရန်':'📞 Call now','ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ':'First 8 digits only · not stored','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
+'နောက်ထပ် ☰':'More ☰','မြေပုံကြည့်ရန် ↗':'View map ↗','ဇီဇဝါအိမ်ယာ၊ သံသုမာလမ်း၊ ရန်ကုန် ·':'Zizawa Housing, Than Thu Mar Road, Yangon ·','🔧 ပြင်ရန် မေးရန်':'🔧 Ask about repair','🛡️ အာမခံ / FAQ':'🛡️ Warranty / FAQ','🔧 ပြင်ရန် မေးရန် — မေးမြန်းစာ ပြင်ဆင်ရန်':'🔧 Ask about repair — prepare enquiry','🛡️ အာမခံ / FAQ — အမေးများသော မေးခွန်းများ':'🛡️ Warranty / FAQ','📍 ဆိုင်လိပ်စာ — မြေပုံကြည့်ရန်':'📍 Shop address — view map','🕗 ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀':'🕗 Shop hours 8:00 AM – 6:30 PM','ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀':'Shop hours 8:00 AM – 6:30 PM','📰 သတင်း / ကြေညာချက်များ':'📰 News / announcements','📞 ဖုန်းဆက်ရန်':'📞 Call now','ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ':'First 8 digits only · not stored','IP စစ်ရန်':'Check IP','ကိုယ့် IP · နိုင်ငံ · VPN စစ်ရန်':'Your IP · Country · VPN check','🌍 IP စစ်ရန် — ကိုယ့် IP · နိုင်ငံ · VPN':'🌍 Check IP — your IP · country · VPN','နောက်ထပ်':'More','← ပင်မ':'← Home','ပစ္စည်းဝယ်ရန်':'Buy products',
 'ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း':'Phones · Accessories · Prices','ဝန်ဆောင်မှု':'Services',
 'ဖုန်းပြင် · Digital License · Zoom Pro':'Repair · Digital License · Zoom Pro','ဖုန်း · Telegram · Viber':'Call · Telegram · Viber',
 'Technician များအတွက်':'For technicians','Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာရန်':'Create account · 50 free searches',
@@ -9863,6 +9865,137 @@ document.getElementById('a3ImeiGo').addEventListener('click',check);
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
 document.getElementById('a3ImeiClose').addEventListener('click',function(){wrap.style.display='none'});
 document.querySelectorAll('[data-a3-imei-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();wrap.style.display='block';setTimeout(function(){inp.focus()},80)})});
+})();
+</script>
+
+<!-- A3 IP checker 2026-12-22: shows visitor public IP/country/ISP; A3 stores nothing -->
+<div id="a3IpWrap" role="dialog" aria-modal="true" aria-label="IP စစ်ရန်" style="display:none;position:fixed;inset:0;z-index:10060;background:rgba(3,10,22,.94);overflow-y:auto;font-family:system-ui,sans-serif;color:#f7f9fc">
+ <div style="max-width:520px;margin:0 auto;padding:26px 16px 60px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+   <h2 style="margin:0;font-size:23px">🌍 ကိုယ့် IP စစ်ရန်</h2>
+   <button type="button" id="a3IpClose" style="min-height:48px;padding:10px 16px;border-radius:12px;border:1px solid #e8c766;background:#132f52;color:#f2d57e;font-weight:800;font-size:16px;cursor:pointer">✕ ပိတ်ရန်</button>
+  </div>
+  <p style="line-height:1.75;color:#dbe7f5">အင်တာနက်က မြင်နေတဲ့ ကိုယ့်ဖုန်းရဲ့ <b>IP လိပ်စာ</b>၊ <b>နိုင်ငံ</b> နဲ့ <b>အင်တာနက်ကုမ္ပဏီ (ISP)</b> ကို ပြပေးပါမယ်။</p>
+  <div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:14px 16px;line-height:1.8">
+   <b style="color:#f2d57e">VPN စစ်နည်း</b><br>
+   ၁။ VPN <b>မချိတ်ခင်</b> ဒီမှာ အရင်စစ်ပါ<br>
+   ၂။ VPN <b>ချိတ်ပါ</b><br>
+   ၃။ အောက်က <b>ပြန်စစ်ရန်</b> ကို နှိပ်ပါ — IP နဲ့ နိုင်ငံ ပြောင်းသွားရင် VPN အလုပ်လုပ်ပါပြီ ✅
+  </div>
+  <div id="a3IpResult" aria-live="polite" style="margin-top:16px;line-height:1.75">
+   <div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:16px;text-align:center">⏳ IP စစ်နေပါတယ်…</div>
+  </div>
+  <button type="button" id="a3IpGo" style="width:100%;min-height:58px;margin-top:14px;border:0;border-radius:14px;background:#d4af37;color:#071426;font-size:19px;font-weight:900;cursor:pointer">🔄 ပြန်စစ်ရန်</button>
+  <button type="button" id="a3IpCopy" style="width:100%;min-height:54px;margin-top:10px;border-radius:14px;border:1.5px solid #e8c766;background:#132f52;color:#f2d57e;font-size:17px;font-weight:800;cursor:pointer">📋 IP ကူးရန်</button>
+  <p style="font-size:13px;color:#a9bcd3;line-height:1.7;margin-top:22px">🔒 A3 က IP ကို <b>မသိမ်းပါ</b>။ စစ်ဖို့အတွက် ကိုယ့် Browser က IP စစ်ပေးတဲ့ ပြင်ပ Service ကို တိုက်ရိုက် မေးတာပါ။ နိုင်ငံ/မြို့က ခန့်မှန်းချက်ဖြစ်ပြီး အတိအကျ မဟုတ်နိုင်ပါ။ IP Screenshot ကို လူအများရှေ့ မတင်ပါနဲ့နော်။</p>
+ </div>
+</div>
+<script>
+(function(){
+var wrap=document.getElementById('a3IpWrap'),res=document.getElementById('a3IpResult');
+var prevIp='',prevCountry='',lastIp='',busy=false;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fetchJson(url){
+ var ctl=('AbortController' in window)?new AbortController():null;
+ var timer=ctl?setTimeout(function(){ctl.abort()},9000):null;
+ return fetch(url,{cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){
+  if(timer)clearTimeout(timer);
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+ }).catch(function(e){if(timer)clearTimeout(timer);throw e});
+}
+function fromIpwho(){
+ return fetchJson('https://ipwho.is/?t='+Date.now()).then(function(d){
+  if(!d||d.success===false||!d.ip)throw new Error('no ip');
+  return {ip:d.ip,country:d.country||'',code:d.country_code||'',city:d.city||'',region:d.region||'',
+   isp:(d.connection&&(d.connection.isp||d.connection.org))||'',tz:(d.timezone&&d.timezone.id)||'',
+   flag:(d.flag&&d.flag.emoji)||''};
+ });
+}
+function fromFreeIpApi(){
+ return fetchJson('https://freeipapi.com/api/json?t='+Date.now()).then(function(d){
+  if(!d||!d.ipAddress)throw new Error('no ip');
+  return {ip:d.ipAddress,country:d.countryName||'',code:d.countryCode||'',city:d.cityName||'',region:d.regionName||'',
+   isp:d.asnOrganization||'',tz:(d.timeZones&&d.timeZones[0])||'',flag:''};
+ });
+}
+function fromIpify(){
+ return fetchJson('https://api.ipify.org?format=json&t='+Date.now()).then(function(d){
+  if(!d||!d.ip)throw new Error('no ip');
+  return {ip:d.ip,country:'',code:'',city:'',region:'',isp:'',tz:'',flag:''};
+ });
+}
+function row(label,value){
+ if(!value)return '';
+ return '<div style="display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)"><span style="color:#a9bcd3">'+esc(label)+'</span><b style="text-align:right;word-break:break-all">'+esc(value)+'</b></div>';
+}
+function render(d,ipv6){
+ lastIp=d.ip;
+ var isMM=(d.code==='MM'||/myanmar/i.test(d.country));
+ var html='';
+ if(prevIp&&prevIp!==d.ip){
+  html+='<div style="background:#0d3320;border:1.5px solid #4ade80;border-radius:14px;padding:14px 16px;margin-bottom:12px">✅ <b>IP ပြောင်းသွားပါပြီ</b><br><span style="color:#bbf7d0">'+esc(prevCountry||'ယခင်')+' → '+esc(d.country||'အသစ်')+' · VPN အလုပ်လုပ်နေပုံရပါတယ်</span></div>';
+ }else if(prevIp&&prevIp===d.ip){
+  html+='<div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:14px 16px;margin-bottom:12px">ℹ️ <b>IP မပြောင်းသေးပါ</b> — ယခင်စစ်တုန်းကအတိုင်းပါပဲ။</div>';
+ }
+ html+='<div style="background:#0d2442;border:1.5px solid #e8c766;border-radius:16px;padding:18px 16px">';
+ html+='<div style="color:#a9bcd3;font-size:14px">ကိုယ့် IP လိပ်စာ</div>';
+ html+='<div style="font-size:clamp(24px,7vw,34px);font-weight:900;letter-spacing:.5px;word-break:break-all;margin:4px 0 8px">'+esc(d.ip)+'</div>';
+ if(d.country){
+  html+='<div style="font-size:20px;font-weight:900;color:#f2d57e">'+esc(d.flag?d.flag+' ':'')+esc(d.country)+(d.code?' ('+esc(d.code)+')':'')+'</div>';
+ }
+ html+=row('မြို့ / ပြည်နယ်',[d.city,d.region].filter(Boolean).join(', '));
+ html+=row('အင်တာနက်ကုမ္ပဏီ (ISP)',d.isp);
+ html+=row('အချိန်ဇုန်',d.tz);
+ if(ipv6&&ipv6!==d.ip)html+=row('IPv6',ipv6);
+ html+='</div>';
+ if(d.country&&isMM){
+  html+='<div style="background:#3a2a10;border:1.5px solid #e8c766;border-radius:14px;padding:14px 16px;margin-top:12px">🇲🇲 <b>မြန်မာ IP</b> ဖြစ်နေပါတယ် — VPN မချိတ်သေးတာ ဖြစ်နိုင်ပါတယ်။ VPN ချိတ်ပြီး <b>ပြန်စစ်ရန်</b> နှိပ်ကြည့်ပါ။</div>';
+ }else if(d.country){
+  html+='<div style="background:#0d3320;border:1.5px solid #4ade80;border-radius:14px;padding:14px 16px;margin-top:12px">🌍 <b>နိုင်ငံခြား IP</b> ဖြစ်နေပါတယ် — VPN ချိတ်ထားပုံ ရပါတယ်။</div>';
+ }
+ res.innerHTML=html;
+ prevIp=d.ip;prevCountry=d.country||'';
+}
+function check(){
+ if(busy)return;busy=true;
+ var go=document.getElementById('a3IpGo');
+ go.disabled=true;go.textContent='⏳ စစ်နေပါတယ်…';
+ res.innerHTML='<div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:16px;text-align:center">⏳ IP စစ်နေပါတယ်…</div>';
+ var ipv6P=fetchJson('https://api64.ipify.org?format=json&t='+Date.now())
+  .then(function(d){return d&&d.ip&&d.ip.indexOf(':')>=0?d.ip:''})
+  .catch(function(){return ''});
+ fromIpwho().catch(fromFreeIpApi).catch(fromIpify).then(function(d){
+  return ipv6P.then(function(ipv6){render(d,ipv6)});
+ }).catch(function(){
+  res.innerHTML='<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:16px">⚠️ IP စစ်မရပါ။ Internet / VPN အခြေအနေ စစ်ပြီး <b>ပြန်စစ်ရန်</b> ကို ထပ်နှိပ်ပေးပါ။</div>';
+ }).then(function(){
+  busy=false;go.disabled=false;go.textContent='🔄 ပြန်စစ်ရန်';
+ });
+}
+function openIp(e){
+ if(e)e.preventDefault();
+ var menu=document.getElementById('a3Menu');if(menu)menu.hidden=true;
+ wrap.style.display='block';wrap.scrollTop=0;
+ check();
+}
+document.getElementById('a3IpGo').addEventListener('click',check);
+document.getElementById('a3IpClose').addEventListener('click',function(){wrap.style.display='none'});
+document.getElementById('a3IpCopy').addEventListener('click',function(){
+ var btn=this;
+ if(!lastIp){btn.textContent='အရင် IP စစ်ပေးပါနော်';return}
+ function done(){btn.textContent='✅ ကူးပြီးပါပြီ';setTimeout(function(){btn.textContent='📋 IP ကူးရန်'},1800)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(lastIp).then(done).catch(function(){btn.textContent='ကူးမရပါ — IP ကို ဖိပြီး ကူးပါ'});
+ }else{
+  var ta=document.createElement('textarea');ta.value=lastIp;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');done()}catch(e){btn.textContent='ကူးမရပါ — IP ကို ဖိပြီး ကူးပါ'}
+  ta.remove();
+ }
+});
+document.querySelectorAll('[data-a3-ip-open]').forEach(function(b){b.addEventListener('click',openIp)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wrap.style.display==='block')wrap.style.display='none'});
+if(location.hash==='#ip')openIp();
 })();
 </script>
 
