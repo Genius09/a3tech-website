@@ -1926,7 +1926,7 @@ input,select,textarea{font-size:16px}
 .home-simple .a3-choice{min-height:82px;padding:12px 14px}
 .home-simple .a3-choice:nth-child(5),.home-simple .a3-choice:nth-child(6){min-height:82px}
 .home-simple .hero-search-wrap{margin:0 0 12px}
-.home-simple .hs-chips,.home-simple .hs-grid,.home-simple .hs-divider,.home-simple .hs-icf,
+.home-simple .hs-grid,.home-simple .hs-divider,.home-simple .hs-icf,
 .home-simple>.wrap>.btn-icf,.home-simple .a3-cod,.home-simple .a3-home-reviews,.home-simple .hs-news,
 .home-simple .hs-recent,.home-simple .a3-home-row{display:none!important}
 .home-simple .hs-more{order:1;width:100%;margin:2px 0 0;min-height:58px;font-size:19px}
@@ -2001,11 +2001,19 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       <div id="a3LangSlot"></div>
       <div class="hero-search-wrap">
           <form class="hero-search" id="heroSearchForm" autocomplete="off" role="search">
-            <input id="heroSearch" type="search" placeholder="ပစ္စည်း ရှာရန် — BW29, နားကြပ်" aria-label="ပစ္စည်း ရှာရန်" />
+            <input id="heroSearch" type="search" placeholder="ပစ္စည်း ရှာရန် — BW29, နားကြပ်, ကြိုးခေါင်း" aria-label="ပစ္စည်း ရှာရန်" />
             <button type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>ရှာရန်</button>
           </form>
           <div class="hero-suggest" id="heroSuggest" hidden></div>
         </div>
+      <div class="hs-chips" aria-label="အမျိုးအစား အမြန်ရွေးရန်">
+        <button type="button" data-hs-cat="all">အားလုံး</button>
+        <button type="button" data-hs-cat="audio">🎧 နားကြပ်</button>
+        <button type="button" data-hs-cat="cables">🔌 အားသွင်းကြိုး / ကြိုးခေါင်း</button>
+        <button type="button" data-hs-cat="phones">📱 ဖုန်း</button>
+        <button type="button" data-hs-cat="car">🚗 ကားပစ္စည်း</button>
+        <button type="button" data-hs-cat="gadgets">Gadget</button>
+      </div>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
         <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၁ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
@@ -2027,14 +2035,6 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       <div class="hs-recent" id="hsRecent" hidden></div>
       <div class="a3-home-row" id="a3RecentProducts" hidden></div>
       <div class="a3-home-row" id="a3TopViewed" hidden></div>
-      <div class="hs-chips" aria-label="အမျိုးအစား အမြန်ရွေးရန်">
-        <button type="button" data-hs-cat="all">အားလုံး</button>
-        <button type="button" data-hs-cat="phones">ဖုန်း</button>
-        <button type="button" data-hs-cat="audio">နားကြပ်</button>
-        <button type="button" data-hs-cat="cables">ကြိုး</button>
-        <button type="button" data-hs-cat="car">ကားပစ္စည်း</button>
-        <button type="button" data-hs-cat="gadgets">Gadget</button>
-      </div>
 
       <div class="hs-grid">
         <a class="hs-btn primary" href="#catalog">
@@ -2080,7 +2080,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
           <span class="qc-label">အမြန်ရွေးရန် —</span>
           <button type="button" data-hero-cat="phones">ဖုန်းများ</button>
           <button type="button" data-hero-cat="audio">နားကြပ်</button>
-          <button type="button" data-hero-cat="cables">အားသွင်းကြိုး</button>
+          <button type="button" data-hero-cat="cables">အားသွင်းကြိုး / ကြိုးခေါင်း</button>
           <button type="button" data-hero-cat="car">ကားပစ္စည်း</button>
           <button type="button" data-hero-cat="gadgets">Gadget</button>
           <button type="button" data-hero-budget="phones">၅ သိန်းအောက် ဖုန်း</button>
@@ -2434,7 +2434,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
           <div class="tool-field tool-search">
             <label for="catalogSearch">ပစ္စည်း ရှာရန်</label>
             <div class="search-wrap">
-              <input id="catalogSearch" type="search" placeholder="ဥပမာ — BW29, Type C ကြိုး, နားကြပ်, ၅ သောင်းအောက် နားကြပ်" autocomplete="off" />
+              <input id="catalogSearch" type="search" placeholder="ဥပမာ — BW29, ကြိုးခေါင်း, Type C ကြိုး, နားကြပ်, ၅ သောင်းအောက် နားကြပ်" autocomplete="off" />
               <button class="search-clear" id="catalogClear" type="button" aria-label="ရှာဖွေမှု ရှင်းရန်">✕</button>
             </div>
           </div>
@@ -3611,7 +3611,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
   })();
 
   var CAT_LABELS = {
-    phones:'ဖုန်းများ', audio:'နားကြပ် / အသံပစ္စည်း', cables:'အားသွင်းကြိုး',
+    phones:'ဖုန်းများ', audio:'နားကြပ် / အသံပစ္စည်း', cables:'အားသွင်းကြိုး / ကြိုးခေါင်း',
     car:'ကားဆက်စပ်ပစ္စည်း', gadgets:'Gadget များ'
   };
   var PAGE_SIZE = 24;
@@ -3771,6 +3771,21 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         if (b._min == null) return -1;
         return state.sort === 'price-low' ? a._min - b._min : b._min - a._min;
       });
+    } else if (!scoringQuery && effectiveCat === 'all' && state.sort === 'recommended'){
+      /* Mix categories so first page is not all earphones:
+         round-robin audio -> cables -> phones -> car -> gadgets. */
+      var order = ['audio','cables','phones','car','gadgets'];
+      var buckets = {};
+      list.forEach(function(p){ (buckets[p.cat] = buckets[p.cat] || []).push(p); });
+      Object.keys(buckets).forEach(function(c){ if (order.indexOf(c) < 0) order.push(c); });
+      var mixed = [], more = true;
+      while (more){
+        more = false;
+        order.forEach(function(c){
+          if (buckets[c] && buckets[c].length){ mixed.push(buckets[c].shift()); more = true; }
+        });
+      }
+      list = mixed;
     } else if (state.sort === 'name'){
       list = list.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
     }
@@ -4185,6 +4200,11 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         return;
       }
       applyCatalogSearch('', {category:cat, sub:'all', price:'all'});
+    });
+  });
+  document.querySelectorAll('[data-hs-cat]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      applyCatalogSearch('', {category:btn.getAttribute('data-hs-cat'), sub:'all', price:'all'});
     });
   });
   document.querySelectorAll('[data-hero-budget]').forEach(function(btn){
