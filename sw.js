@@ -1,6 +1,6 @@
 /* AAA TECH service worker — app-shell cache only.
    Prices, update feed and APIs are network-only: never cached. */
-var CACHE='a3-shell-v85';
+var CACHE='a3-shell-v86';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg','./apple-touch-icon.svg','./assets/ads.json','./privacy-policy.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
@@ -17,6 +17,7 @@ self.addEventListener('fetch',function(e){
   /* Network-only: cross-origin (update feed, Apps Script prices/trial/visitor,
      Drive APKs, fonts) so prices/feed are never stale or cached. */
   if(url.origin!==self.location.origin)return;
+  if(url.pathname.indexOf('/downloads/')!==-1)return; /* APK downloads: network only */
   if(req.mode==='navigate'){
     e.respondWith(fetch(req).then(function(res){
       var copy=res.clone();
