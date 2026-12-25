@@ -1968,6 +1968,46 @@ body{padding-bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom
 .a3-sticky-cta .cta-tg{background:#229ed9}
 body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
 </style>
+
+<style id="a3-google-search-preview-20261225">
+/* PREVIEW 2026-12-25 owner request: Google-like centered search, categories hidden.
+   No homepage category button/chips (owner 2026-12-25); full filter chips remain on catalog screen reached via search. */
+.home-simple{align-items:center!important;justify-content:center;padding:28px 0 120px!important;min-height:100dvh}
+.home-simple .wrap{max-width:1100px!important;width:100%;margin:0 auto;text-align:center}
+.home-simple .hs-logo{width:96px;height:96px;border-radius:24px;margin:0 auto 14px}
+.home-simple h1{font-size:clamp(30px,7vw,42px);margin:0 0 6px}
+.home-simple .hs-shop{order:6;margin:18px 0 0;font-size:14px}
+.home-simple .hero-search-wrap{order:2;width:100%;max-width:600px;margin:18px auto 14px}
+.home-simple .hero-search{border-radius:999px;padding:7px;box-shadow:0 10px 34px rgba(0,0,0,.38)}
+.home-simple .hero-search input{min-height:56px;font-size:18px;padding:12px 20px}
+.home-simple .hero-search button{min-height:56px;padding:12px 30px;font-size:18px;border-radius:999px}
+.home-simple .a3-choice-title{display:block!important;order:3;font-size:20px;font-weight:900;margin:6px 0 12px}
+.home-simple .a3-choice-grid{order:4;grid-template-columns:1fr 1fr!important;gap:12px;margin:0 auto 14px;max-width:1100px}
+.home-simple .a3-choice{min-height:104px!important;padding:16px;border-radius:20px;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.home-simple .a3-choice .a3-choice-ic{font-size:28px}
+.home-simple .a3-choice b{font-size:20px}
+.home-simple .a3-choice small{display:block;font-size:14px}
+.home-simple .a3-choice:nth-child(6){display:none!important}
+@media(max-width:480px){.home-simple .a3-choice{min-height:96px!important;padding:12px 8px}.home-simple .a3-choice b{font-size:17px}.home-simple .a3-choice small{font-size:12.5px}.home-simple .a3-choice .a3-choice-ic{font-size:24px}}
+.home-simple .hs-quick{order:5;max-width:600px;margin:0 auto 10px;width:100%}
+.home-simple .hs-quick a{border-radius:999px;min-height:50px}
+.home-simple .home-shop{display:none!important}
+.home-simple .hs-more{order:7;width:auto;margin:16px auto 0;padding:12px 40px}
+.home-simple .hs-phone{order:8;margin:14px 0 0;font-size:24px}
+.home-simple .a3ad{order:9!important;margin-top:18px}
+.home-simple #a3LangSlot{order:10;margin-top:14px;transform:scale(.85)}
+.home-simple .a3-choice-grid{width:100%}
+@media(max-width:480px){
+  .home-simple .a3-choice-grid{grid-template-columns:1fr 1fr!important}
+  .home-simple .hero-search button{padding:12px 20px}
+}
+
+.hero-suggest .sg-typo{background:#fff7e0!important}
+.hero-suggest .sg-typo .sg-name{color:#0b2140}
+.hero-suggest .sg-typo b{color:#b45309}
+.empty-typo{font-size:18px;margin:6px 0 4px}
+.empty-typo button{font:inherit;font-weight:800;color:#b45309;background:#fff7e0;border:1.5px solid #f59e0b;border-radius:999px;padding:10px 20px;cursor:pointer;min-height:48px}
+</style>
 </head>
 <body>
 
@@ -2006,21 +2046,14 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
           </form>
           <div class="hero-suggest" id="heroSuggest" hidden></div>
         </div>
-      <div class="hs-chips" aria-label="အမျိုးအစား အမြန်ရွေးရန်">
-        <button type="button" data-hs-cat="all">အားလုံး</button>
-        <button type="button" data-hs-cat="audio">🎧 နားကြပ်</button>
-        <button type="button" data-hs-cat="cables">🔌 အားသွင်းကြိုး / ကြိုးခေါင်း</button>
-        <button type="button" data-hs-cat="phones">📱 ဖုန်း</button>
-        <button type="button" data-hs-cat="car">🚗 ကားပစ္စည်း</button>
-        <button type="button" data-hs-cat="gadgets">Gadget</button>
-      </div>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
-        <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၁ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
+        <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၄ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
         <a class="a3-choice" href="#glass" data-a3-glass-open><span class="a3-choice-ic">🪟</span><b>Glass Finder</b><small>မှန်မကွဲ တူတဲ့ Model ရှာရန်</small></a>
         <a class="a3-choice pos" href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🏪</span><b>POS ဆိုင်ဖွင့်ရန်</b><small>၇ ရက် အခမဲ့ စမ်းသုံးရန်</small></a>
         <a class="a3-choice" href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🌐</span><b>Website Builder</b><small>ကိုယ့်ဆိုင် Website / App ဆောက်ရန်</small></a>
         <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-choice-ic">📱</span><b>IMEI Model စစ်ရန်</b><small>ရှေ့ဆုံး ၈ လုံးပဲ ထည့်ပါ · မသိမ်းပါ</small></a>
+        <a class="a3-choice" href="#contact"><span class="a3-choice-ic">📞</span><b>ဆက်သွယ်ရန်</b><small>ဖုန်း · Telegram · Viber</small></a>
         <a class="a3-choice" href="#tools" data-a3-tool-open="go"><span class="a3-choice-ic">🌍</span><b>IP · Speed Test</b><small>တန်းစစ်ရန်</small></a>
       </nav>
       <nav class="hs-quick" aria-label="ပြင်ရန် မေးရန် နှင့် အာမခံ">
@@ -3716,6 +3749,104 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
     });
     return score;
   }
+
+  /* a3-typo-fix 2026-12-25: "did you mean" — fuzzy correction over catalog
+     product words + common terms + known IC numbers. Myanmar + English. */
+  var TYPO_COMMON='redmi samsung galaxy iphone xiaomi poco oppo realme vivo tecno infinix huawei honor note pro max ultra lite plus earphone earphones earbuds headphone headphones charger charging cable cables adapter wireless bluetooth speaker cover case glass tempered battery screen repair borofone keyboard mouse microphone holder stand tracker fan kettle clipper gaming neckband headset powerbank နားကြပ် ကြိုး ကြိုးခေါင်း အားသွင်း အားသွင်းခေါင်း မှန်မကွဲ မှန်ကပ် ဖုန်း ကာဗာ ကားအားသွင်းခေါင်း ပန်ကာ မိုက်'.split(' ');
+  var TYPO_IC=['KM8V7001JM','KMDP6001DA','MT6631N','SM6225','PM6115','PMI632','SMB1395','SC8551','KM2V8001CM','MT6765','MT6789','SM8550','KM8V8001JM','KMDX60018A'];
+  var TYPO_BRAND={redmi:'Redmi',samsung:'Samsung',galaxy:'Galaxy',iphone:'iPhone',xiaomi:'Xiaomi',poco:'Poco',oppo:'OPPO',realme:'Realme',vivo:'Vivo',tecno:'Tecno',infinix:'Infinix',huawei:'Huawei',honor:'Honor',note:'Note',pro:'Pro',max:'Max',ultra:'Ultra',borofone:'Borofone'};
+  var typoVocab=null;
+  function typoBuildVocab(){
+    if(typoVocab) return typoVocab;
+    var set={};
+    TYPO_COMMON.forEach(function(w){set[w]=1;});
+    PRODUCTS.forEach(function(p){
+      normalize(p.name+' '+(p.sub||'')).split(/[^a-z0-9\u1000-\u109f]+/).forEach(function(w){
+        if(w.length>=3) set[w]=1;
+      });
+    });
+    typoVocab=Object.keys(set);
+    return typoVocab;
+  }
+  function typoLev(a,b){
+    var m=a.length,n=b.length,i,j;
+    if(Math.abs(m-n)>2) return 99;
+    var prev=[],cur=[];
+    for(j=0;j<=n;j++) prev[j]=j;
+    for(i=1;i<=m;i++){
+      cur[0]=i;
+      for(j=1;j<=n;j++){
+        var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+        cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+        if(i>1&&j>1&&a.charAt(i-1)===b.charAt(j-2)&&a.charAt(i-2)===b.charAt(j-1))
+          cur[j]=Math.min(cur[j],prev[j-2]+1);
+      }
+      var t=prev;prev=cur;cur=t;
+    }
+    return prev[n];
+  }
+  function typoCorrectToken(tok){
+    var t=normalize(tok).replace(/[-_]/g,'');
+    if(t.length<4||/^[0-9]+$/.test(t)) return null;
+    /* IC-like code: letters+digits mixed */
+    if(/[a-z]/.test(t)&&/[0-9]/.test(t)&&t.length>=6){
+      var bestIc=null,bestD=99;
+      TYPO_IC.forEach(function(code){
+        var d=typoLev(t,code.toLowerCase());
+        if(d<bestD){bestD=d;bestIc=code;}
+      });
+      if(bestIc&&bestD>0&&bestD<=2) return bestIc;
+      if(bestD===0) return null;
+    }
+    var vocab=typoBuildVocab();
+    if(vocab.indexOf(t)!==-1) return null;
+    var maxD=t.length<=5?1:2,best=null,bd=99;
+    for(var i=0;i<vocab.length;i++){
+      var w=vocab[i];
+      if(Math.abs(w.length-t.length)>maxD) continue;
+      if(w.charAt(0)!==t.charAt(0)&&typoLev(t,w)>1) continue;
+      var d=typoLev(t,w);
+      if(d<bd||(d===bd&&best&&w.length<best.length)){bd=d;best=w;}
+      if(bd===1&&best&&best.length===t.length) break;
+    }
+    if(best&&bd<=maxD) return TYPO_BRAND[best]||best;
+    return null;
+  }
+  function typoCorrectQuery(q){
+    var raw=String(q||'').trim(); if(raw.length<4) return null;
+    var changed=false;
+    var out=raw.split(/\s+/).map(function(tok){
+      var c=typoCorrectToken(tok);
+      if(c){changed=true;return c;}
+      var low=tok.toLowerCase();
+      return TYPO_BRAND[low]||tok;
+    }).join(' ');
+    return changed?out:null;
+  }
+  function typoKind(corrected){
+    var low=corrected.toLowerCase();
+    if(TYPO_IC.indexOf(corrected)!==-1) return 'ic';
+    if(/redmi|samsung|galaxy|iphone|xiaomi|poco|oppo|realme|vivo|tecno|infinix|huawei|honor/.test(low)) return 'model';
+    return 'product';
+  }
+  function typoOpen(corrected){
+    var kind=typoKind(corrected);
+    if(kind==='product'){
+      var term={'earphone':'နားကြပ်','earphones':'နားကြပ်','charger':'အားသွင်း','cable':'ကြိုး'}[corrected.toLowerCase()]||corrected;
+      applyCatalogSearch(term,{category:'all',sub:'all',price:'all'});
+      return;
+    }
+    var opener=document.getElementById('icfBtn');
+    if(opener) opener.click();
+    if(kind==='ic'){
+      var tab=document.querySelector('[data-icftab="ic"]'); if(tab) tab.click();
+      var icq=document.getElementById('icfIcQ');
+      if(icq){icq.value=corrected;icq.dispatchEvent(new Event('input',{bubbles:true}));}
+    }else{
+      var iq=document.getElementById('icfQ');
+      if(iq){iq.value=corrected;iq.dispatchEvent(new Event('input',{bubbles:true}));}
+    }
+  }
   function stripBudget(q){
     return String(q || '')
       .replace(/[\d\u1040-\u1049][\d\u1040-\u1049,.]*\s*(သိန်း|သောင်း|lakh)/g, ' ')
@@ -4060,7 +4191,9 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         : '<button type="button" data-empty-query="BW29">BW29 နားကြပ်</button>' +
           '<button type="button" data-empty-query="နားကြပ်">နားကြပ် အားလုံး</button>' +
           '<button type="button" data-empty-query="Type C ကြိုး">Type C ကြိုး</button>';
+      var typoFix = state.query ? typoCorrectQuery(stripBudget(state.query)) : null;
       grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1">' +
+        (typoFix ? '<div class="empty-typo">ဒါကို ဆိုလိုတာလား? <button type="button" data-typo-open="' + esc(typoFix) + '">' + esc(typoFix) + '</button></div>' : '') +
         '<b>ရှာတဲ့ပစ္စည်း မတွေ့ပါဘူး။</b><br />' +
         'Model နာမည်ကို အင်္ဂလိပ်လို ရိုက်ရှာကြည့်ပါ၊ ဒါမှမဟုတ် အောက်က တစ်ခုခုကို ရွေးကြည့်ပါ။' +
         '<div class="empty-suggest">' + suggestBtns +
@@ -4135,6 +4268,8 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
     if (!e.target.closest) return;
     var cmp = e.target.closest('[data-compare]');
     if (cmp){ toggleCompare(cmp.getAttribute('data-compare')); return; }
+    var tq = e.target.closest('[data-typo-open]');
+    if (tq){ typoOpen(tq.getAttribute('data-typo-open')); return; }
     var eq = e.target.closest('[data-empty-query]');
     if (eq){ applyCatalogSearch(eq.getAttribute('data-empty-query'), {category:'all', sub:'all', price:'all'}); return; }
     if (e.target.closest('[data-clear-filters]')){ clearFilters(); return; }
@@ -4171,8 +4306,14 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       .filter(function(x){ return x.score >= 24; })
       .sort(function(a,b){ return b.score - a.score; })
       .slice(0, 6);
-    if (!hits.length){ hideSuggest(); return; }
-    heroSuggest.innerHTML = hits.map(function(x){
+    var typoFix = typoCorrectQuery(q);
+    if (!hits.length && !typoFix){ hideSuggest(); return; }
+    heroSuggest.innerHTML = (typoFix
+      ? '<button type="button" class="sg-typo" data-typo-open="' + esc(typoFix) + '">' +
+        '<span class="sg-name">ဒါကို ဆိုလိုတာလား? <b>' + esc(typoFix) + '</b>' +
+        '<small>စာလုံးပေါင်း အမှန်နဲ့ ရှာရန် နှိပ်ပါ</small></span>' +
+        '<span class="sg-type">အမှန်</span></button>'
+      : '') + hits.map(function(x){
       return '<button type="button" data-suggest="' + esc(x.p.name) + '">' +
         '<span class="sg-name">' + esc(x.p.name) +
         '<small>' + esc(CAT_LABELS[x.p.cat] || x.p.cat) + '</small></span>' +
@@ -4181,6 +4322,8 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
     heroSuggest.hidden = false;
   });
   heroSuggest.addEventListener('click', function(e){
+    var tq = e.target.closest ? e.target.closest('[data-typo-open]') : null;
+    if (tq){ hideSuggest(); heroInput.value = tq.getAttribute('data-typo-open'); typoOpen(tq.getAttribute('data-typo-open')); return; }
     var btn = e.target.closest ? e.target.closest('[data-suggest]') : null;
     if (!btn) return;
     hideSuggest();
@@ -7461,6 +7604,10 @@ function initAi(){
       <a href="https://maps.app.goo.gl/a85dhWQGD5eDLs6X8?g_st=ac" target="_blank" rel="noopener">📍 ဆိုင်လိပ်စာ — မြေပုံကြည့်ရန်</a>
       <a href="#contact">🕗 ဆိုင်ဖွင့်ချိန် မနက် ၈:၀၀ – ညနေ ၆:၃၀</a>
       <a href="#icfinder" data-icf-open>🔧 Technician IC Finder</a>
+      <a href="#glass" data-a3-glass-open>🪟 Glass Finder — မှန်မကွဲ တူတဲ့ Model ရှာရန်</a>
+      <a href="#imei" data-a3-imei-open>📱 IMEI Model စစ်ရန်</a>
+      <a href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener">🏪 POS ဆိုင်ဖွင့်ရန် — ၇ ရက် အခမဲ့</a>
+      <a href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener">🌐 Website Builder</a>
       <a href="#reviews">⭐ ဖောက်သည်များ၏ သုံးသပ်ချက်များ</a>
       <a href="https://t.me/athreetech" target="_blank" rel="noopener">🚚 အိမ်အရောက် ငွေချေ (COD) — Telegram ဖြင့် မှာရန်</a>
       <a href="#orders">Orders — အော်ဒါ မှတ်တမ်း</a>
