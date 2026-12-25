@@ -1707,6 +1707,7 @@
   .a3-choice small{font-size:14px;line-height:1.55;color:#c7d7ec}
   .a3-choice.ic{border-color:rgba(212,175,55,.8);background:rgba(212,175,55,.14)}
   .a3-choice.pos{border-color:rgba(74,222,128,.65)}
+  .a3-choice-wrap{display:flex;flex-direction:column;gap:8px}.a3-choice-wrap .a3-choice{flex:1}.a3-icf-dl{display:block;text-align:center;padding:10px 8px;border-radius:14px;background:#d4af37;color:#0b1e3a;font-weight:900;font-size:15px;text-decoration:none;line-height:1.4}.a3-icf-dl:active,.a3-icf-dl:hover{background:#e8c65a}
   @media(max-width:380px){.a3-choice{min-height:96px;padding:13px}.a3-choice b{font-size:18px}}
   .hero-suggest .sg-group{padding:10px 16px 4px;font-size:13px;font-weight:800;color:#5b718c}
   .hero-suggest .sg-type{flex:none;font-size:12.5px;font-weight:800;color:#0369a1;background:#e0f2fe;border-radius:999px;padding:4px 10px}
@@ -2048,7 +2049,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         </div>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
-        <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၄ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a>
+        <div class="a3-choice-wrap"><a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-choice-ic">🔍</span><b>IC Finder</b><small>Model ၁,၂၂၄ ခု · အခမဲ့ ၅၀ ကြိမ်</small></a><a class="a3-icf-dl" data-a3-dl="icfinder" href="https://drive.usercontent.google.com/download?id=1zSjncs1azE-bOVcj0ipjyWARZ3I1cCls&amp;export=download&amp;confirm=t">⬇️ IC Finder App Download</a></div>
         <a class="a3-choice" href="#glass" data-a3-glass-open><span class="a3-choice-ic">🪟</span><b>Glass Finder</b><small>မှန်မကွဲ တူတဲ့ Model ရှာရန်</small></a>
         <a class="a3-choice pos" href="https://a3-pos-ecommerce.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🏪</span><b>POS ဆိုင်ဖွင့်ရန်</b><small>၇ ရက် အခမဲ့ စမ်းသုံးရန်</small></a>
         <a class="a3-choice" href="https://a3-website-app-builder.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-choice-ic">🌐</span><b>Website Builder</b><small>ကိုယ့်ဆိုင် Website / App ဆောက်ရန်</small></a>
