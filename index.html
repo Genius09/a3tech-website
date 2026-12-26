@@ -2032,6 +2032,16 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
 #catalog .filter-chips::-webkit-scrollbar{display:none}
 #catalog .filter-chips>*{flex:none!important}
 </style>
+<style id="a3-bottom-gap-fix-20261226">
+/* Owner 2026-12-26: no wasted gap between Call/Account bar and bottom nav.
+   Bar sits flush above nav (nav=60px); centre channel leaves room for Search FAB. */
+.a3-sticky-cta{bottom:calc(60px + env(safe-area-inset-bottom,0px))!important;padding:8px 10px!important;gap:64px!important;background:#fff!important;border-top:1px solid #d7e0ee!important;pointer-events:none!important}
+.a3-sticky-cta a,.a3-sticky-cta button{min-height:48px!important;pointer-events:auto!important}
+.bottom-nav{z-index:950!important}
+body{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
+.home-simple{padding-bottom:148px!important}
+.home-simple #a3LangSlot{margin-bottom:10px!important}
+</style>
 </head>
 <body>
 
