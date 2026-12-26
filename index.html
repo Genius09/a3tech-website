@@ -4918,75 +4918,50 @@ function verifyActivation(code,devBytes){
 
 
 // ---- encrypted IC data (decrypted in memory only after activation) ----
-var _k=null,_n='',_h='',_d=null;
+var _d=null, IC_META=null;
+var IC_API='https://a3-ic-api.a3techmm.workers.dev';
 var icDataState='idle', icDataWaiters=[];
 function loadIcData(cb){
   if (_d){ if(cb)cb(true); return; }
   if (cb) icDataWaiters.push(cb);
   if (icDataState==='loading') return;
   icDataState='loading';
-  /* Resolve against the page directory so the data file is found even
-     when the site is opened without a trailing slash or from a
-     sub-path / in-app browser. Retry a few times with a fresh URL:
-     a single slow or interrupted download on mobile data must not
-     leave IC Finder showing a no-connection error. */
-  var base=window.location.pathname.replace(/[^/]*$/,'');
   var attempt=0;
-  function finish(ok){
-    icDataState=ok?'ready':'idle';
-    var w=icDataWaiters;icDataWaiters=[];
-    w.forEach(function(f){f(ok);});
-  }
+  function finish(ok){ icDataState=ok?'ready':'idle'; var w=icDataWaiters; icDataWaiters=[]; w.forEach(function(f){f(ok);}); }
   function tryLoad(){
     attempt++;
-    var sc=document.createElement('script');
-    sc.async=true;
-    var done=false;
-    var timer=setTimeout(function(){ fail(); },20000);
-    function cleanup(){
-      clearTimeout(timer);
-      if(sc.parentNode) sc.parentNode.removeChild(sc);
-    }
-    function fail(){
-      if(done) return; done=true; cleanup();
-      if(attempt<3){ setTimeout(tryLoad,600*attempt); }
-      else finish(false);
-    }
-    sc.onload=function(){
-      if(done) return;
-      var b=window.A3_IC_BLOB||{};
-      if(!b.d){ fail(); return; }
-      done=true; cleanup();
-      _k=b.k;_n=b.n;_h=b.h;_d=b.d;
-      finish(true);
-    };
-    sc.onerror=fail;
-    sc.src=base+'assets/ic-data.js?v=20261227new7';
-    (document.head||document.documentElement).appendChild(sc);
+    fetch(IC_API+'/api/meta').then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){ if(!d||!d.ok) throw 0; IC_META=d; _d=true; finish(true); })
+    .catch(function(){ if(attempt<3) setTimeout(tryLoad,600*attempt); else finish(false); });
   }
   tryLoad();
 }
-function concatBytes(parts){
-  var len=0,i;
-  for(i=0;i<parts.length;i++) len+=parts[i].length;
-  var out=new Uint8Array(len),off=0;
-  for(i=0;i<parts.length;i++){out.set(parts[i],off);off+=parts[i].length;}
-  return out;
-}
 function decryptData(){
-  var keyParts=_k.map(function(p){return b64Bytes(p);});
-  var key=concatBytes(keyParts);
-  for(var i=0;i<key.length;i++) key[i]^=(0x5A+(i%7))&0xFF;
-  var nonce=b64Bytes(_n);
-  var cipher=b64Bytes(_d.join(''));
-  var plain=new Uint8Array(cipher.length);
-  for(var off=0,counter=0;off<cipher.length;off+=32,counter++){
-    var ctr=new Uint8Array([(counter>>>24)&0xFF,(counter>>>16)&0xFF,(counter>>>8)&0xFF,counter&0xFF]);
-    var stream=sha256(concatBytes([key,nonce,ctr]));
-    for(var j=0;j<32&&off+j<cipher.length;j++) plain[off+j]=cipher[off+j]^stream[j];
-  }
-  if(bytesHex(sha256(plain))!==_h) throw new Error('data');
-  return JSON.parse(utf8Text(plain));
+  // Data no longer ships with the page: only field names + counts come
+  // from the server; rows are fetched per search (icApiSearch below).
+  return {f:(IC_META&&IC_META.f)||[], m:[], i:[]};
+}
+var icApiCache={}, icApiPending={};
+function icApiApply(d){
+  if(!d||!d.ok) return false;
+  F=d.f||F;
+  M=(d.models||[]).map(function(x){return x.row;});
+  if(d.ics&&d.ics.length) I=d.ics;
+  else if(!I) I=[];
+  buildAllIcs(); buildGlass();
+  return true;
+}
+function icApiSearch(kind,q,extra,rerender){
+  var key=kind+'|'+q+'|'+(extra||'');
+  if(icApiCache[key]) return true;
+  if(icApiPending[key]) return false;
+  icApiPending[key]=1;
+  var url=IC_API+(kind==='glass'?'/api/glass?q=':kind==='ic'?'/api/ic?q=':'/api/search?q=')+encodeURIComponent(q)+(extra||'')+'&limit=120';
+  fetch(url).then(function(r){return r.json();}).then(function(d){
+    delete icApiPending[key];
+    if(icApiApply(d)){ icApiCache[key]=1; rerender(); }
+  }).catch(function(){ delete icApiPending[key]; });
+  return false;
 }
 // ---- IC price list (paid only, server-fetched) ----
 // Prices are NOT embedded in this page. After a paid activation code is
@@ -5926,10 +5901,11 @@ function icfCopy(text,btn){
 }
 function renderBrandChips(){
   var counts={};
-  M.forEach(function(r){counts[r[0]]=(counts[r[0]]||0)+1;});
+  if(IC_META&&IC_META.brands){counts=IC_META.brands;}
+  else M.forEach(function(r){counts[r[0]]=(counts[r[0]]||0)+1;});
   var brands=Object.keys(counts).sort();
   $('icfBrandChips').innerHTML=
-    '<button type="button" data-icf-brand="" aria-pressed="'+(icfBrandSel==='')+'">Brand အားလုံး<span class="chip-count">'+M.length+'</span></button>'+
+    '<button type="button" data-icf-brand="" aria-pressed="'+(icfBrandSel==='')+'">Brand အားလုံး<span class="chip-count">'+((IC_META&&IC_META.models)||M.length)+'</span></button>'+
     brands.map(function(b){
       return '<button type="button" data-icf-brand="'+esc(b)+'" aria-pressed="'+(icfBrandSel===b)+'">'+
         esc(b)+'<span class="chip-count">'+counts[b]+'</span></button>';
@@ -6288,6 +6264,11 @@ function renderGlassPane(){
     $('icfGlassMore').hidden=true;
     return;
   }
+  if(!icApiSearch('glass',q,'',renderGlassPane)){
+    $('icfGlassCount').textContent='ရှာနေပါတယ်…';
+    $('icfGlassMore').hidden=true;
+    return;
+  }
   var match=icfGlassMatch(q);
   $('icfGlassMore').hidden=true;
   if(match.type==='none'||match.type==='empty'){
@@ -6328,10 +6309,11 @@ function renderCatChips(){
 }
 function renderGroupChips(){
   var counts={};
-  I.forEach(function(r){counts[r[0]]=(counts[r[0]]||0)+1;});
+  if(IC_META&&IC_META.groups){counts=IC_META.groups;}
+  else I.forEach(function(r){counts[r[0]]=(counts[r[0]]||0)+1;});
   var groups=Object.keys(counts).sort();
   $('icfGroupChips').innerHTML=
-    '<button type="button" data-icf-group="" aria-pressed="'+(icfGroupSel==='')+'">Group အားလုံး<span class="chip-count">'+I.length+'</span></button>'+
+    '<button type="button" data-icf-group="" aria-pressed="'+(icfGroupSel==='')+'">Group အားလုံး<span class="chip-count">'+((IC_META&&IC_META.ics)||I.length)+'</span></button>'+
     groups.map(function(g){
       return '<button type="button" data-icf-group="'+esc(g)+'" aria-pressed="'+(icfGroupSel===g)+'">Group '+
         esc(g)+'<span class="chip-count">'+counts[g]+'</span></button>';
@@ -6348,7 +6330,7 @@ function renderRecents(){
   bindModelCards(box);
 }
 function initData(D){
-  F=D.f;M=D.m;I=D.i;
+  F=D.f; if(D.m&&D.m.length)M=D.m; else if(!M)M=[]; if(D.i&&D.i.length)I=D.i; else if(!I)I=[];
   buildAllIcs();buildGlass();
   renderBrandChips();renderGroupChips();renderCatChips();renderRecents();
   renderModels();renderIcs();initCalc();initAi();
@@ -6420,9 +6402,17 @@ function renderModels(){
     return;
   }
   var field=$('icfField').value;
-  var all=icfSearchModels($('icfQ').value.trim(),icfBrandSel,field===''?'':+field,icfFavOnly);
+  var _q=$('icfQ').value.trim();
+  if((_q.length>=2||icfBrandSel)&&!icfFavOnly){
+    var _extra=(icfBrandSel?'&brand='+encodeURIComponent(icfBrandSel):'')+(field!==''?'&field='+field:'');
+    if(!icApiSearch('model',_q||icfBrandSel,_extra,renderModels)){
+      $('icfCount').textContent='ရှာနေပါတယ်…';
+      return;
+    }
+  }
+  var all=icfSearchModels(_q,icfBrandSel,field===''?'':+field,icfFavOnly);
   var out=all.slice(0,icfShown);
-  $('icfCount').textContent='Model '+M.length+' မျိုးထဲက '+all.length+' မျိုး တွေ့ပါတယ်'+
+  $('icfCount').textContent='Model '+((IC_META&&IC_META.models)||M.length)+' မျိုးထဲက '+all.length+' မျိုး တွေ့ပါတယ်'+
     (all.length>out.length?' · အခု '+out.length+' မျိုး ပြထားပါတယ်':'')+
     (icfFavOnly?' · ★ အကြိုက်ဆုံးသာ':'');
   $('icfList').innerHTML=out.map(function(i){
@@ -6834,7 +6824,7 @@ function renderGlassList(){
   });
 }
 function renderIcs(){
-  if(!I||!ALL_ICS.length) return;
+  if(!I) return;
   if(icfCatSel==='Tempered Glass'){renderGlassList();return;}
   if(!activated&&!$('icfIcQ').value.trim()&&!icfGroupSel&&!icfCatSel){
     $('icfIcCount').textContent='အခမဲ့ ကျန် '+mmNum(freeRemaining())+' ကြိမ် — IC နံပါတ် ဒါမှမဟုတ် အမျိုးအစား (wifi, network, ovp, မှန်မကွဲ) ရိုက်ရှာပါ။ အမျိုးအစား ရွေးပြီးလည်း ရှာနိုင်ပါတယ်။';
@@ -6842,7 +6832,16 @@ function renderIcs(){
     $('icfIcMore').hidden=true;
     return;
   }
-  var all=icfSearchIcs($('icfIcQ').value.trim(),icfGroupSel,icfCatSel);
+  var _iq=$('icfIcQ').value.trim();
+  if(_iq.length>=2||icfGroupSel||icfCatSel){
+    var _kind=(icfGroupSel||icfCatSel==='Memory IC')?'ic':'model';
+    var _extra2=icfGroupSel?'&group='+encodeURIComponent(icfGroupSel):'';
+    if(!icApiSearch(_kind,_iq||icfGroupSel||icfCatSel,_extra2,renderIcs)){
+      $('icfIcCount').textContent='ရှာနေပါတယ်…';
+      return;
+    }
+  }
+  var all=icfSearchIcs(_iq,icfGroupSel,icfCatSel);
   var out=all.slice(0,icfIcShown);
   $('icfIcCount').textContent='IC '+ALL_ICS.length+' လုံးထဲက '+all.length+' လုံး တွေ့ပါတယ်'+
     (icfCatSel?' · '+icfCatLabel(icfCatSel):'')+
