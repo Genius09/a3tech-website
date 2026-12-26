@@ -1,6 +1,6 @@
 /* AAA TECH service worker — app-shell cache only.
    Prices, update feed and APIs are network-only: never cached. */
-var CACHE='a3-shell-v97';
+var CACHE='a3-shell-v98';
 var SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.svg','./icon-512.svg','./apple-touch-icon.svg','./assets/ads.json','./privacy-policy.html'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(SHELL);}).then(function(){return self.skipWaiting();}));
