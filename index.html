@@ -2029,7 +2029,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav class="nav-links" id="navLinks">
-      <a href="#catalog">ပစ္စည်းကြည့်ရန်</a>
+      <a href="#pos-shop">🛒 ပစ္စည်းဝယ်ရန်</a>
       <a href="#digital-license">🔑 Digital License</a>
       <a href="#icfinder" data-icf-open>Technician IC Finder</a>
       <a href="#contact">ℹ️ About</a>
@@ -2447,6 +2447,171 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       </div>
     </div>
   </section>
+
+  <!-- POS LIVE SHOP: products come live from A3 POS (online_visible only).
+       Sales only: name/model/photo/price/availability. No cost, no exact stock. -->
+  <section id="pos-shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">A3 Online Shop</span>
+        <h2>🛒 ဆိုင်မှာ အခုဝယ်လို့ရတဲ့ ပစ္စည်းများ</h2>
+        <p>ဆိုင်စာရင်းထဲက ပစ္စည်းနဲ့ ဈေးနှုန်းကို တိုက်ရိုက်ပြထားပါတယ်။ ဒီကပဲ မှာလို့ရပါတယ် — အိမ်အရောက် ငွေချေ (COD) ရပါတယ်။</p>
+      </div>
+      <div class="pos-tools">
+        <input id="posSearch" type="search" placeholder="ပစ္စည်း / Model ရှာရန် — ဥပမာ cable, Redmi" aria-label="ပစ္စည်း ရှာရန်" autocomplete="off" />
+        <button class="btn btn-primary" type="button" id="posCartBtn">🧺 ခြင်းတောင်း (<span id="posCartCount">0</span>)</button>
+      </div>
+      <p class="catalog-count" id="posCount" aria-live="polite">ပစ္စည်းစာရင်း ဖွင့်နေပါတယ်…</p>
+      <div class="product-grid" id="posGrid"></div>
+      <div class="empty-state" id="posEmpty" hidden>
+        <p id="posEmptyText">ပစ္စည်း မတွေ့ပါ။</p>
+        <p>မှာယူရန် — 📞 <a href="tel:+959669292623">09669292623</a> · <a href="https://t.me/athreetech" target="_blank" rel="noopener">Telegram @athreetech</a></p>
+      </div>
+    </div>
+    <dialog id="posCheckout" class="pos-dialog" aria-label="Order တင်ရန်">
+      <form id="posOrderForm" method="dialog">
+        <h3>🧾 Order တင်ရန်</h3>
+        <div id="posCartLines"></div>
+        <p class="pos-total">စုစုပေါင်း — <b id="posTotal">0 Ks</b> <small id="posDeliveryNote"></small></p>
+        <label>အမည် *<input id="posName" required autocomplete="name" /></label>
+        <label>ဖုန်းနံပါတ် *<input id="posPhone" required inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" /></label>
+        <label>လိပ်စာ / မြို့နယ်<input id="posAddress" autocomplete="street-address" /></label>
+        <fieldset class="pos-pay">
+          <legend>ငွေချေနည်း</legend>
+          <label><input type="radio" name="posPay" value="cod" checked /> အိမ်အရောက် ငွေချေ (COD)</label>
+          <label><input type="radio" name="posPay" value="kbzpay" /> KBZPay</label>
+          <label><input type="radio" name="posPay" value="aya" /> AYA Pay</label>
+          <p id="posPayInfo" class="pos-note"></p>
+        </fieldset>
+        <label>Transaction ID (ငွေလွှဲပြီးရင်)<input id="posTxn" /></label>
+        <label>ငွေလွှဲပြေစာပုံ (ရှိရင်)<input id="posSlip" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+        <p class="pos-note" id="posOrderMsg" aria-live="polite"></p>
+        <div class="pos-actions">
+          <button class="btn btn-soft" type="button" id="posClose">ပိတ်ရန်</button>
+          <button class="btn btn-primary" type="submit" id="posSubmit">✅ Order တင်မယ်</button>
+        </div>
+      </form>
+    </dialog>
+  </section>
+  <style>
+  .pos-tools{display:flex;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+  .pos-tools input{flex:1;min-width:200px;min-height:54px;border:1.5px solid var(--line);border-radius:14px;background:var(--surface);padding:12px 16px;font-size:16px}
+  .pos-price{font-size:20px;font-weight:800;color:var(--brand)}
+  .pos-dialog{border:none;border-radius:18px;padding:22px;max-width:min(480px,94vw);width:100%;max-height:92vh;overflow:auto}
+  .pos-dialog::backdrop{background:rgba(3,10,35,.55)}
+  .pos-dialog label{display:grid;gap:5px;margin:10px 0;font-weight:700;font-size:14.5px}
+  .pos-dialog input[type=text],.pos-dialog label input:not([type=radio]):not([type=file]){min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 13px;font-size:16px;width:100%}
+  .pos-pay{border:1.5px solid var(--line);border-radius:12px;margin:12px 0}
+  .pos-pay label{display:flex;gap:9px;align-items:center;font-weight:600}
+  .pos-note{color:var(--muted);font-size:14px;line-height:1.7}
+  .pos-total{font-size:17px}
+  .pos-actions{display:flex;gap:10px;margin-top:14px}
+  .pos-actions .btn{flex:1;justify-content:center;min-height:52px}
+  .pos-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .pos-qty button{min-width:38px;min-height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:17px;cursor:pointer}
+  </style>
+  <script>
+  (function(){
+    var POS='https://a3-pos-ecommerce.a3techmm.workers.dev';
+    var grid=document.getElementById('posGrid'),count=document.getElementById('posCount'),
+        empty=document.getElementById('posEmpty'),emptyText=document.getElementById('posEmptyText'),
+        search=document.getElementById('posSearch'),cartBtn=document.getElementById('posCartBtn'),
+        cartCount=document.getElementById('posCartCount'),dlg=document.getElementById('posCheckout');
+    if(!grid)return;
+    var products=[],shop=null,cart={},idemKey='';
+    function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+    function ks(n){return Number(n||0).toLocaleString('en-US')+' Ks'}
+    function cartItems(){return Object.keys(cart).map(function(id){return{product_id:Number(id),qty:cart[id]}}).filter(function(x){return x.qty>0})}
+    function cartTotal(){return cartItems().reduce(function(s,it){var p=products.find(function(x){return x.id===it.product_id});return s+(p?p.price*it.qty:0)},0)}
+    function syncCart(){cartCount.textContent=cartItems().reduce(function(s,x){return s+x.qty},0)}
+    function render(){
+      var q=(search.value||'').trim().toLowerCase();
+      var list=products.filter(function(p){return !q||(p.name+' '+(p.model||'')+' '+(p.category||'')).toLowerCase().indexOf(q)>-1});
+      count.textContent='ပစ္စည်း '+list.length+' မျိုး'+(q?' တွေ့ပါတယ်':' ရှိပါတယ်');
+      empty.hidden=list.length>0;
+      if(!list.length)emptyText.textContent=products.length?'ရှာတဲ့ ပစ္စည်း မတွေ့ပါ။ တခြားနာမည်နဲ့ စမ်းကြည့်ပါ။':'အခု Online မှာ ပြထားတဲ့ ပစ္စည်း မရှိသေးပါ။';
+      grid.innerHTML=list.map(function(p){
+        var out=p.availability==='out';
+        var pill=out?'<span class="stock-pill out">ကုန်နေပါတယ်</span>':(p.availability==='low'?'<span class="stock-pill unknown">နည်းနည်းပဲ ကျန်ပါတယ်</span>':'<span class="stock-pill">ရှိပါတယ်</span>');
+        var media=p.photo_url?'<img src="'+esc(POS+p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" />':'<div class="product-placeholder">'+esc((p.model||p.name||'A3').slice(0,18))+'</div>';
+        return '<article class="product-card"><div class="product-media">'+media+'</div><div class="product-body">'
+          +(p.category?'<span class="product-cat">'+esc(p.category)+'</span>':'')
+          +'<h3 class="product-name">'+esc(p.name)+'</h3>'
+          +(p.model?'<p class="product-sub">Model — '+esc(p.model)+'</p>':'')
+          +pill+'<div class="pos-price">'+ks(p.price)+'</div>'
+          +'<div class="product-actions"><button class="btn '+(out?'btn-soft':'btn-primary')+'" type="button" data-pos-add="'+p.id+'" '+(out?'disabled':'')+'>'+(out?'ကုန်နေပါတယ်':'🧺 ခြင်းထဲ ထည့်ရန်')+'</button></div>'
+          +'</div></article>';
+      }).join('');
+      grid.querySelectorAll('[data-pos-add]').forEach(function(b){b.addEventListener('click',function(){
+        var id=b.getAttribute('data-pos-add');cart[id]=(cart[id]||0)+1;syncCart();
+        b.textContent='✅ ထည့်ပြီးပါပြီ ('+cart[id]+')';
+      })});
+    }
+    function renderCart(){
+      var lines=document.getElementById('posCartLines'),items=cartItems();
+      lines.innerHTML=items.length?items.map(function(it){
+        var p=products.find(function(x){return x.id===it.product_id});
+        return '<div class="pos-line"><span>'+esc(p?p.name:'')+'<br><small>'+ks(p?p.price:0)+'</small></span>'
+          +'<span class="pos-qty"><button type="button" data-dec="'+it.product_id+'">−</button> <b>'+it.qty+'</b> <button type="button" data-inc="'+it.product_id+'">+</button></span>'
+          +'<b>'+ks(p?p.price*it.qty:0)+'</b></div>';
+      }).join(''):'<p class="pos-note">ခြင်းတောင်း ဗလာဖြစ်နေပါတယ်။ ပစ္စည်း အရင် ရွေးပါ။</p>';
+      var fee=shop&&shop.delivery_fee?shop.delivery_fee:0;
+      document.getElementById('posTotal').textContent=ks(cartTotal()+fee);
+      document.getElementById('posDeliveryNote').textContent=fee?('(ပို့ခ '+ks(fee)+' အပါအဝင်)'):'';
+      lines.querySelectorAll('[data-inc]').forEach(function(b){b.onclick=function(){cart[b.getAttribute('data-inc')]++;syncCart();renderCart()}});
+      lines.querySelectorAll('[data-dec]').forEach(function(b){b.onclick=function(){var id=b.getAttribute('data-dec');cart[id]--;if(cart[id]<=0)delete cart[id];syncCart();renderCart()}});
+      updatePayInfo();
+    }
+    function updatePayInfo(){
+      var pay=(document.querySelector('input[name=posPay]:checked')||{}).value||'cod';
+      var info=document.getElementById('posPayInfo');
+      if(pay==='kbzpay')info.textContent=shop&&shop.kbzpay_number?('KBZPay — '+shop.kbzpay_number+(shop.kbzpay_name?' ('+shop.kbzpay_name+')':'')):'KBZPay နံပါတ်ကို ဆိုင်ဖုန်း 09669292623 ကို မေးပေးပါ။';
+      else if(pay==='aya')info.textContent=shop&&shop.aya_number?('AYA Pay — '+shop.aya_number+(shop.aya_name?' ('+shop.aya_name+')':'')):'AYA Pay နံပါတ်ကို ဆိုင်ဖုန်း 09669292623 ကို မေးပေးပါ။';
+      else info.textContent='ပစ္စည်းရောက်မှ ငွေချေရပါမယ်။';
+    }
+    document.querySelectorAll('input[name=posPay]').forEach(function(r){r.addEventListener('change',updatePayInfo)});
+    cartBtn.addEventListener('click',function(){renderCart();if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')});
+    document.getElementById('posClose').addEventListener('click',function(){dlg.close()});
+    search.addEventListener('input',render);
+    document.getElementById('posOrderForm').addEventListener('submit',function(ev){
+      ev.preventDefault();
+      var items=cartItems(),msg=document.getElementById('posOrderMsg'),btn=document.getElementById('posSubmit');
+      if(!items.length){msg.textContent='ပစ္စည်း အရင် ရွေးပါ။';return}
+      if(!idemKey)idemKey='web-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
+      var data={shop_slug:'a3tech',idempotency_key:idemKey,
+        customer_name:document.getElementById('posName').value.trim(),
+        phone:document.getElementById('posPhone').value.trim(),
+        address:document.getElementById('posAddress').value.trim(),
+        payment_method:(document.querySelector('input[name=posPay]:checked')||{}).value||'cod',
+        txn_id:document.getElementById('posTxn').value.trim(),items:items};
+      var slip=document.getElementById('posSlip').files[0];
+      btn.disabled=true;msg.textContent='Order တင်နေပါတယ်…';
+      var req;
+      if(slip){var fd=new FormData();fd.append('data',JSON.stringify(data));fd.append('slip',slip);
+        req=fetch(POS+'/api/orders',{method:'POST',body:fd});}
+      else req=fetch(POS+'/api/orders',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+      req.then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+      .then(function(x){
+        btn.disabled=false;
+        if(!x.ok){msg.textContent='⚠️ '+((x.d&&x.d.error)||'Order မရပါ။ ဆိုင်ကို ဖုန်းဆက်ပေးပါ 09669292623');return}
+        msg.innerHTML='✅ <b>Order ရပါပြီ!</b> Order နံပါတ် — <b>'+esc(x.d.order_no)+'</b><br>စုစုပေါင်း '+ks(x.d.total)+' · ဆိုင်က ဖုန်းဆက် အတည်ပြုပေးပါမယ်။';
+        cart={};idemKey='';syncCart();load();
+      }).catch(function(){btn.disabled=false;msg.textContent='⚠️ အင်တာနက် ပြဿနာကြောင့် Order မရပါ။ ဖုန်း 09669292623 / Telegram @athreetech ကနေ မှာပေးပါ။'});
+    });
+    function load(){
+      Promise.all([
+        fetch(POS+'/api/shop?shop=a3tech').then(function(r){return r.json()}),
+        fetch(POS+'/api/products/public?shop=a3tech').then(function(r){return r.json()})
+      ]).then(function(res){
+        shop=res[0].shop;products=res[1].products||[];render();
+      }).catch(function(){
+        count.textContent='';empty.hidden=false;
+        emptyText.textContent='ပစ္စည်းစာရင်း ဖွင့်လို့ မရသေးပါ။ ခဏနေမှ ပြန်စမ်းကြည့်ပါ။';
+      });
+    }
+    load();
+  })();
+  </script>
 
   <!-- CATALOG -->
   <section id="catalog">
