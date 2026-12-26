@@ -2068,6 +2068,20 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
         <a href="#inquiry">🔧 ပြင်ရန်</a>
         <a href="#faq">🛡️ အာမခံ / FAQ</a>
       </nav>
+
+<section class="a3-shop" id="a3ShopStyle" aria-label="ပစ္စည်းအမျိုးအစားများ">
+  <span class="pill">Shop by Category</span><h2>အမျိုးအစားများ</h2>
+  <div class="a3-cat-grid" id="a3CatGrid"></div>
+  <span class="pill">Shop by Brands</span><h2>Brand များ</h2>
+  <div class="a3-brand-grid" id="a3BrandGrid"></div>
+  <span class="pill">Trending</span><h2>လူကြိုက်များသော ပစ္စည်းများ</h2>
+  <div class="a3-trend-grid" id="a3TrendGrid"><p>ပစ္စည်းစာရင်း ဖွင့်နေပါတယ်…</p></div>
+  <div class="a3-trust">
+    <div><b>COD</b><small>ပစ္စည်းရောက်မှ ငွေချေ</small></div>
+    <div><b>အာမခံ</b><small>ဆိုင်အာမခံ ပါဝင်သည်</small></div>
+    <div><b>ဆိုင်ချိန်</b><small>မနက် 8:00 – ညနေ 6:30</small></div>
+  </div>
+</section>
       <div class="home-shop"><h2>🏪 ကျွန်တော်တို့ဆိုင် အစစ်</h2><div class="shop-photos" aria-label="A3 ဆိုင်ပုံများ">
 <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopFront" alt="A3 ဆိုင်ရှေ့မြင်ကွင်း" loading="lazy" decoding="async" width="900" height="1200"><figcaption>ဆိုင်ရှေ့</figcaption></figure>
 <figure><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" data-static-img="shopRepair" alt="A3 ဖုန်းပြင်ဆင်ရေးနေရာ" loading="lazy" decoding="async" width="1200" height="900"><figcaption>ပြင်ဆင်ရေးနေရာ</figcaption></figure>
@@ -10797,6 +10811,124 @@ main,.home-simple,.home-simple .wrap{min-width:0;max-width:100%}
 function load(){if(st!=='idle')return;st='loading';var sc=document.createElement('script');sc.src='assets/digi-images.js?v=20261223';sc.async=true;sc.onload=function(){st='ready';apply();};sc.onerror=function(){st='idle';};document.head.appendChild(sc);}
 var imgs=document.querySelectorAll('img[data-digi-img]');
 if(imgs.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}},{rootMargin:'600px 0px'});imgs.forEach(function(im){io.observe(im);});}else if(imgs.length){load();}})();
+</script>
+
+<style id="a3-shopstyle-20261226">
+/* Owner approved 2026-12-26 shop-style: Navy+White+Red (A3 logo), no gold */
+.home-simple{background:linear-gradient(180deg,#071a38 0,#071a38 430px,#eef2f8 430px,#eef2f8 100%)!important;align-items:flex-start!important;padding-top:18px!important}
+.home-simple .hs-logo{width:64px;height:64px;border-radius:16px;margin:0!important}
+.home-simple .wrap{text-align:left!important}
+.a3-shop-head{display:flex;align-items:center;gap:12px;order:0}
+.a3-shop-head h1{white-space:nowrap;font-size:clamp(19px,5.4vw,34px)!important;margin:0!important;color:#fff}
+.a3-shop-head .hs-shop{color:#c7d5ea!important;margin:2px 0 0!important;font-size:13px!important}
+.a3-shop-phone{margin-left:auto;background:#c8102e;color:#fff;font-weight:900;padding:10px 14px;border-radius:999px;text-decoration:none;white-space:nowrap;font-size:15px}
+.home-simple .hero-search-wrap{order:1;max-width:none!important;margin:14px 0 12px!important}
+.home-simple .hero-search button{background:#071a38!important;color:#fff}
+.home-simple .a3-choice-title{display:none!important}
+.home-simple .a3-choice-grid{order:2;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.home-simple .a3-choice{min-height:62px!important;border-radius:14px!important;padding:10px 6px!important;background:#fff!important;color:#071a38!important;border:1.5px solid #d7e0ee!important;box-shadow:0 2px 8px rgba(7,26,56,.08)}
+.home-simple .a3-choice b{font-size:14.5px!important;line-height:1.35}
+.home-simple .a3-choice-ic{display:none!important}
+.home-simple .a3-choice-grid>*:nth-child(odd) .a3-choice,.home-simple .a3-choice-grid>a:nth-child(odd){background:#0b2a57!important;color:#fff!important}
+.home-simple .a3-icf-dl{display:block;margin-top:6px;background:#c8102e!important;color:#fff!important;font-weight:800;font-size:12px;padding:9px 4px;border-radius:10px;text-decoration:none;text-align:center}
+.home-simple .hs-quick{order:3;max-width:none!important}
+.home-simple .hs-quick a{background:#fff!important;color:#071a38!important;border:1.5px solid #d7e0ee!important}
+.a3-shop{order:4;width:100%;color:#071a38;text-align:left}
+.a3-shop .pill{display:inline-block;background:#c8102e;color:#fff;font-weight:900;padding:7px 18px;border-radius:0 999px 999px 0;font-size:14px;margin:18px 0 4px}
+.a3-shop h2{text-align:center;font-size:24px;margin:6px 0 14px;color:#071a38}
+.a3-cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a3-cat{background:#fff;border:1.5px solid #d7e0ee;border-radius:16px;padding:10px 6px;cursor:pointer;font:inherit;font-weight:900;color:#071a38;font-size:15px;min-height:118px}
+.a3-cat img{width:100%;height:72px;object-fit:contain;display:block;margin-bottom:6px}
+.a3-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.a3-brand{background:#fff;border:1.5px solid #d7e0ee;border-radius:14px;padding:16px 4px;cursor:pointer;font:inherit;font-weight:900;color:#071a38;font-size:16px;min-height:54px}
+.a3-brand.red{color:#c8102e}
+.a3-trend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.a3-trend{background:#fff;border:1.5px solid #d7e0ee;border-radius:18px;padding:12px}
+.a3-trend img{width:100%;height:130px;object-fit:contain;display:block}
+.a3-trend h3{font-size:16px;margin:8px 0 6px;color:#071a38;line-height:1.4}
+.a3-trend .pr{color:#c8102e;font-weight:900;font-size:17px}
+.a3-trend button{float:right;background:#071a38;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
+.a3-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.a3-trust div{background:#fff;border:1.5px solid #d7e0ee;border-radius:16px;padding:14px 6px;text-align:center}
+.a3-trust b{display:block;font-size:17px}.a3-trust small{color:#5b6b82;font-size:12.5px;line-height:1.5}
+.home-simple .hs-more{order:5;background:#071a38!important;color:#fff!important}
+.home-simple .hs-phone{order:6;color:#071a38!important}
+.home-simple .hs-phone small{color:#5b6b82!important}
+.home-simple #a3LangSlot{order:7}
+.home-simple .a3ad{order:8!important}
+.a3-sticky-cta{bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important;background:transparent!important;border:0!important}
+.a3-sticky-cta .cta-call{background:#071a38!important}
+.a3-sticky-cta .cta-tg{background:#c8102e!important}
+.bottom-nav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:66;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));background:#fff!important;border-top:1.5px solid #d7e0ee!important}
+.bottom-nav a{color:#071a38!important;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:800;text-decoration:none;min-height:48px;justify-content:center}
+.bottom-nav a.active{background:#eef2f8!important;color:#c8102e!important}
+.bottom-nav .bn-search{background:#071a38;color:#fff!important;border-radius:50%;width:56px;height:56px;margin:-22px auto 0;display:grid;place-items:center;box-shadow:0 6px 16px rgba(7,26,56,.35)}
+body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+@media(max-width:430px){.a3-shop-phone{font-size:13px;padding:9px 10px}.home-simple .a3-choice b{font-size:13px!important}.a3-cat{font-size:13.5px}}
+</style>
+
+<script id="a3-shopstyle-js-20261226">
+(function(){
+  var wrap=document.querySelector('.home-simple .wrap'); if(!wrap) return;
+  /* header row: logo + title/shop + red phone pill (preview v2) */
+  var logo=wrap.querySelector('.hs-logo'), h1=wrap.querySelector('h1'), shop=wrap.querySelector('.hs-shop');
+  if(logo&&h1&&!wrap.querySelector('.a3-shop-head')){
+    var head=document.createElement('div'); head.className='a3-shop-head';
+    var mid=document.createElement('div'); mid.appendChild(h1); if(shop)mid.appendChild(shop);
+    var ph=document.createElement('a'); ph.className='a3-shop-phone'; ph.href='tel:+959669292623'; ph.textContent='09669292623';
+    head.appendChild(logo); head.appendChild(mid); head.appendChild(ph);
+    wrap.insertBefore(head, wrap.firstChild);
+  }
+  var sec=document.getElementById('a3ShopStyle');
+  var quick=wrap.querySelector('.hs-quick');
+  if(sec&&quick) quick.after(sec); else if(sec) wrap.appendChild(sec);
+
+  var POS='https://a3-pos-ecommerce.a3techmm.workers.dev';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function goCat(cat){
+    var b=document.querySelector('[data-hero-cat="'+cat+'"]');
+    if(b){b.click();return;}
+    location.hash='catalog';
+  }
+  function goSearch(q){
+    location.hash='pos-shop';
+    setTimeout(function(){var i=document.getElementById('posSearch'); if(i){i.value=q; i.dispatchEvent(new Event('input',{bubbles:true}));}},350);
+  }
+  var cats=[['phones','ဖုန်းများ'],['audio','နားကြပ်များ'],['cables','ကြိုး · Charger'],['car','ကား ပစ္စည်း'],['gadgets','Gadget များ'],['gadgets','ဖုန်း အပိုပစ္စည်း']];
+  var brands=['Borofone','Xiaomi','Redmi','Vivo','OPPO','Samsung'];
+  var catImgs=['Xiaomi_Civi_5_Pro.jpg','BW24.jpg','BX30.jpg','BZ12.jpg','DBF01.jpg','BW26.jpg'];
+  document.getElementById('a3CatGrid').innerHTML=cats.map(function(c,i){
+    return '<button type="button" class="a3-cat" data-a3cat="'+c[0]+'"><img loading="lazy" data-a3img="'+catImgs[i]+'" alt="">'+esc(c[1])+'</button>';
+  }).join('');
+  document.querySelectorAll('[data-a3cat]').forEach(function(b){b.onclick=function(){goCat(b.getAttribute('data-a3cat'))}});
+  var trend=[['Borofone BW24 Wireless Earbuds',67500,'BW24.jpg'],['Xiaomi Civi 5 Pro 12GB / 256GB',1812500,'Xiaomi_Civi_5_Pro.jpg'],['Borofone BX30 Charging Cable',13600,'BX30.jpg'],['Borofone DBF01 Handheld Fan',21200,'DBF01.jpg']];
+  document.getElementById('a3TrendGrid').innerHTML=trend.map(function(t){
+    return '<article class="a3-trend"><img loading="lazy" data-a3img="'+t[2]+'" alt="'+esc(t[0])+'"><h3>'+esc(t[0])+'</h3><span class="pr">'+t[1].toLocaleString('en-US')+' ကျပ်</span><button type="button" data-a3buy="'+esc(t[0])+'">ဝယ်ရန်</button></article>';
+  }).join('');
+  document.querySelectorAll('[data-a3buy]').forEach(function(b){b.onclick=function(){goSearch(b.getAttribute('data-a3buy').split(' 12GB')[0])}});
+  function applyImgs(){var m=window.A3_PRODUCT_IMGS||{};document.querySelectorAll('img[data-a3img]').forEach(function(im){var src=m[im.getAttribute('data-a3img')];if(src)im.src=src;});}
+  if(window.A3_PRODUCT_IMGS)applyImgs();
+  else{var sc=document.createElement('script');sc.src='assets/product-images.js?v=20261215';sc.async=true;sc.onload=applyImgs;document.head.appendChild(sc);}
+  document.getElementById('a3BrandGrid').innerHTML=brands.map(function(b,i){
+    return '<button type="button" class="a3-brand'+(i%2?' red':'')+'" data-a3brand="'+b+'">'+b+'</button>';
+  }).join('');
+  document.querySelectorAll('[data-a3brand]').forEach(function(b){b.onclick=function(){goSearch(b.getAttribute('data-a3brand'))}});
+
+  /* bottom nav: Home Categories Search Orders Cart */
+  var nav=document.querySelector('.bottom-nav');
+  if(nav){
+    nav.innerHTML=
+    '<a href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>'+
+    '<a href="#catalog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Categories</a>'+
+    '<a href="#top" id="a3BnSearch" aria-label="ရှာရန်"><span class="bn-search"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>Search</a>'+
+    '<a href="#orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h12a1 1 0 0 1 1 1v19l-3-2-2 2-2-2-2 2-2-2-3 2V3a1 1 0 0 1 1-1Z"/><path d="M9 8h6M9 12h6"/></svg>Orders</a>'+
+    '<a href="#pos-shop" id="a3BnCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/></svg>Cart</a>';
+    var sb=document.getElementById('a3BnSearch');
+    if(sb)sb.addEventListener('click',function(){setTimeout(function(){var i=document.getElementById('heroSearch'); if(i){i.scrollIntoView({behavior:'smooth',block:'center'}); i.focus({preventScroll:true});}},300)});
+    var cb=document.getElementById('a3BnCart');
+    if(cb)cb.addEventListener('click',function(){setTimeout(function(){var c=document.getElementById('posCartBtn'); if(c)c.click();},600)});
+  }
+})();
 </script>
 </body>
 
