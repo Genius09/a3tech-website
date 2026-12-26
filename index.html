@@ -11254,8 +11254,9 @@ stage.addEventListener('touchend',function(e){
   }
 
   var css = ''
-    + '#a3custBtn{border:0;cursor:pointer;'
-    + 'color:#fff}'
+    + '#a3custBtn{position:fixed;right:14px;bottom:92px;z-index:9990;border:0;cursor:pointer;'
+    + 'background:linear-gradient(135deg,#123a7d,#0a2456);color:#fff;font:700 15px system-ui,sans-serif;'
+    + 'padding:13px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(4,20,55,.35)}'
     + '#a3custWrap{display:none;position:fixed;inset:0;z-index:10080;background:rgba(3,14,38,.62);'
     + 'overflow-y:auto;font-family:system-ui,sans-serif}'
     + '#a3custWrap.open{display:block}'
@@ -11288,7 +11289,14 @@ stage.addEventListener('touchend',function(e){
     + 'box-shadow:0 8px 24px rgba(10,36,86,.08)}'
     + '.a3c-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800}'
     + '.a3c-price{color:#d92d20;font-weight:900}'
-    + '.a3c-muted{color:#64748b;font-size:13.5px;line-height:1.7}';
+    + '.a3c-muted{color:#64748b;font-size:13.5px;line-height:1.7}'
+    + '.a3c-steps{display:flex;gap:4px;margin-top:12px}'
+    + '.a3c-step{flex:1;text-align:center;font-size:11px;font-weight:700;color:#94a3b8}'
+    + '.a3c-step i{display:block;height:6px;border-radius:99px;background:#e2e8f0;margin-bottom:5px}'
+    + '.a3c-step.on{color:#123a7d}.a3c-step.on i{background:#123a7d}'
+    + '.a3c-rev{margin-top:12px;border-top:1px dashed #d7e1f0;padding-top:12px}'
+    + '.a3c-rev select,.a3c-rev textarea{width:100%;box-sizing:border-box;border:1.5px solid #d7e1f0;border-radius:14px;padding:11px 13px;font-size:15px;margin-top:8px;background:#fbfcfe;font-family:inherit}'
+    + '.a3c-revbtn{width:100%;min-height:50px;border:0;border-radius:15px;margin-top:10px;cursor:pointer;background:#d97706;color:#fff;font:800 15.5px system-ui,sans-serif}';
 
   var STATUS = {
     'new': ['မှာထားပါတယ်', '#e0ebff', '#123a7d'],
@@ -11303,9 +11311,10 @@ stage.addEventListener('touchend',function(e){
     if (wrap) return;
     var st = document.createElement('style'); st.textContent = css;
     document.head.appendChild(st);
-    var btn = document.getElementById('a3custBtn');
-    if (!btn) { btn = document.createElement('button'); btn.id = 'a3custBtn'; btn.type = 'button'; document.body.appendChild(btn); }
+    var btn = document.createElement('button');
+    btn.id = 'a3custBtn'; btn.type = 'button';
     btn.addEventListener('click', function () { open(customer ? 'orders' : 'login'); });
+    document.body.appendChild(btn);
     wrap = document.createElement('div'); wrap.id = 'a3custWrap';
     wrap.innerHTML = '<div class="a3c-card"><div class="a3c-head">'
       + '<button class="a3c-x" type="button" aria-label="ပိတ်ရန်">✕</button>'
@@ -11433,23 +11442,63 @@ stage.addEventListener('touchend',function(e){
       token = ''; customer = null; save(); viewLogin();
     };
     bodyEl.querySelector('#a3cProfile').onclick = viewProfile;
+    var STEP = { 'new': 0, 'confirmed': 1, 'delivering': 2, 'done': 3 };
+    var LABELS = ['မှာပြီး', 'အတည်ပြု', 'ပို့နေဆဲ', 'ပို့ပြီး'];
     api('/api/customer/orders').then(function (d) {
       var list = d.orders || [];
-      var html = list.length ? list.map(function (o) {
+      var html = list.length ? list.map(function (o, oi) {
         var st = STATUS[o.status] || [o.status, '#e0ebff', '#123a7d'];
         var items = (o.items || []).map(function (i) {
           return esc(i.name) + ' × ' + i.qty; }).join('<br>');
         var date = new Date(o.created_at);
+        var steps = o.status === 'cancelled' ? '' :
+          '<div class="a3c-steps">' + LABELS.map(function (l, i) {
+            return '<span class="a3c-step' + (i <= (STEP[o.status] || 0) ? ' on' : '')
+              + '"><i></i>' + l + '</span>'; }).join('') + '</div>';
+        var canReview = ['confirmed', 'delivering', 'done'].indexOf(o.status) > -1;
+        var rev = canReview ? (o.items || []).filter(function (i) { return i.product_id; })
+          .map(function (i, ii) {
+            return '<div class="a3c-rev"><b>⭐ ' + esc(i.name) + ' ကို သုံးသပ်ရန်</b>'
+              + '<select id="a3rStar' + oi + '_' + ii + '">'
+              + '<option value="5">★★★★★ အရမ်းကောင်း</option><option value="4">★★★★ ကောင်း</option>'
+              + '<option value="3">★★★ သင့်တင့်</option><option value="2">★★ အားနည်း</option>'
+              + '<option value="1">★ မကောင်း</option></select>'
+              + '<textarea id="a3rTxt' + oi + '_' + ii + '" rows="2" maxlength="500" '
+              + 'placeholder="အတွေ့အကြုံ ရေးပေးပါ (မရေးလည်းရ)"></textarea>'
+              + '<button class="a3c-revbtn" type="button" data-rev="' + oi + '_' + ii
+              + '" data-pid="' + i.product_id + '" data-oid="' + (o.id || '') + '">သုံးသပ်ချက် ပို့ရန်</button>'
+              + '<div class="a3c-msg" id="a3rMsg' + oi + '_' + ii + '"></div></div>';
+          }).join('') : '';
         return '<div class="a3c-order"><div style="display:flex;justify-content:space-between;gap:10px">'
           + '<span class="a3c-muted">' + esc(o.order_no) + '</span>'
           + '<span class="a3c-pill" style="background:' + st[1] + ';color:' + st[2] + '">' + st[0] + '</span></div>'
+          + steps
           + '<div style="font-weight:700;margin-top:8px;line-height:1.6">' + items + '</div>'
           + '<div class="a3c-muted" style="margin-top:6px">'
           + date.toLocaleDateString('en-GB') + ' · <span class="a3c-price">' + ks(o.total) + '</span>'
-          + ' · ' + esc(String(o.payment_method || 'cod').toUpperCase()) + '</div></div>';
+          + ' · ' + esc(String(o.payment_method || 'cod').toUpperCase()) + '</div>' + rev + '</div>';
       }).join('') : '<div class="a3c-panel"><p class="a3c-muted">Order မရှိသေးပါ။ ပစ္စည်းဝယ်ပြီးရင် ဒီမှာ ပေါ်ပါမယ်။</p></div>';
       var panel = bodyEl.querySelector('.a3c-panel');
       if (panel) panel.outerHTML = html;
+      bodyEl.querySelectorAll('[data-rev]').forEach(function (b) {
+        b.onclick = function () {
+          var k = b.getAttribute('data-rev');
+          var m = bodyEl.querySelector('#a3rMsg' + k);
+          b.disabled = true;
+          api('/api/customer/reviews', { method: 'POST', body: {
+            product_id: Number(b.getAttribute('data-pid')),
+            order_id: Number(b.getAttribute('data-oid')) || undefined,
+            rating: Number(bodyEl.querySelector('#a3rStar' + k).value),
+            text: bodyEl.querySelector('#a3rTxt' + k).value.trim()
+          } }).then(function () {
+            if (m) { m.textContent = '✅ ကျေးဇူးတင်ပါတယ် — သုံးသပ်ချက် တင်ပြီးပါပြီ'; m.className = 'a3c-msg ok'; }
+            b.textContent = '✅ ပို့ပြီးပါပြီ';
+          }).catch(function (e) {
+            b.disabled = false;
+            if (m) { m.textContent = '⚠️ ' + e.message; m.className = 'a3c-msg err'; }
+          });
+        };
+      });
     }).catch(function (e) {
       if (/ဝင်/.test(e.message)) { token = ''; customer = null; save(); viewLogin(); }
       else msg('⚠️ ' + e.message);
@@ -11570,6 +11619,184 @@ document.querySelectorAll("[data-a3trust]").forEach(function(el){
  });
 });
 })();
+</script>
+<script>
+/* A3 shop enhance 2026-12-26 (owner items 1-5):
+   1 New/Trending prominent at top of shop section
+   2 Discount badge + struck old price (only real compare_price from POS)
+   3 One-tap buy (logged-in: name/phone/address auto-filled, confirm once)
+   5 Rating stars + real reviews (from POS, no fake reviews) */
+(function () {
+  'use strict';
+  if (window.__a3ShopEnhance) return; window.__a3ShopEnhance = true;
+  var POS = 'https://a3-pos-ecommerce.a3techmm.workers.dev';
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function ks(n){return Number(n||0).toLocaleString('en-US')+' ကျပ်'}
+  function stars(avg){var f=Math.round(avg||0),o='';for(var i=1;i<=5;i++)o+=i<=f?'★':'☆';return o}
+  function badges(p){
+    var h='';
+    if(p.created_at && Date.now()-p.created_at < 30*864e5) h+='<span class="a3e-badge a3e-new">🆕 အသစ်</span>';
+    if(p.compare_price && p.compare_price>p.price){
+      var pct=Math.round((1-p.price/p.compare_price)*100);
+      h+='<span class="a3e-badge a3e-off">-'+pct+'%</span>';
+    }
+    return h?'<div class="a3e-badges">'+h+'</div>':'';
+  }
+  function priceHtml(p){
+    var old=(p.compare_price&&p.compare_price>p.price)
+      ?' <s class="a3e-old">'+ks(p.compare_price)+'</s>':'';
+    var rate=p.rating_count?'<div class="a3e-rate" data-a3reviews="'+p.id+'" data-name="'+esc(p.name)+'">'
+      +stars(p.rating_avg)+' '+Number(p.rating_avg).toFixed(1)+' ('+p.rating_count+')</div>':'';
+    return '<div class="a3e-price">'+ks(p.price)+old+'</div>'+rate;
+  }
+  var css=''
+   +'.a3e-badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}'
+   +'.a3e-badge{font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;color:#fff}'
+   +'.a3e-new{background:#15803d}.a3e-off{background:#c8102e}'
+   +'.a3e-old{color:#94a3b8;font-size:13px;font-weight:700}'
+   +'.a3e-price{color:#c8102e;font-weight:900;font-size:16.5px;margin-top:5px}'
+   +'.a3e-rate{color:#d97706;font-weight:800;font-size:13.5px;margin-top:4px;cursor:pointer}'
+   +'.a3e-onetap{width:100%;min-height:48px;border:0;border-radius:14px;margin-top:8px;cursor:pointer;'
+   +'background:#c8102e;color:#fff;font:900 15px system-ui,sans-serif}'
+   +'.a3e-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}'
+   +'.a3e-card{flex:0 0 168px;scroll-snap-align:start;background:#fff;border:1.5px solid #d7e0ee;'
+   +'border-radius:18px;padding:12px;color:#071a38;text-align:left}'
+   +'.a3e-card img{width:100%;height:110px;object-fit:contain;display:block}'
+   +'.a3e-card h3{font-size:14.5px;margin:8px 0 2px;line-height:1.45;min-height:42px}'
+   +'#a3eWrap{display:none;position:fixed;inset:0;z-index:10090;background:rgba(3,14,38,.62);overflow-y:auto;font-family:system-ui,sans-serif}'
+   +'#a3eWrap.open{display:block}'
+   +'.a3e-box{max-width:440px;margin:30px auto 60px;background:#fff;border-radius:24px;padding:22px 20px;color:#071a38}'
+   +'.a3e-box h3{margin:0 0 10px;font-size:20px}.a3e-box label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}'
+   +'.a3e-box input,.a3e-box textarea{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #d7e1f0;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit}'
+   +'.a3e-main{width:100%;min-height:56px;border:0;border-radius:16px;margin-top:16px;cursor:pointer;background:#c8102e;color:#fff;font:900 16.5px system-ui,sans-serif}'
+   +'.a3e-ghost{width:100%;min-height:50px;border:1.5px solid #d7e1f0;border-radius:16px;margin-top:10px;cursor:pointer;background:#fff;color:#0a2456;font:800 15px system-ui,sans-serif}'
+   +'.a3e-msg{margin-top:12px;font-size:14.5px;line-height:1.7}'
+   +'.a3e-rev{border-top:1px dashed #d7e1f0;padding:12px 0}.a3e-rev b{color:#d97706}';
+  var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+  var wrap=document.createElement('div');wrap.id='a3eWrap';
+  wrap.innerHTML='<div class="a3e-box" id="a3eBox"></div>';
+  document.body.appendChild(wrap);
+  var box=wrap.querySelector('#a3eBox');
+  function close(){wrap.classList.remove('open')}
+  wrap.addEventListener('click',function(e){if(e.target===wrap)close()});
+
+  function oneTap(p){
+    function go(c){
+      if(!c)return;
+      box.innerHTML='<h3>⚡ တစ်ချက်နှိပ် ဝယ်ရန်</h3>'
+        +'<div style="font-weight:800;line-height:1.6">'+esc(p.name)+'</div>'+priceHtml(p)
+        +'<label>နာမည်</label><input id="a3eName" value="'+esc(c.name)+'">'
+        +'<label>ဖုန်းနံပါတ်</label><input id="a3ePhone" value="'+esc(c.phone)+'">'
+        +'<label>လိပ်စာ (ပို့ပေးရမည့်)</label><textarea id="a3eAddr" rows="2">'+esc(c.address||'')+'</textarea>'
+        +'<div class="a3e-msg">💵 ပစ္စည်းရောက်မှ ငွေချေ (COD) · အချက်အလက်တွေ အကောင့်ကနေ အလိုအလျောက် ဖြည့်ထားပါတယ်</div>'
+        +'<button class="a3e-main" id="a3eGo" type="button">✅ Order အတည်ပြုရန် · '+ks(p.price)+'</button>'
+        +'<button class="a3e-ghost" id="a3eX" type="button">မဝယ်သေးပါ</button>'
+        +'<div class="a3e-msg" id="a3eMsg"></div>';
+      wrap.classList.add('open');
+      box.querySelector('#a3eX').onclick=close;
+      box.querySelector('#a3eGo').onclick=function(){
+        var btn=this,msg=box.querySelector('#a3eMsg');
+        btn.disabled=true;msg.textContent='Order တင်နေပါတယ်…';
+        var h={'content-type':'application/json'};
+        if(window.A3Cust)Object.assign(h,A3Cust.authHeaders());
+        fetch(POS+'/api/orders',{method:'POST',headers:h,body:JSON.stringify({
+          shop_slug:'a3tech',
+          idempotency_key:'onetap-'+Date.now()+'-'+Math.random().toString(36).slice(2,10),
+          customer_name:box.querySelector('#a3eName').value.trim(),
+          phone:box.querySelector('#a3ePhone').value.trim(),
+          address:box.querySelector('#a3eAddr').value.trim(),
+          payment_method:'cod',
+          items:[{product_id:p.id,qty:1}]
+        })}).then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d}})})
+        .then(function(x){
+          if(!x.ok){btn.disabled=false;msg.textContent='⚠️ '+((x.d&&x.d.error)||'Order မရပါ');return}
+          box.innerHTML='<h3>✅ Order တင်ပြီးပါပြီ</h3>'
+            +'<div class="a3e-msg">Order နံပါတ် <b>'+esc(x.d.order_no)+'</b> · '+ks(x.d.total)
+            +'<br>အခြေအနေကို 👤 အကောင့် → Order များမှာ ကြည့်နိုင်ပါတယ်။</div>'
+            +'<button class="a3e-main" id="a3eDone" type="button">ပြီးပါပြီ</button>';
+          box.querySelector('#a3eDone').onclick=close;
+        }).catch(function(){btn.disabled=false;msg.textContent='⚠️ အင်တာနက် ပြဿနာ — ထပ်စမ်းပေးပါ';});
+      };
+    }
+    if(window.A3Cust)A3Cust.ensure(go);
+  }
+  function showReviews(id,name){
+    box.innerHTML='<h3>⭐ '+esc(name)+'</h3><div class="a3e-msg">သုံးသပ်ချက်တွေ ဖွင့်နေပါတယ်…</div>'
+      +'<button class="a3e-ghost" id="a3eX" type="button">ပိတ်ရန်</button>';
+    wrap.classList.add('open');
+    box.querySelector('#a3eX').onclick=close;
+    fetch(POS+'/api/products/'+id+'/reviews').then(function(r){return r.json()})
+    .then(function(d){
+      var list=d.reviews||[];
+      var html='<h3>⭐ '+esc(name)+'</h3>'+(list.length?list.map(function(r){
+        return '<div class="a3e-rev"><b>'+stars(r.rating)+'</b> '+esc(r.customer_name||'Customer')
+          +'<div style="line-height:1.7;margin-top:4px">'+esc(r.text||'')+'</div>'
+          +'<div style="color:#64748b;font-size:12.5px">'+new Date(r.created_at).toLocaleDateString('en-GB')+'</div></div>';
+      }).join(''):'<div class="a3e-msg">သုံးသပ်ချက် မရှိသေးပါ။ ဝယ်ပြီးသူများ Order များထဲကနေ ရေးနိုင်ပါတယ်။</div>')
+      +'<button class="a3e-ghost" id="a3eX" type="button">ပိတ်ရန်</button>';
+      box.innerHTML=html;box.querySelector('#a3eX').onclick=close;
+    }).catch(function(){box.querySelector('.a3e-msg').textContent='⚠️ ဖွင့်မရပါ';});
+  }
+  document.addEventListener('click',function(e){
+    var r=e.target.closest&&e.target.closest('[data-a3reviews]');
+    if(r){showReviews(r.getAttribute('data-a3reviews'),r.getAttribute('data-name'));return}
+    var b=e.target.closest&&e.target.closest('[data-a3onetap]');
+    if(b){try{oneTap(JSON.parse(b.getAttribute('data-a3onetap')))}catch(err){}}
+  });
+
+  function card(p){
+    var media=p.photo_url?'<img loading="lazy" src="'+esc(POS+p.photo_url)+'" alt="">'
+      :'<div style="height:110px;display:grid;place-items:center;font-size:34px">📦</div>';
+    var data=esc(JSON.stringify({id:p.id,name:p.name,price:p.price,compare_price:p.compare_price||0}));
+    return '<article class="a3e-card">'+media+badges(p)+'<h3>'+esc(p.name)+'</h3>'
+      +priceHtml(p)
+      +'<button class="a3e-onetap" type="button" data-a3onetap="'+data+'">⚡ တစ်ချက်နှိပ် ဝယ်ရန်</button></article>';
+  }
+  function renderStrip(products){
+    var sec=document.getElementById('a3ShopStyle')||document.querySelector('.a3-shop');
+    if(!sec||document.getElementById('a3eStrip'))return;
+    var sorted=products.slice().sort(function(a,b){
+      var sa=(a.compare_price>a.price?2:0)+(a.rating_count?1:0);
+      var sb=(b.compare_price>b.price?2:0)+(b.rating_count?1:0);
+      if(sb!==sa)return sb-sa;
+      return (b.created_at||0)-(a.created_at||0);
+    }).slice(0,8);
+    if(!sorted.length)return;
+    var div=document.createElement('div');
+    div.innerHTML='<span class="pill">New · Trending</span><h2>🆕 အသစ်ရောက် · လူကြိုက်များ</h2>'
+      +'<div class="a3e-strip" id="a3eStrip">'+sorted.map(card).join('')+'</div>';
+    sec.insertBefore(div,sec.firstChild);
+  }
+  /* badges/one-tap on existing POS grid + app shop cards */
+  function enhanceCards(products){
+    var byId={};products.forEach(function(p){byId[p.id]=p});
+    document.querySelectorAll('[data-pos-add],[data-add]').forEach(function(btn){
+      if(btn.dataset.a3eDone)return;
+      var id=btn.getAttribute('data-pos-add')||btn.getAttribute('data-add');
+      var p=byId[id];if(!p)return;
+      btn.dataset.a3eDone='1';
+      var host=btn.closest('.product-body,.a3s-prod')||btn.parentElement;
+      if(host&&!host.querySelector('.a3e-badges')){
+        var bd=document.createElement('div');bd.innerHTML=badges(p)+priceHtml(p);
+        var priceEl=host.querySelector('.pos-price,.a3s-price');
+        if(priceEl)priceEl.replaceWith(bd);else host.insertBefore(bd,btn);
+      }
+      var ot=document.createElement('button');
+      ot.type='button';ot.className='a3e-onetap';ot.textContent='⚡ တစ်ချက်နှိပ် ဝယ်ရန်';
+      ot.setAttribute('data-a3onetap',JSON.stringify({id:p.id,name:p.name,price:p.price,compare_price:p.compare_price||0}));
+      btn.parentElement.appendChild(ot);
+    });
+  }
+  fetch(POS+'/api/products/public?shop=a3tech').then(function(r){return r.json()})
+  .then(function(d){
+    var products=d.products||[];
+    renderStrip(products);enhanceCards(products);
+    new MutationObserver(function(){enhanceCards(products)})
+      .observe(document.body,{childList:true,subtree:true});
+  }).catch(function(){});
+})();
+
 </script>
 </body>
 
