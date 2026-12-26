@@ -2081,15 +2081,19 @@ body{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))!important}
           <div class="hero-suggest" id="heroSuggest" hidden></div>
         </div>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
+      <div class="a3-main-apps" aria-label="A3 အဓိက App များ">
+        <a class="a3-main-app a3-main-tech" data-a3-dl="a3tech" href="https://a3-downloads.a3techmm.workers.dev/A3Tech-v3.80.apk" download><span class="a3-main-ic">A³</span><span><b>A3Tech App</b><small>Customer · ပစ္စည်း · ဈေး · Order</small></span><span class="a3-main-go">⬇</span></a>
+        <a class="a3-main-app a3-main-note" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-main-ic">🛠️</span><span><b>A3 Technical Note</b><small>Technician · ပြင်မှတ်စု · Error အဖြေ</small></span><span class="a3-main-go">›</span></a>
+      </div>
       <nav class="a3-choice-grid" aria-label="A3 ဝန်ဆောင်မှု ရွေးရန်">
-        <a class="a3-choice ic" href="#icfinder" data-icf-open><b>IC Finder</b></a>
-        <a class="a3-choice" href="#glass" data-a3-glass-open><b>Glass Finder</b></a>
-        <a class="a3-choice" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener"><b>A3 Technical Note</b></a>
-        <a class="a3-choice" href="#imei" data-a3-imei-open><b>IMEI Model စစ်ရန်</b></a>
-        <a class="a3-choice" href="#tools" data-a3-tool-open="go"><b>IP · Speed Test</b></a>
-        <a class="a3-choice" href="#contact"><b>ဆက်သွယ်ရန်</b></a>
-        <a class="a3-choice" href="#inquiry"><b>ပြင်ရန်</b></a>
-        <a class="a3-choice" href="#faq"><b>အာမခံ / FAQ</b></a>
+        <a class="a3-choice ic" href="#icfinder" data-icf-open><span class="a3-card-ic" data-icon="IC Finder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></span><b>IC Finder</b></a>
+        <a class="a3-choice" href="#glass" data-a3-glass-open><span class="a3-card-ic" data-icon="Glass Finder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><b>Glass Finder</b></a>
+        <a class="a3-choice" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="a3-card-ic" data-icon="A3 Technical Note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3L8 19H5v-3z"/><path d="M13 8l3 3"/></svg></span><b>A3 Technical Note</b></a>
+        <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-card-ic" data-icon="IMEI Model စစ်ရန်" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.8-3.8M8.5 11h5M11 8.5v5"/></svg></span><b>IMEI Model စစ်ရန်</b></a>
+        <a class="a3-choice" href="#tools" data-a3-tool-open="go"><span class="a3-card-ic" data-icon="IP · Speed Test" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><b>IP · Speed Test</b></a>
+        <a class="a3-choice" href="#contact"><span class="a3-card-ic" data-icon="ဆက်သွယ်ရန်" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><b>ဆက်သွယ်ရန်</b></a>
+        <a class="a3-choice" href="#inquiry"><span class="a3-card-ic" data-icon="ပြင်ရန်" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.1-.7-.7-2.1z"/></svg></span><b>ပြင်ရန်</b></a>
+        <a class="a3-choice" href="#faq"><span class="a3-card-ic" data-icon="အာမခံ / FAQ" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>အာမခံ / FAQ</b></a>
       </nav>
       <section class="a3-appdl" aria-label="App Download">
         <h2>App Download</h2>
@@ -11805,6 +11809,28 @@ body{padding-bottom:calc(144px + env(safe-area-inset-bottom,0px))!important}
 .product-name{min-height:42px}
 .product-actions{margin-top:auto!important}
 .product-placeholder{font-size:22px!important}
+</style>
+<style id="a3-home-cards-pro-20261226">
+/* Owner screenshot 2026-12-26: pro equal cards + icons, main apps prominent */
+.home-simple{background:linear-gradient(180deg,#071a38 0,#071a38 640px,#eef2f8 640px,#eef2f8 100%)!important}
+.a3-main-apps{order:2!important;display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:2px 0 10px}
+.a3-main-app{display:flex;align-items:center;gap:10px;min-height:86px;padding:14px 12px;border-radius:20px;text-decoration:none;text-align:left;box-sizing:border-box;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.a3-main-tech{background:linear-gradient(135deg,#0b2a57,#123a73);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.a3-main-note{background:#fff;color:#071a38;border:2px solid #c8102e}
+.a3-main-ic{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:#c8102e;color:#fff;font-size:21px;font-weight:900}
+.a3-main-note .a3-main-ic{background:#eef2f8;font-size:24px}
+.a3-main-app b{display:block;font-size:17px;line-height:1.3}
+.a3-main-app small{display:block;font-size:12px;line-height:1.5;opacity:.82;margin-top:2px}
+.a3-main-go{margin-left:auto;font-size:22px;font-weight:900}
+.home-simple .a3-choice-grid{order:3!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:104px!important;gap:10px!important;width:100%}
+.home-simple .a3-choice{height:104px!important;min-height:104px!important;max-height:104px;padding:12px 6px!important;border-radius:18px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;background:#fff!important;color:#071a38!important;border:1.5px solid #d7e0ee!important;box-shadow:0 4px 14px rgba(7,26,56,.10)!important;box-sizing:border-box}
+.home-simple .a3-choice:active{transform:scale(.98)}
+.a3-card-ic{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#e8eff9;color:#0b2a57}
+.a3-card-ic svg{width:24px;height:24px}
+.home-simple .a3-choice b{font-size:13.5px!important;line-height:1.35!important;text-align:center}
+@media(max-width:430px){.a3-main-apps{grid-template-columns:1fr 1fr;gap:8px}.a3-main-app{min-height:92px;padding:12px 9px;gap:8px}.a3-main-ic{flex-basis:40px;width:40px;height:40px;border-radius:13px;font-size:17px}.a3-main-app b{font-size:15px}.a3-main-app small{font-size:11px}.a3-main-go{display:none}}
+@media(max-width:360px){.home-simple .a3-choice-grid{gap:8px!important}.home-simple .a3-choice b{font-size:12.5px!important}}
+@media(min-width:768px){.home-simple{background:linear-gradient(180deg,#071a38 0,#071a38 560px,#eef2f8 560px,#eef2f8 100%)!important}.home-simple .a3-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 </body>
 
