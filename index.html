@@ -11083,6 +11083,95 @@ body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--botto
   closeFilter();
 })();
 </script>
+<style id="a3-lightbox-20261226">
+.product-media img,.a3-trend img{cursor:zoom-in}
+#a3Lb{position:fixed;inset:0;z-index:99999;background:rgba(3,12,28,.96);display:none;flex-direction:column}
+#a3Lb.open{display:flex}
+#a3Lb .lb-top{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff}
+#a3Lb .lb-count{font-weight:700;font-size:15px}
+#a3Lb .lb-close{background:#fff;color:#071a38;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;font-weight:900;cursor:pointer}
+#a3Lb .lb-stage{flex:1;display:grid;place-items:center;overflow:hidden;touch-action:none;position:relative}
+#a3Lb img{max-width:96vw;max-height:72vh;object-fit:contain;background:#fff;border-radius:16px;transform-origin:center;user-select:none;-webkit-user-drag:none}
+#a3Lb .lb-info{color:#fff;text-align:center;padding:14px 18px 26px}
+#a3Lb .lb-name{font-size:19px;font-weight:800;line-height:1.45}
+#a3Lb .lb-price{color:#ff5a6e;font-size:21px;font-weight:900;margin-top:6px}
+#a3Lb .lb-hint{color:#b9c7dd;font-size:13px;margin-top:6px}
+#a3Lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92);color:#071a38;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;font-weight:900;cursor:pointer;z-index:2}
+#a3Lb .lb-prev{left:10px}#a3Lb .lb-next{right:10px}
+</style>
+<div id="a3Lb" role="dialog" aria-modal="true" aria-label="ပုံအကြီး">
+ <div class="lb-top"><span class="lb-count"></span><button class="lb-close" type="button" aria-label="ပိတ်ရန်">✕</button></div>
+ <div class="lb-stage"><button class="lb-nav lb-prev" type="button" aria-label="အရင်">‹</button><img alt=""><button class="lb-nav lb-next" type="button" aria-label="နောက်">›</button></div>
+ <div class="lb-info"><div class="lb-name"></div><div class="lb-price"></div><div class="lb-hint">ပုံကို ၂ ခါနှိပ် / လက်နှစ်ချောင်းနဲ့ ချဲ့ကြည့်နိုင်ပါတယ်</div></div>
+</div>
+<script id="a3-lightbox-js-20261226">
+(function(){
+var lb=document.getElementById('a3Lb');if(!lb)return;
+var img=lb.querySelector('img'),nameEl=lb.querySelector('.lb-name'),priceEl=lb.querySelector('.lb-price'),countEl=lb.querySelector('.lb-count');
+var list=[],idx=0,scale=1,tx=0,ty=0,lastTap=0;
+function apply(){img.style.transform='translate('+tx+'px,'+ty+'px) scale('+scale+')'}
+function reset(){scale=1;tx=0;ty=0;apply()}
+function info(el){
+ var card=el.closest('.product-card,.a3-trend')||el.parentElement;
+ var n=(card.getAttribute&&card.getAttribute('data-product-name'))||'';
+ var p=(card.getAttribute&&card.getAttribute('data-product-price'))||'';
+ if(!n){var h=card.querySelector('.product-name,h3');n=h?h.textContent.trim():el.alt||''}
+ if(!p){var pe=card.querySelector('.pos-price,.pr,.product-price');p=pe?pe.textContent.trim():''}
+ else if(/^\d+$/.test(p))p=Number(p).toLocaleString('en-US')+' ကျပ်';
+ return{name:n,price:p};
+}
+function show(i){
+ if(!list.length)return;idx=(i+list.length)%list.length;
+ var el=list[idx],inf=info(el);
+ img.src=el.currentSrc||el.src;img.alt=inf.name;
+ nameEl.textContent=inf.name;priceEl.textContent=inf.price;
+ countEl.textContent=(idx+1)+' / '+list.length;reset();
+ lb.querySelector('.lb-prev').style.display=list.length>1?'':'none';
+ lb.querySelector('.lb-next').style.display=list.length>1?'':'none';
+}
+function open(el){
+ list=Array.prototype.slice.call(document.querySelectorAll('.product-media img,.a3-trend img')).filter(function(x){return x.offsetParent!==null||x===el});
+ idx=Math.max(0,list.indexOf(el));show(idx);
+ lb.classList.add('open');document.body.style.overflow='hidden';
+}
+function close(){lb.classList.remove('open');document.body.style.overflow='';img.removeAttribute('src')}
+document.addEventListener('click',function(e){
+ if(lb.classList.contains('open'))return;
+ var t=e.target;
+ if(t&&t.matches&&t.matches('.product-media img,.a3-trend img')){e.preventDefault();e.stopPropagation();open(t)}
+},true);
+lb.querySelector('.lb-close').addEventListener('click',close);
+lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(idx-1)});
+lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(idx+1)});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('lb-stage'))close()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(idx+1);if(e.key==='ArrowLeft')show(idx-1)});
+/* double-tap / double-click zoom + pinch + drag */
+var stage=lb.querySelector('.lb-stage'),pts={},pinchD=0,drag=null;
+stage.addEventListener('dblclick',function(){scale=scale>1?1:2.5;if(scale===1){tx=0;ty=0}apply()});
+stage.addEventListener('touchstart',function(e){
+ for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];pts[t.identifier]={x:t.clientX,y:t.clientY}}
+ var ks=Object.keys(pts);
+ if(ks.length===2){var a=pts[ks[0]],b=pts[ks[1]];pinchD=Math.hypot(a.x-b.x,a.y-b.y)}
+ else if(ks.length===1){drag={x:e.changedTouches[0].clientX-tx,y:e.changedTouches[0].clientY-ty,moved:false}}
+},{passive:true});
+stage.addEventListener('touchmove',function(e){
+ for(var i=0;i<e.changedTouches.length;i++){var t=e.changedTouches[i];if(pts[t.identifier])pts[t.identifier]={x:t.clientX,y:t.clientY}}
+ var ks=Object.keys(pts);
+ if(ks.length===2&&pinchD){var a=pts[ks[0]],b=pts[ks[1]],d=Math.hypot(a.x-b.x,a.y-b.y);scale=Math.min(4,Math.max(1,scale*d/pinchD));pinchD=d;apply();e.preventDefault()}
+ else if(ks.length===1&&drag&&scale>1){tx=e.changedTouches[0].clientX-drag.x;ty=e.changedTouches[0].clientY-drag.y;drag.moved=true;apply();e.preventDefault()}
+},{passive:false});
+stage.addEventListener('touchend',function(e){
+ for(var i=0;i<e.changedTouches.length;i++)delete pts[e.changedTouches[i].identifier];
+ if(Object.keys(pts).length<2)pinchD=0;
+ var now=Date.now();
+ if(e.changedTouches.length===1&&(!drag||!drag.moved)){
+   if(now-lastTap<320){scale=scale>1?1:2.5;if(scale===1){tx=0;ty=0}apply();lastTap=0}
+   else lastTap=now;
+ }
+ drag=null;
+},{passive:true});
+})();
+</script>
 </body>
 
 </html>
