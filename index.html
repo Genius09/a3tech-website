@@ -525,10 +525,11 @@
   .product-media{position:relative;background:#e8eef6;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden}
   .product-media img{width:100%;height:100%;object-fit:contain;padding:10px}
   .product-placeholder{
-    width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:24px;
-    background:linear-gradient(135deg,var(--hero-bg),var(--brand));color:#fff;
-    font-family:"Archivo","Noto Sans Myanmar",sans-serif;font-weight:800;font-size:30px;line-height:1.35;
+    width:100%;height:100%;display:grid;place-items:center;text-align:center;padding:16px;
+    background:#eef2f8;color:#5b6b82;
+    font-family:"Archivo","Noto Sans Myanmar",sans-serif;font-weight:700;font-size:15px;line-height:1.5;
   }
+  .product-placeholder .ph-ic{font-size:40px;display:block;margin-bottom:6px}
   .source-badge{
     position:absolute;top:12px;left:12px;z-index:1;border-radius:999px;padding:5px 12px;
     font-size:12.5px;font-weight:800;color:#fff;background:var(--brand);
@@ -2547,7 +2548,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
       grid.innerHTML=list.map(function(p){
         var out=p.availability==='out';
         var pill=out?'<span class="stock-pill out">ကုန်နေပါတယ်</span>':(p.availability==='low'?'<span class="stock-pill unknown">နည်းနည်းပဲ ကျန်ပါတယ်</span>':'<span class="stock-pill">ရှိပါတယ်</span>');
-        var media=p.photo_url?'<img src="'+esc(POS+p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" />':'<div class="product-placeholder">'+esc((p.model||p.name||'A3').slice(0,18))+'</div>';
+        var media=p.photo_url?'<img src="'+esc(POS+p.photo_url)+'" alt="'+esc(p.name)+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;product-placeholder&quot;><span><span class=&quot;ph-ic&quot;>📦</span>ပုံမရှိသေးပါ</span></div>\'" />':'<div class="product-placeholder"><span><span class="ph-ic">📦</span>ပုံမရှိသေးပါ</span></div>';
         return '<article class="product-card"><div class="product-media">'+media+'</div><div class="product-body">'
           +(p.category?'<span class="product-cat">'+esc(p.category)+'</span>':'')
           +'<h3 class="product-name">'+esc(p.name)+'</h3>'
@@ -3764,7 +3765,7 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
     if (productImgsState !== 'idle') return;
     productImgsState = 'loading';
     var sc = document.createElement('script');
-    sc.src = 'assets/product-images.js?v=20261215';
+    sc.src = 'assets/product-images.js?v=20261226b';
     sc.async = true;
     sc.onload = function(){
       PRODUCT_IMGS = window.A3_PRODUCT_IMGS || {};
@@ -10867,6 +10868,19 @@ if(imgs.length&&'IntersectionObserver' in window){var io=new IntersectionObserve
 .bottom-nav a.active{background:#eef2f8!important;color:#071a38!important}
 .bottom-nav .bn-search{background:#071a38;color:#fff!important;border-radius:50%;width:56px;height:56px;margin:-22px auto 0;display:grid;place-items:center;box-shadow:0 6px 16px rgba(7,26,56,.35)}
 body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+
+/* 2026-12-26 header simplify: logo+title centered, search, uniform cards */
+.home-simple{background:linear-gradient(180deg,#071a38 0,#071a38 340px,#eef2f8 340px,#eef2f8 100%)!important}
+.home-simple .wrap{text-align:center!important}
+.home-simple .hs-logo{width:72px;height:72px;border-radius:18px;margin:4px auto 8px!important;display:block}
+.home-simple h1{color:#fff;text-align:center;font-size:28px!important;margin:0 0 4px!important;letter-spacing:.02em}
+.home-simple .hs-shop{color:#334155!important;text-align:center;margin:18px auto 4px!important;font-size:14px!important;line-height:1.8}
+.home-simple .hs-shop a{color:#0b2a57!important;font-weight:800}
+.home-simple .hero-search-wrap{margin:14px auto 14px!important}
+.home-simple .a3-choice-grid{grid-auto-rows:1fr}
+.home-simple .a3-choice{min-height:72px!important;height:100%;display:flex;align-items:center;justify-content:center}
+.home-simple .a3-icf-dl{min-height:72px;display:flex;align-items:center;justify-content:center;background:#fff!important;color:#071a38!important;border:1.5px solid #d7e0ee;border-radius:14px;font-size:13px!important;padding:10px 6px!important;margin:0!important;box-shadow:0 2px 8px rgba(7,26,56,.08)}
+.a3-shop-head{display:none!important}
 @media(max-width:430px){.a3-shop-phone{font-size:13px;padding:9px 10px}.home-simple .a3-choice b{font-size:13px!important}.a3-cat{font-size:13.5px}}
 </style>
 
@@ -10874,28 +10888,49 @@ body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--botto
 (function(){
   var wrap=document.querySelector('.home-simple .wrap'); if(!wrap) return;
   /* header row: logo + title/shop + red phone pill (preview v2) */
-  var logo=wrap.querySelector('.hs-logo'), h1=wrap.querySelector('h1'), shop=wrap.querySelector('.hs-shop');
-  if(logo&&h1&&!wrap.querySelector('.a3-shop-head')){
-    var head=document.createElement('div'); head.className='a3-shop-head';
-    var mid=document.createElement('div'); mid.appendChild(h1); if(shop)mid.appendChild(shop);
-    var ph=document.createElement('a'); ph.className='a3-shop-phone'; ph.href='tel:+959669292623'; ph.textContent='09669292623';
-    head.appendChild(logo); head.appendChild(mid); head.appendChild(ph);
-    wrap.insertBefore(head, wrap.firstChild);
+  /* Header simplified: logo + title centered, search below.
+     Address/hours moved lower (after shop sections), no phone pill. */
+  var shopAddr=wrap.querySelector('.hs-shop');
+  /* Flatten download buttons into uniform grid cards (equal size) */
+  var grid=wrap.querySelector('.a3-choice-grid');
+  if(grid){
+    grid.querySelectorAll('.a3-choice-wrap').forEach(function(w){
+      while(w.firstChild) grid.appendChild(w.firstChild);
+      w.remove();
+    });
+    /* explicit order: IC, Glass, POS, Builder, IMEI, IP, Contact, downloads */
+    var order=['IC Finder','Glass Finder','POS','Website Builder','IMEI','IP','ဆက်သွယ်ရန်','Contact'];
+    var items=[].slice.call(grid.children);
+    items.sort(function(a,b){
+      function rank(el){ if(el.classList.contains('a3-icf-dl'))return 99;
+        for(var i=0;i<order.length;i++) if(el.textContent.indexOf(order[i])>-1) return i; return 50; }
+      return rank(a)-rank(b);
+    });
+    items.forEach(function(el){grid.appendChild(el)});
   }
   var sec=document.getElementById('a3ShopStyle');
   var quick=wrap.querySelector('.hs-quick');
   if(sec&&quick) quick.after(sec); else if(sec) wrap.appendChild(sec);
+  if(sec&&shopAddr) sec.after(shopAddr);
 
   var POS='https://a3-pos-ecommerce.a3techmm.workers.dev';
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function goCat(cat){
-    var b=document.querySelector('[data-hero-cat="'+cat+'"]');
-    if(b){b.click();return;}
+    /* Catalog is a hidden SPA page: must open it (hash) AND apply filter.
+       Clicking hero-cat alone only filtered a hidden section = tap did nothing. */
     location.hash='catalog';
+    var b=document.querySelector('[data-hero-cat="'+cat+'"]');
+    setTimeout(function(){ if(b)b.click(); window.scrollTo(0,0); },60);
   }
   function goSearch(q){
-    location.hash='pos-shop';
-    setTimeout(function(){var i=document.getElementById('posSearch'); if(i){i.value=q; i.dispatchEvent(new Event('input',{bubbles:true}));}},350);
+    /* Brand/trending: open catalog page filtered by search text (photos there),
+       so tap visibly opens products instead of hidden POS section. */
+    location.hash='catalog';
+    setTimeout(function(){
+      var i=document.getElementById('catalogSearch');
+      if(i){i.value=q; i.dispatchEvent(new Event('input',{bubbles:true}));}
+      window.scrollTo(0,0);
+    },80);
   }
   var cats=[['phones','ဖုန်းများ'],['audio','နားကြပ်များ'],['cables','ကြိုး · Charger'],['car','ကား ပစ္စည်း'],['gadgets','Gadget များ'],['gadgets','ဖုန်း အပိုပစ္စည်း']];
   var brands=[['Borofone','BW24.jpg'],['Xiaomi','Xiaomi_Civi_5_Pro.jpg'],['Redmi','Redmi_Note_15_Pro.jpg'],['Vivo','Vivo_Y16.jpg'],['OPPO','OPPO_A5x.jpg'],['Samsung',null]];
