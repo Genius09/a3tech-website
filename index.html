@@ -10310,7 +10310,10 @@ document.getElementById('a3CeirGo').addEventListener('click',function(){
 });
 inp.addEventListener('keydown',function(e){if(e.key==='Enter')check()});
 document.getElementById('a3ImeiClose').addEventListener('click',function(){wrap.style.display='none'});
-document.querySelectorAll('[data-a3-imei-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();wrap.style.display='block';setTimeout(function(){inp.focus()},80)})});
+function openImei(){wrap.style.display='block';setTimeout(function(){inp.focus()},80)}
+document.querySelectorAll('[data-a3-imei-open]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();openImei()})});
+if(location.hash==='#imei')openImei();
+window.addEventListener('hashchange',function(){if(location.hash==='#imei')openImei()});
 })();
 </script>
 
