@@ -10966,6 +10966,90 @@ body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--botto
   }
 })();
 </script>
+
+<style id="a3-simple-catalog-20261226">
+/* Owner 2026-12-26: catalog too cluttered. Simple: title+search+one chip row+products.
+   Promotion/subcategory/price/sort/notes behind one Filter button (kept, not deleted). */
+#catalog .sec-head .kicker,#catalog .sec-head p{display:none!important}
+#catalog{padding-top:76px!important}#catalog .sec-head{margin:0 0 10px!important;text-align:left}
+#catalog .sec-head h2{font-size:24px!important;margin:0!important}
+#catalog .catalog-stats{display:none!important}
+#catalog .catalog-tools{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 12px!important}
+#catalog .tool-grid{display:block!important}
+#catalog .tool-search label{display:none!important}
+#catalog #catalogSearch{width:100%;min-height:54px;border-radius:999px;border:1.5px solid #d7e0ee;padding:12px 44px 12px 20px;font-size:16px;background:#fff}
+#catalog .filter-chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding:10px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#catalog .filter-chips::-webkit-scrollbar{display:none}
+#catalog .filter-chips>*{flex:none}
+.a3-filter-btn{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;background:#071a38;color:#fff;border:0;border-radius:999px;padding:11px 22px;font:inherit;font-weight:900;font-size:15px;cursor:pointer;min-height:46px}
+.a3-filter-extra{display:none;margin-top:10px;background:#fff;border:1.5px solid #d7e0ee;border-radius:16px;padding:14px}
+.a3-filter-extra.open{display:block}
+.a3-filter-extra .sub-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.a3-filter-extra .tool-field{margin-bottom:12px}
+.a3-filter-extra .a3-promo-banner{margin:0 0 12px}
+#catalog .catalog-count{font-size:14px;color:#5b6b82;margin:6px 0 10px!important}
+/* Download buttons clearly visible on homepage: navy, right under IC/Glass cards */
+.home-simple .a3-icf-dl{background:#fff!important;color:#071a38!important;border:2px solid #c8102e!important;font-size:14px!important;font-weight:900!important;min-height:54px!important}
+</style>
+<script id="a3-simple-catalog-js-20261226">
+(function(){
+  /* --- Catalog simplify --- */
+  var tools=document.querySelector('#catalog .catalog-tools');
+  if(tools && !document.getElementById('a3FilterBtn')){
+    var chips=document.getElementById('catChips');
+    var searchField=tools.querySelector('.tool-search');
+    var toolGrid=tools.querySelector('.tool-grid');
+    /* search first, then chips */
+    if(searchField && chips){ tools.insertBefore(toolGrid, chips); }
+    var btn=document.createElement('button');
+    btn.type='button'; btn.id='a3FilterBtn'; btn.className='a3-filter-btn';
+    btn.textContent='⚙️ Filter'; btn.setAttribute('aria-expanded','false');
+    var extra=document.createElement('div');
+    extra.className='a3-filter-extra'; extra.id='a3FilterExtra';
+    /* move clutter into extra: promo, sub-chips, price, sort, active filters, note */
+    var promo=document.getElementById('a3PromoBanner');
+    if(promo) extra.appendChild(promo);
+    var sub=document.getElementById('subChips');
+    if(sub) extra.appendChild(sub);
+    ['catalogPrice','catalogSort'].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el){ var f=el.closest('.tool-field'); if(f) extra.appendChild(f); }
+    });
+    var active=document.getElementById('activeFilters');
+    if(active) extra.appendChild(active);
+    var note=tools.querySelector('.catalog-note');
+    if(note) extra.appendChild(note);
+    tools.appendChild(btn);
+    tools.appendChild(extra);
+    btn.addEventListener('click',function(){
+      var open=extra.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.textContent=open?'⚙️ Filter ပိတ်ရန်':'⚙️ Filter';
+    });
+  }
+  /* --- Download buttons: visible order on homepage + More menu --- */
+  var grid=document.querySelector('.home-simple .a3-choice-grid');
+  if(grid){
+    var dls=[].slice.call(grid.querySelectorAll('.a3-icf-dl'));
+    /* place downloads immediately after Glass Finder card (3rd position area) */
+    var cards=[].slice.call(grid.children);
+    var glass=cards.filter(function(el){return el.textContent.indexOf('Glass Finder')>-1 && !el.classList.contains('a3-icf-dl')})[0];
+    if(glass){
+      var ref=glass.nextSibling;
+      dls.forEach(function(d){ grid.insertBefore(d, ref); });
+    }
+  }
+  var menu=document.querySelector('.a3-menu-links');
+  if(menu && !menu.querySelector('[data-a3-dl-menu]')){
+    [['⬇️ IC Finder App Download','https://a3-downloads.a3techmm.workers.dev/A3-IC-Finder-v1.57.apk'],
+     ['⬇️ Glass Finder App Download','https://a3-downloads.a3techmm.workers.dev/A3-Glass-Finder-v1.1.apk']].forEach(function(x){
+      var a=document.createElement('a');
+      a.href=x[1]; a.setAttribute('download',''); a.setAttribute('data-a3-dl-menu','1');
+      a.textContent=x[0]; menu.appendChild(a);
+    });
+  }
+})();
+</script>
 </body>
 
 </html>
