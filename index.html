@@ -2017,6 +2017,21 @@ body .a3-lang{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--botto
 .empty-typo{font-size:18px;margin:6px 0 4px}
 .empty-typo button{font:inherit;font-weight:800;color:#b45309;background:#fff7e0;border:1.5px solid #f59e0b;border-radius:999px;padding:10px 20px;cursor:pointer;min-height:48px}
 </style>
+<style id="a3-catalog-collapsed-v2">
+/* Owner 2026-12-26: filter wall must NEVER show by default (any entry path).
+   CSS-first (in head) so it is collapsed before JS runs / even if JS fails. */
+#catalog .catalog-stats,#catalog #a3PromoBanner,#catalog #subChips,#catalog .catalog-note,#catalog .active-filters{display:none!important}
+#catalog .tool-grid .tool-field:not(.tool-search){display:none!important}
+#catalog .a3-filter-extra{display:none!important}
+#catalog .a3-filter-extra.open{display:block!important}
+#catalog .a3-filter-extra.open #subChips{display:flex!important;flex-wrap:wrap!important}
+#catalog .a3-filter-extra.open #a3PromoBanner,#catalog .a3-filter-extra.open .catalog-note{display:block!important}
+#catalog .a3-filter-extra.open .active-filters.show{display:flex!important}
+#catalog .a3-filter-extra.open .tool-field{display:block!important}
+#catalog .filter-chips{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#catalog .filter-chips::-webkit-scrollbar{display:none}
+#catalog .filter-chips>*{flex:none!important}
+</style>
 </head>
 <body>
 
@@ -11048,6 +11063,24 @@ body{padding-bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--botto
       a.textContent=x[0]; menu.appendChild(a);
     });
   }
+})();
+</script>
+<script id="a3-catalog-collapsed-js-v2">
+(function(){
+  function closeFilter(){
+    var ex=document.getElementById('a3FilterExtra');
+    if(ex)ex.classList.remove('open');
+    var btn=document.getElementById('a3FilterBtn');
+    if(btn){btn.setAttribute('aria-expanded','false');btn.textContent='\u2699\uFE0F Filter';}
+  }
+  /* Any entry into catalog starts collapsed: home category/brand, bottom nav, chips */
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    if(t.closest('[data-a3cat],[data-a3brand],[data-hero-cat]')||t.closest('#catChips button')||t.closest('a[href="#catalog"]'))closeFilter();
+  },true);
+  window.addEventListener('hashchange',function(){if(location.hash==='#catalog')closeFilter();});
+  closeFilter();
 })();
 </script>
 </body>
