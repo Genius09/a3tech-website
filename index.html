@@ -12014,6 +12014,55 @@ fit();})();
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 @media(min-width:768px){body{padding-bottom:92px!important}}
 </style>
+<style id="a3-nav-tap-fix-20261227">
+/* Owner 2026-12-27 laptop: only Cart in bottom nav was tappable.
+   Nav must sit above every non-modal layer and receive clicks directly;
+   banners/trays that float at the bottom must never cover it. */
+.bottom-nav{z-index:9995!important;pointer-events:auto!important}
+.bottom-nav a{pointer-events:auto!important;cursor:pointer!important;position:relative!important;z-index:1!important;-webkit-tap-highlight-color:transparent}
+.bottom-nav a *{pointer-events:none!important}
+#a3Menu[hidden]{display:none!important}
+#compareModal:not(.open){display:none!important}
+#a3TrustModal:not(.open){display:none!important}
+.a3-upd{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;z-index:940!important}
+#compareTray{bottom:calc(88px + env(safe-area-inset-bottom,0px))!important;z-index:940!important}
+</style>
+<script id="a3-nav-tap-fix-js-20261227">
+(function(){
+  /* Explicit nav handlers: do not rely only on the global hash handler.
+     Home/Search -> home (Search also focuses the search box),
+     Categories -> #catalog, Orders -> #orders, Cart -> #pos-shop + cart. */
+  function go(id){
+    if(!id||id==='top'){
+      document.body.classList.remove('a3-sub');
+      document.querySelectorAll('main > .a3-view-on').forEach(function(n){n.classList.remove('a3-view-on');});
+      window.scrollTo(0,0);
+      return;
+    }
+    var target=document.getElementById(id);
+    if(!target)return;
+    document.querySelectorAll('main > .a3-view-on').forEach(function(n){n.classList.remove('a3-view-on');});
+    var sec=target.closest('main > *')||target;
+    sec.classList.add('a3-view-on');
+    document.body.classList.add('a3-sub');
+    var title=document.getElementById('a3BackTitle');
+    if(title)title.textContent=(id==='catalog'?'ပစ္စည်းဝယ်ရန်':id==='orders'?'Orders':'A³ TECHNOLOGY');
+    window.scrollTo(0,0);
+  }
+  document.querySelectorAll('.bottom-nav a').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href')||'';
+      if(href.charAt(0)!=='#')return;
+      e.preventDefault();
+      var id=href.slice(1);
+      go(id);
+      if(location.hash!==href){try{history.pushState(null,'',href);}catch(err){}}
+      document.querySelectorAll('.bottom-nav a').forEach(function(x){x.classList.toggle('active',x===a);});
+      /* Search focus + Cart open keep their existing handlers. */
+    });
+  });
+})();
+</script>
 </body>
 
 </html>
