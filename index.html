@@ -4663,17 +4663,50 @@ dialog{max-width:calc(100dvw - 24px)!important}
     return null;
   }
   function parseBudget(q){
-    var t = normalize(q).replace(/,/g,'');
+    var t = aiNorm(q).replace(/,/g,'');
     var m = t.match(/(\d+(?:\.\d+)?)\s*(သိန်း|lakh)/);
     if (m) return Math.round(parseFloat(m[1]) * 100000);
-    m = t.match(/(\d+(?:\.\d+)?)\s*(သောင်း)/);
+    m = t.match(/(\d+(?:\.\d+)?)\s*(သောင်း|ထောင်)/);
     if (m) return Math.round(parseFloat(m[1]) * 10000);
     m = t.match(/\b(\d{5,})\b/);
     if (m) return parseInt(m[1], 10);
     return null;
   }
+  /* A3 AI upgrade 2026-12-28: Myanmar spelling variants, context memory,
+     shop/app intents. Never invent price/stock; IC prices stay locked. */
+  var aiLastProduct=null, aiLastCategory=null;
+  function aiNorm(q){
+    var t=normalize(q);
+    var mm={'၀':'0','၁':'1','၂':'2','၃':'3','၄':'4','၅':'5','၆':'6','၇':'7','၈':'8','၉':'9'};
+    t=t.replace(/[၀-၉]/g,function(c){return mm[c];});
+    t=t.replace(/စျေး/g,'ဈေး').replace(/ဘလောက်/g,'ဘယ်လောက်')
+       .replace(/ဘယ်လောက်လဲ/g,'ဘယ်လောက်').replace(/ရှိသေးလား/g,'ရှိလား')
+       .replace(/ရသေးလား/g,'ရလား').replace(/ဖွင့်ချိန်/g,'ဖွင့်ချိန်')
+       .replace(/ဆိုင်ဖွင့်/g,'ဆိုင်ဖွင့်').replace(/ပိတ်ချိန်/g,'ပိတ်ချိန်');
+    return t;
+  }
   function faqAnswer(q){
-    var t = normalize(q);
+    var t = aiNorm(q);
+    if (/ဖွင့်ချိန်|ပိတ်ချိန်|ဆိုင်ဖွင့်|ဘယ်အချိန်.*ဖွင့်|opening hours|open.*time/.test(t))
+      return 'ဆိုင်ဖွင့်ချိန် — မနက် ၈:၀၀ မှ ညနေ ၆:၃၀ အထိ နေ့တိုင်း ဖွင့်ပါတယ်ခင်ဗျာ။';
+    if (/cod|အိမ်ရောက်ငွေချေ|ပစ္စည်းရောက်မှပေး|cash on delivery/.test(t))
+      return 'COD (ပစ္စည်းရောက်မှ ငွေချေ) ရပါတယ်ခင်ဗျာ။ ပို့ဆောင်ခကတော့ နေရာအလိုက် ကျသင့်ပါမယ်။ မှာယူခင် ပစ္စည်းရှိမရှိ ဆိုင်မှာ အတည်ပြုပေးပါ။';
+    if (/app download|download.*app|အက်ပ်ဒေါင်း|app.*ဒေါင်း|ဒေါင်းလုပ်/.test(t))
+      return 'App တွေကို တစ်နေရာတည်းက Download လုပ်နိုင်ပါတယ် — A3Tech App (Customer)၊ IC Finder၊ Glass Finder၊ A3 Technical Note ပါ။ အောက်က App Download ခလုတ်ကို နှိပ်ပါ။ Update လုပ်ရင် အဟောင်းကို မဖျက်ပါနဲ့ — အပေါ်က ထပ်တင်ပါ။';
+    if (/bundle|၉၉၀၀|9900|promotion|ပရိုမိုးရှင်း/.test(t))
+      return 'အထူး PROMOTION — Technician App ၃ ခု (IC Finder + Glass Finder + A3 Technical Note) · ၁ နှစ်လုံး 9,900 ကျပ်ပါခင်ဗျာ။ အကောင့်တစ်ခုတည်းနဲ့ App ၃ ခုလုံး သုံးနိုင်ပါတယ်။ ဝယ်ယူရန် ဆိုင်ဖုန်း 09669292623 ကို ဆက်သွယ်ပေးပါ။';
+    if (/ic finder/.test(t) && !/ဈေး|ဘယ်လောက်/.test(t))
+      return 'IC Finder မှာ Model 1,368 မျိုး ပါဝင်ပြီး Model အလိုက် IC နံပါတ်၊ IC အလိုက် တူညီသော Model တွေ ရှာနိုင်ပါတယ်ခင်ဗျာ။ အခမဲ့ ၅၀ ကြိမ် ရှာနိုင်ပါတယ်။ App Download မှာ ရယူနိုင်ပါတယ်။';
+    if (/glass finder/.test(t))
+      return 'Glass Finder က မှန်မကွဲ တူညီသော Model တွေ ရှာပေးတာပါ — အခမဲ့ပါခင်ဗျာ။ Model နာမည် ရိုက်ရှာရုံပါပဲ။ App Download မှာ ရယူနိုင်ပါတယ်။';
+    if (/technical note|ပြင်မှတ်စု/.test(t))
+      return 'A3 Technical Note မှာ Error ရှာရန်၊ ပြင်မှတ်စု ရေးရန်၊ Glass / IMEI စစ်ရန် ရပါတယ်ခင်ဗျာ။ App Download ကနေ ဖွင့်နိုင်ပါတယ်။';
+    if (/လျှော့ဈေး|discount|ဈေးလျှော့/.test(t))
+      return 'လျှော့ဈေး ရှိမရှိကို ပစ္စည်းအလိုက် ဆိုင်မှာ အတည်ပြုပေးပါခင်ဗျာ — မရှိတဲ့ လျှော့ဈေးကို ကျွန်တော် မပြောပါဘူး။ လိုချင်တဲ့ Model နာမည် ပြောပြရင် လက်ရှိဈေး ရှာပေးပါမယ်။';
+    if (/second.?hand|တစ်ပတ်ရစ်|အသုံးပြုပြီး.*ဖုန်း/.test(t))
+      return 'Second-hand ဖုန်း ရောင်းပါတယ်။ Paid ဖုန်းတွေမှာ Paid Lifetime Warranty ပါဝင်ပါတယ်။ လက်ရှိရှိတဲ့ Model နဲ့ ဈေးကို ဆိုင်မှာ အတည်ပြုပေးပါ — ဖုန်း 09669292623 ပါ။';
+    if (/ပစ္စည်းရှိလား|stock|လက်ကျန်/.test(t) && !/[a-z]+[0-9]+/i.test(t))
+      return 'ပစ္စည်းရှိမရှိ အတိအကျကို ဆိုင်မှာ အတည်ပြုပေးပါခင်ဗျာ။ Model နာမည် ပြောပြရင် ဈေးနှုန်း ရှာပေးပါမယ်။';
     if (/ပို့ဆောင်ခ|delivery|ပို့ခ/.test(t)) return 'ပို့ဆောင်ခ အခမဲ့ မဟုတ်ပါဘူး။ ပို့ဆောင်ခကို မှာယူတဲ့အချိန်မှာ ကျသင့်သလောက် ပေးဆောင်ရပါမယ်။\nဆိုင်မှာ ကိုယ်တိုင်လာထုတ်လို့လည်း ရပါတယ် — တိုက်-5 / အခန်း10၊ ဇီဇဝါအိမ်ယာနှင့် သံသုမာလမ်း၊ 15 ရပ်ကွက် / ဇီဇဝါလမ်း၊ ရန်ကုန်မြို့။ မှာယူပြီး နောက်တစ်နေ့မှ ၃ ရက်အတွင်း မနက် ၉ နာရီမှ ညနေ ၅ နာရီအတွင်း လာထုတ်ပေးပါ။';
     if (/လာထုတ်|pickup|လိပ်စာ|ဆိုင်ဘယ်မှာ|ဘယ်မှာလဲ/.test(t)) return 'ဆိုင်မှာ ကိုယ်တိုင်လာထုတ်လို့ ရပါတယ်။\nလိပ်စာ — တိုက်-5 / အခန်း10၊ ဇီဇဝါအိမ်ယာနှင့် သံသုမာလမ်း၊ 15 ရပ်ကွက် / ဇီဇဝါလမ်း၊ ရန်ကုန်မြို့။\nမှာယူပြီး နောက်တစ်နေ့မှ ၃ ရက်အတွင်း မနက် ၉ နာရီမှ ညနေ ၅ နာရီအတွင်း လာထုတ်ပေးပါ။';
     if (/ပြန်လဲ|ပြန်အမ်း|return|refund/.test(t)) return 'ဝယ်ပြီးပစ္စည်းကို ပြန်လဲခြင်း / ပြန်အမ်းခြင်း မရပါဘူး။ မဝယ်ခင် ပစ္စည်းအမျိုးအစားနဲ့ ဈေးနှုန်းကို သေချာစစ်ဆေးပေးပါ။';
@@ -4691,6 +4724,19 @@ dialog{max-width:calc(100dvw - 24px)!important}
     if (forcedProduct){
       return { text: productDetail(forcedProduct) + '\n\nမှာယူချင်ရင် ဆိုင်မှာ ပစ္စည်းရှိမရှိ အတည်ပြုပေးပါ။',
         actions: [{label:'ပစ္စည်းစာရင်းမှာ ကြည့်ရန်', catalogQuery:forcedProduct.name}].concat(orderActions(forcedProduct.name)) };
+    }
+    var ctxT = aiNorm(q);
+    if (aiLastProduct && /^(ဒါ|အဲဒါ|အဲ့ဒါ|ဒီဟာ|အဲဟာ)/.test(ctxT) &&
+        /(ဈေး|ဘယ်လောက်|ရှိလား|မှာချင်|order|ဝယ်ချင်)/.test(ctxT)) {
+      return { text: productDetail(aiLastProduct) + '\n\nပစ္စည်းရှိမရှိ ဆိုင်မှာ အတည်ပြုပေးပါ။',
+        actions:[{label:'ပစ္စည်းစာရင်းမှာ ကြည့်ရန်', catalogQuery:aiLastProduct.name}].concat(orderActions(aiLastProduct.name)) };
+    }
+    if (aiLastCategory && /(အသက်သာ|ဈေးအနည်း|cheapest|ဈေးကြီး|အကောင်းဆုံး)/.test(ctxT) && !detectCategory(q)) {
+      var sorted = PRODUCTS.filter(function(p){ return p.cat===aiLastCategory && p._min!=null; })
+        .sort(function(a,b){ return /ဈေးကြီး|အကောင်းဆုံး/.test(ctxT) ? b._min-a._min : a._min-b._min; }).slice(0,6);
+      if (sorted.length) return { text: CAT_LABELS[aiLastCategory] + ' ထဲက ' +
+        (/ဈေးကြီး|အကောင်းဆုံး/.test(ctxT)?'ဈေးအကြီးဆုံး':'အသက်သာဆုံး') + 'တွေပါ —\n' +
+        sorted.map(productLine).join('\n'), actions: orderActions(CAT_LABELS[aiLastCategory]) };
     }
     // IC (eMMC/CPU/UFS) prices are paid-license only: never answer them here.
     var icPriceT = normalize(q);
@@ -4725,6 +4771,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
 
     var budget = parseBudget(q);
     var category = detectCategory(q);
+    if (category) aiLastCategory = category;
     if (budget){
       var pool = PRODUCTS.filter(function(p){
         return p._min != null && p._min <= budget && (!category || p.cat === category);
@@ -4753,6 +4800,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
       .sort(function(a,b){ return b.score - a.score; });
     if (matches.length){
       var top = matches[0].p;
+      aiLastProduct = top; if (top.cat) aiLastCategory = top.cat;
       var related = matches.slice(1).filter(function(x){ return x.score >= Math.max(55, matches[0].score * 0.55); }).slice(0,4).map(function(x){ return x.p; });
       var text = productDetail(top);
       if (related.length){
@@ -4800,7 +4848,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
     document.getElementById('assistant').scrollIntoView({behavior:'smooth', block:'start'});
     ask(p.name + ' ဈေးနဲ့ အမျိုးအစားခွဲတွေ ပြောပြပါ', p);
   });
-  addMessage('မင်္ဂလာပါ။ ကျွန်တော်က A³ TECHNOLOGY AI ပါ။\nKBZPay ပစ္စည်း 278 မျိုးထဲက ဈေးနှုန်းနဲ့ အမျိုးအစားခွဲတွေကို ရှာဖြေပေးနိုင်ပါတယ်။\nModel နာမည်လေး ရိုက်မေးလိုက်ပါ။ ဥပမာ — “BW29 ဈေးဘယ်လောက်လဲ”', 'bot');
+  addMessage('မင်္ဂလာပါ။ ကျွန်တော်က A³ TECHNOLOGY AI ပါ။\nပစ္စည်းဈေးနှုန်း၊ ဆိုင်ဖွင့်ချိန်၊ COD၊ App Download နဲ့ Promotion အကြောင်း ဖြေပေးနိုင်ပါတယ်။\nModel နာမည်လေး ရိုက်မေးလိုက်ပါ။ ဥပမာ — “BW29 ဈေးဘယ်လောက်လဲ”', 'bot');
 
   var aiFloat = document.getElementById('aiFloat');
   var assistantSection = document.getElementById('assistant');
