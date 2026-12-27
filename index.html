@@ -12063,6 +12063,27 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
   });
 })();
 </script>
+<style id="a3-lightbox-fit-20261227">
+/* Owner 2026-12-27 laptop: enlarged product photo showed only half.
+   Cause: img width was fixed (92vw/max 560px) while max-height:72vh
+   clamped only the height, and the flex stage could not shrink below
+   the image, so the stage clipped the photo top/bottom on short
+   laptop screens. Now the photo auto-fits the space left between the
+   top bar and the name/price, whole photo always visible. */
+#a3Lb{height:100dvh;max-height:100dvh}
+#a3Lb .lb-top,#a3Lb .lb-info{flex:none}
+#a3Lb .lb-stage{flex:1 1 auto;min-height:0;min-width:0;padding:4px 12px}
+#a3Lb img{width:auto;height:auto;max-width:min(92vw,560px);max-height:calc(100dvh - 215px);object-fit:contain}
+@media(max-height:560px){
+  #a3Lb .lb-top{padding:6px 12px}
+  #a3Lb .lb-close{width:40px;height:40px;font-size:20px}
+  #a3Lb .lb-info{padding:6px 14px 12px}
+  #a3Lb .lb-name{font-size:16px}
+  #a3Lb .lb-price{font-size:18px;margin-top:2px}
+  #a3Lb .lb-hint{display:none}
+  #a3Lb img{max-height:calc(100dvh - 150px)}
+}
+</style>
 </body>
 
 </html>
