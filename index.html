@@ -6363,7 +6363,7 @@ function icfSearchModels(q,brand,field,favOnly){
     var ok=true;
     for(var t=0;t<qt.length;t++){
       var tok=qt[t],tokC=icfCompact(tok);
-      if(hay.indexOf(tok)<0&&!(tokC.length>=3&&hayCompact.indexOf(tokC)>=0)){ok=false;break;}
+      if(!icfTokenHit(tok,hay,hayCompact)){ok=false;break;}
     }
     if(!ok) continue;
     var nameN=icfNorm(r[2]),score=0;
@@ -6729,7 +6729,7 @@ function icfSearchIcs(q,group,cat){
     var hay=icfNorm(hayRaw),hayC=icfCompact(hayRaw),ok=true;
     for(var t=0;t<qt.length;t++){
       var tokC=icfCompact(qt[t]);
-      if(hay.indexOf(qt[t])<0&&!(tokC.length>=3&&hayC.indexOf(tokC)>=0)){ok=false;break;}
+      if(!icfTokenHit(qt[t],hay,hayC)){ok=false;break;}
     }
     if(!ok) continue;
     var partC=icfCompact(e.part),qC=icfCompact(q),score=0;
@@ -7163,6 +7163,18 @@ var ICF_FIELDS=[
 ];
 function icfNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\u1000-\u109f]+/g,' ').replace(/\s+/g,' ').trim();}
 function icfCompact(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');}
+/* Technician alias names -> stored part number (MT6358W=MT6358VW,
+   MU106x01=S2MU106, PM1632 is a miswriting of PMI632, UMP510G=SC2730G). */
+var ICF_ALIAS={mt6358w:['mt6358vw'],mt6358vw:['mt6358w'],mu106:['s2mu106'],
+ mu106x01:['s2mu106'],s2mu106:['mu106'],pm1632:['pmi632'],
+ ump510g:['sc2730g'],ump510:['sc2730'],sc2730g:['ump510g'],
+ mt6360p:['mt6360'],pm8350c:['pm8350','pm8350b']};
+function icfTokenHit(tok,hay,hayC){
+  var alts=[tok].concat(ICF_ALIAS[icfCompact(tok)]||[]);
+  for(var i=0;i<alts.length;i++){var ac=icfCompact(alts[i]);
+    if(hay.indexOf(alts[i])>=0||(ac.length>=3&&hayC.indexOf(ac)>=0))return true;}
+  return false;
+}
 function icfFieldOf(q){
   var l=q.toLowerCase();
   for(var i=0;i<ICF_FIELDS.length;i++){
