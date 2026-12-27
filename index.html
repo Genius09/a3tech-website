@@ -11409,7 +11409,7 @@ stage.addEventListener('touchend',function(e){
   }
   function tsReset() { tsToken = ''; try { if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }
   function viewSignup() {
-    head('အကောင့်ဖွင့်ရန်', 'တစ်ခါဖွင့်ထားရင် နောက်ဝယ်ရင် လွယ်ပါတယ်');
+    head('အကောင့်ဖွင့်ရန်', 'ဝယ်ယူရန် အကောင့်ဖွင့်ပေးပါ — တစ်ခါဖွင့်ထားရင် နောက်ဝယ်ရင် လွယ်ပါတယ်');
     bodyEl.innerHTML = '<div class="a3c-panel">'
       + '<label>နာမည်</label><input id="a3cName" autocomplete="name" placeholder="နာမည် ရေးပါ">'
       + '<label>ဖုန်းနံပါတ်</label><input id="a3cPhone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">'
@@ -11592,7 +11592,7 @@ stage.addEventListener('touchend',function(e){
     open: open,
     ensure: function (cb) {
       if (customer && token) { cb(customer); return; }
-      pendingCb = cb; open('login');
+      pendingCb = cb; open('signup');
     },
     onChange: function (fn) { listeners.push(fn); }
   };
@@ -12006,6 +12006,13 @@ fit();})();
   .a3-trend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+</style>
+<style id="a3-hide-call-account-bar-20261227">
+/* Owner 2026-12-27: hide Call + Account bar; buying opens account signup. */
+.a3-sticky-cta{display:none!important}
+#a3custBtn{display:none!important}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+@media(min-width:768px){body{padding-bottom:92px!important}}
 </style>
 </body>
 
