@@ -11268,7 +11268,7 @@ stage.addEventListener('touchend',function(e){
     + '.a3c-head p{margin:6px 0 0;opacity:.85;font-size:14px}'
     + '.a3c-x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:0;'
     + 'background:rgba(255,255,255,.16);color:#fff;font-size:19px;cursor:pointer}'
-    + '.a3c-body{padding:20px 18px 24px}'
+    + '.a3c-body{padding:20px 18px 24px}@media(max-width:430px){.a3c-body{padding:16px 8px 20px}.a3c-panel{padding:18px 10px}}'
     + '.a3c-panel{background:#fff;border-radius:22px;padding:20px 18px;box-shadow:0 8px 24px rgba(10,36,86,.08)}'
     + '.a3c-panel label{display:block;font-weight:700;font-size:14px;color:#0a2456;margin:14px 0 6px}'
     + '.a3c-panel label:first-child{margin-top:0}'
@@ -11371,7 +11371,7 @@ stage.addEventListener('touchend',function(e){
   var TS_SITEKEY = '0x4AAAAAAHEBljX4QrITtThV';
   var tsToken = '', tsWidgetId = null;
   function tsEnabled() { var h = location.hostname; return h === 'a3techmm.com' || h === 'www.a3techmm.com' || h === 'a3-pos-ecommerce.a3techmm.workers.dev'; }
-  function tsHtml() { return tsEnabled() ? '<div id="a3cTurnstile" style="margin:12px 0;display:flex;justify-content:center;align-items:center;min-height:65px"><span class="a3c-muted">Bot စစ်ဆေးမှု ဖွင့်နေပါတယ်… ခဏစောင့်ပါ</span></div>' : ''; }
+  function tsHtml() { return tsEnabled() ? '<div id="a3cTurnstile" style="margin:12px 0;display:flex;justify-content:center;align-items:center;min-height:65px;width:100%;max-width:100%;box-sizing:border-box;overflow:hidden"><span class="a3c-muted">Bot စစ်ဆေးမှု ဖွင့်နေပါတယ်… ခဏစောင့်ပါ</span></div>' : ''; }
   function tsRender() {
     tsToken = ''; tsWidgetId = null;
     if (!tsEnabled()) return;
@@ -11381,7 +11381,7 @@ stage.addEventListener('touchend',function(e){
       if (drawn || !el.isConnected) return;
       if (!window.turnstile || !window.turnstile.render) return;
       drawn = true; el.innerHTML = '';
-      try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', size: 'flexible', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; try { window.turnstile.reset(tsWidgetId); } catch (e) {} }, 'error-callback': function () { tsToken = ''; setTimeout(function () { try { if (el.isConnected && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }, 2000); } }); }
+      try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', size: (el.clientWidth >= 300 ? 'flexible' : 'compact'), callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; try { window.turnstile.reset(tsWidgetId); } catch (e) {} }, 'error-callback': function (code) { tsToken = ''; msg('Bot စစ်ဆေးမှု အမှား (' + code + ') — ပြန်ကြိုးစားနေပါတယ်၊ ခဏစောင့်ပေးပါ'); setTimeout(function () { try { if (el.isConnected && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }, 2000); } }); }
       catch (e) { drawn = false; }
     }
     if (!document.querySelector('script[data-a3-turnstile]')) {
