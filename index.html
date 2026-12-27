@@ -11371,22 +11371,41 @@ stage.addEventListener('touchend',function(e){
   var TS_SITEKEY = '0x4AAAAAAHEBljX4QrITtThV';
   var tsToken = '', tsWidgetId = null;
   function tsEnabled() { var h = location.hostname; return h === 'a3techmm.com' || h === 'www.a3techmm.com' || h === 'a3-pos-ecommerce.a3techmm.workers.dev'; }
-  function tsHtml() { return tsEnabled() ? '<div id="a3cTurnstile" style="margin:12px 0;display:flex;justify-content:center;min-height:65px"></div>' : ''; }
+  function tsHtml() { return tsEnabled() ? '<div id="a3cTurnstile" style="margin:12px 0;display:flex;justify-content:center;align-items:center;min-height:65px"><span class="a3c-muted">Bot စစ်ဆေးမှု ဖွင့်နေပါတယ်… ခဏစောင့်ပါ</span></div>' : ''; }
   function tsRender() {
     tsToken = ''; tsWidgetId = null;
     if (!tsEnabled()) return;
     var el = bodyEl.querySelector('#a3cTurnstile'); if (!el) return;
-    function draw() { try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } }); } catch (e) {} }
-    if (window.turnstile) { draw(); return; }
+    var drawn = false;
+    function draw() {
+      if (drawn || !el.isConnected) return;
+      if (!window.turnstile || !window.turnstile.render) return;
+      drawn = true; el.innerHTML = '';
+      try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } }); }
+      catch (e) { drawn = false; }
+    }
     if (!document.querySelector('script[data-a3-turnstile]')) {
       var s = document.createElement('script');
       s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       s.async = true; s.defer = true; s.setAttribute('data-a3-turnstile', '1');
-      s.onload = draw; document.head.appendChild(s);
-    } else {
-      var iv = setInterval(function () { if (window.turnstile) { clearInterval(iv); draw(); } }, 200);
-      setTimeout(function () { clearInterval(iv); }, 10000);
+      s.onerror = function () { s.remove(); if (el.isConnected) el.innerHTML = '<span class="a3c-muted">Bot စစ်ဆေးမှု မပွင့်ပါ — Internet စစ်ပြီး ပြန်ဖွင့်ပေးပါ</span>'; };
+      document.head.appendChild(s);
     }
+    /* api.js onload can fire before window.turnstile is ready, so always poll */
+    var tries = 0;
+    var iv = setInterval(function () {
+      draw();
+      if (drawn || !el.isConnected || ++tries > 75) {
+        clearInterval(iv);
+        if (!drawn && el.isConnected) el.innerHTML = '<span class="a3c-muted">Bot စစ်ဆေးမှု ကြာနေပါတယ် — Internet စစ်ပြီး ပြန်ဖွင့်ပေးပါ</span>';
+      }
+    }, 200);
+    draw();
+  }
+  function tsReady() {
+    if (!tsEnabled() || tsToken) return true;
+    msg('⏳ Bot စစ်ဆေးမှု အမှန်ခြစ် ပေါ်တဲ့အထိ ခဏစောင့်ပြီး ပြန်နှိပ်ပေးပါ');
+    return false;
   }
   function tsReset() { tsToken = ''; try { if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }
   function viewSignup() {
@@ -11403,6 +11422,7 @@ stage.addEventListener('touchend',function(e){
     bodyEl.querySelector('#a3cAlt').onclick = viewLogin;
     tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
+      if (!tsReady()) return;
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/signup', { method: 'POST', body: {
         turnstile_token: tsToken,
@@ -11429,6 +11449,7 @@ stage.addEventListener('touchend',function(e){
     bodyEl.querySelector('#a3cForgot').onclick = viewRecovery;
     tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
+      if (!tsReady()) return;
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/login', { method: 'POST', body: {
         turnstile_token: tsToken,
@@ -11453,6 +11474,7 @@ stage.addEventListener('touchend',function(e){
     bodyEl.querySelector('#a3cAlt').onclick = viewLogin;
     tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
+      if (!tsReady()) return;
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/recovery', { method: 'POST', body: {
         turnstile_token: tsToken,
