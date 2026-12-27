@@ -12100,6 +12100,22 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
   #a3Lb img{max-height:calc(100dvh - 150px)}
 }
 </style>
+<style id="a3-five-cards-20261228">
+/* Owner 2026-12-28: arrange the remaining 5 home cards nicely.
+   Phone: 3 on top + 2 centred below (6-column grid, each card spans 2,
+   the bottom pair starts at column 2 so no empty gap on the right).
+   Laptop/tablet >=768px: all 5 in one equal row. */
+@media(max-width:767px){
+  .home-simple .a3-choice-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+  .home-simple .a3-choice{grid-column:span 2}
+  .home-simple .a3-choice:nth-child(7){grid-column:2/span 2}
+  .home-simple .a3-choice:nth-child(8){grid-column:4/span 2}
+}
+@media(min-width:768px){
+  .home-simple .a3-choice-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .home-simple .a3-choice{grid-column:auto!important}
+}
+</style>
 </body>
 
 </html>
