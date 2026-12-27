@@ -11367,6 +11367,28 @@ stage.addEventListener('touchend',function(e){
       else viewOrders();
     };
   }
+  /* Cloudflare Turnstile bot check — website only (app WebView is file://, server enforces same origins) */
+  var TS_SITEKEY = '0x4AAAAAAHEBljX4QrITtThV';
+  var tsToken = '', tsWidgetId = null;
+  function tsEnabled() { var h = location.hostname; return h === 'a3techmm.com' || h === 'www.a3techmm.com' || h === 'a3-pos-ecommerce.a3techmm.workers.dev'; }
+  function tsHtml() { return tsEnabled() ? '<div id="a3cTurnstile" style="margin:12px 0;display:flex;justify-content:center;min-height:65px"></div>' : ''; }
+  function tsRender() {
+    tsToken = ''; tsWidgetId = null;
+    if (!tsEnabled()) return;
+    var el = bodyEl.querySelector('#a3cTurnstile'); if (!el) return;
+    function draw() { try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } }); } catch (e) {} }
+    if (window.turnstile) { draw(); return; }
+    if (!document.querySelector('script[data-a3-turnstile]')) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true; s.defer = true; s.setAttribute('data-a3-turnstile', '1');
+      s.onload = draw; document.head.appendChild(s);
+    } else {
+      var iv = setInterval(function () { if (window.turnstile) { clearInterval(iv); draw(); } }, 200);
+      setTimeout(function () { clearInterval(iv); }, 10000);
+    }
+  }
+  function tsReset() { tsToken = ''; try { if (window.turnstile && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }
   function viewSignup() {
     head('အကောင့်ဖွင့်ရန်', 'တစ်ခါဖွင့်ထားရင် နောက်ဝယ်ရင် လွယ်ပါတယ်');
     bodyEl.innerHTML = '<div class="a3c-panel">'
@@ -11374,20 +11396,23 @@ stage.addEventListener('touchend',function(e){
       + '<label>ဖုန်းနံပါတ်</label><input id="a3cPhone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">'
       + '<label>Password (အနည်းဆုံး ၈ လုံး)</label><input id="a3cPass" type="password" autocomplete="new-password" placeholder="••••••••">'
       + '<label>လိပ်စာ</label><input id="a3cAddr" autocomplete="street-address" placeholder="ပို့ပေးရမည့် လိပ်စာ">'
+      + tsHtml()
       + '<div class="a3c-msg"></div>'
       + '<button class="a3c-main" id="a3cGo">အကောင့်ဖွင့်မည်</button>'
       + '<button class="a3c-ghost" id="a3cAlt">အကောင့်ရှိပြီးသား — ဝင်မည်</button></div>';
     bodyEl.querySelector('#a3cAlt').onclick = viewLogin;
+    tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/signup', { method: 'POST', body: {
+        turnstile_token: tsToken,
         shop_slug: 'a3tech',
         name: bodyEl.querySelector('#a3cName').value.trim(),
         phone: bodyEl.querySelector('#a3cPhone').value.trim(),
         password: bodyEl.querySelector('#a3cPass').value,
         address: bodyEl.querySelector('#a3cAddr').value.trim()
       } }).then(function (d) { doneAuth(d, d.recovery_code); })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'အကောင့်ဖွင့်မည်'; msg('⚠️ ' + e.message); });
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'အကောင့်ဖွင့်မည်'; tsReset(); msg('⚠️ ' + e.message); });
     };
   }
   function viewLogin() {
@@ -11395,20 +11420,23 @@ stage.addEventListener('touchend',function(e){
     bodyEl.innerHTML = '<div class="a3c-panel">'
       + '<label>ဖုန်းနံပါတ်</label><input id="a3cPhone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx">'
       + '<label>Password</label><input id="a3cPass" type="password" autocomplete="current-password" placeholder="••••••••">'
+      + tsHtml()
       + '<div class="a3c-msg"></div>'
       + '<button class="a3c-main" id="a3cGo">အကောင့်ဝင်မည်</button>'
       + '<button class="a3c-ghost" id="a3cAlt">အကောင့်အသစ် ဖွင့်မည်</button>'
       + '<button class="a3c-link" id="a3cForgot">Password မေ့သွားလား?</button></div>';
     bodyEl.querySelector('#a3cAlt').onclick = viewSignup;
     bodyEl.querySelector('#a3cForgot').onclick = viewRecovery;
+    tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/login', { method: 'POST', body: {
+        turnstile_token: tsToken,
         shop_slug: 'a3tech',
         phone: bodyEl.querySelector('#a3cPhone').value.trim(),
         password: bodyEl.querySelector('#a3cPass').value
       } }).then(function (d) { doneAuth(d); })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'အကောင့်ဝင်မည်'; msg('⚠️ ' + e.message); });
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'အကောင့်ဝင်မည်'; tsReset(); msg('⚠️ ' + e.message); });
     };
   }
   function viewRecovery() {
@@ -11417,20 +11445,23 @@ stage.addEventListener('touchend',function(e){
       + '<label>ဖုန်းနံပါတ်</label><input id="a3cPhone" inputmode="tel" placeholder="09xxxxxxxxx">'
       + '<label>Recovery Code</label><input id="a3cCode" placeholder="A3R-XXXX-XXXX">'
       + '<label>Password အသစ် (အနည်းဆုံး ၈ လုံး)</label><input id="a3cPass" type="password" autocomplete="new-password">'
+      + tsHtml()
       + '<div class="a3c-msg"></div>'
       + '<button class="a3c-main" id="a3cGo">Password အသစ် သတ်မှတ်မည်</button>'
       + '<p class="a3c-muted" style="margin-top:14px">Code မရှိတော့ရင် ဆိုင်ကို ဆက်သွယ်ပါ — 📞 09669292623</p>'
       + '<button class="a3c-link" id="a3cAlt">ဝင်ရန် ပြန်သွားမည်</button></div>';
     bodyEl.querySelector('#a3cAlt').onclick = viewLogin;
+    tsRender();
     bodyEl.querySelector('#a3cGo').onclick = function () {
       var btn = this; btn.disabled = true; btn.textContent = 'ခဏစောင့်ပါ…';
       api('/api/customer/recovery', { method: 'POST', body: {
+        turnstile_token: tsToken,
         shop_slug: 'a3tech',
         phone: bodyEl.querySelector('#a3cPhone').value.trim(),
         recovery_code: bodyEl.querySelector('#a3cCode').value.trim(),
         new_password: bodyEl.querySelector('#a3cPass').value
       } }).then(function (d) { doneAuth(d, d.recovery_code); })
-      .catch(function (e) { btn.disabled = false; btn.textContent = 'Password အသစ် သတ်မှတ်မည်'; msg('⚠️ ' + e.message); });
+      .catch(function (e) { btn.disabled = false; btn.textContent = 'Password အသစ် သတ်မှတ်မည်'; tsReset(); msg('⚠️ ' + e.message); });
     };
   }
   function viewOrders() {
