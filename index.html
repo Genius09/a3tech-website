@@ -11966,6 +11966,47 @@ fit();})();
   .a3-trend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
 </style>
+<style id="a3-laptop-fix-20261227b">
+/* Owner 2026-12-27 laptop: Order/Cart/Search half-visible.
+   Root cause: old .bottom-nav{left:50%;transform:translateX(-50%)} kept its
+   transform at 821-1023px while a later rule forced left:0, shifting the nav
+   half its width off-screen. Laptop scaling often lands in 768-1023px, so the
+   full desktop layout now starts at 768px, not 1024px. Phone (<768) unchanged. */
+@media(max-width:767px){
+  .bottom-nav{left:0!important;right:0!important;width:auto!important;transform:none!important}
+}
+@media(min-width:768px){
+  body{padding-bottom:142px!important}
+  .wrap{max-width:1120px!important;padding-left:24px!important;padding-right:24px!important}
+  .home-simple{background:linear-gradient(180deg,#071a38 0,#071a38 500px,#eef2f8 500px,#eef2f8 100%)!important;padding:30px 0 44px!important}
+  .home-simple .wrap{max-width:1120px!important}
+  .home-simple .hs-logo{width:80px!important;height:80px!important}
+  .home-simple h1{font-size:34px!important}
+  .home-simple .hero-search-wrap{max-width:720px!important;margin:16px auto 16px!important}
+  .a3-main-apps{gap:14px!important;margin-bottom:14px!important}
+  .a3-main-app{height:108px!important;min-height:108px!important;padding:18px 20px!important;border-radius:22px!important}
+  .a3-main-app b{font-size:20px!important}
+  .a3-main-app small{font-size:13.5px!important}
+  .home-simple .a3-choice-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:100px!important;gap:12px!important}
+  .home-simple .a3-choice{height:100px!important;min-height:100px!important;max-height:100px!important}
+  .home-simple .a3-choice b{font-size:15.5px!important}
+  .home-simple .a3-appdl{padding:22px 20px 20px!important;margin-bottom:22px!important}
+  .home-simple .a3-appdl-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+  .home-simple .a3-appdl-main{grid-column:auto!important}
+  .home-simple .a3-appdl-btn{min-height:112px!important;padding:18px 16px!important}
+  .home-simple .a3-appdl-btn b{font-size:18px!important}
+  .a3-sticky-cta{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(720px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;bottom:72px!important;border-radius:16px!important;padding:6px!important;box-shadow:0 10px 30px rgba(7,26,56,.22)!important}
+  .a3-sticky-cta a,.a3-sticky-cta button{min-height:42px!important}
+  .bottom-nav{left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:min(720px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important;bottom:10px!important;height:56px!important;border:1.5px solid #d7e0ee!important;border-radius:16px!important;box-shadow:0 10px 30px rgba(7,26,56,.20)!important;padding:4px 8px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  .bottom-nav a{min-width:0!important;min-height:0!important;font-size:12.5px!important;overflow:hidden}
+}
+@media(min-width:768px) and (max-width:1023px){
+  .home-simple .wrap{max-width:960px!important}
+  .a3-cat-grid,.a3-brand-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  .a3-trend-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style>
 </body>
 
 </html>
