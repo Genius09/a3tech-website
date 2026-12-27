@@ -11381,7 +11381,7 @@ stage.addEventListener('touchend',function(e){
       if (drawn || !el.isConnected) return;
       if (!window.turnstile || !window.turnstile.render) return;
       drawn = true; el.innerHTML = '';
-      try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; }, 'error-callback': function () { tsToken = ''; } }); }
+      try { tsWidgetId = window.turnstile.render(el, { sitekey: TS_SITEKEY, theme: 'auto', size: 'flexible', callback: function (t) { tsToken = t; }, 'expired-callback': function () { tsToken = ''; try { window.turnstile.reset(tsWidgetId); } catch (e) {} }, 'error-callback': function () { tsToken = ''; setTimeout(function () { try { if (el.isConnected && tsWidgetId !== null) window.turnstile.reset(tsWidgetId); } catch (e) {} }, 2000); } }); }
       catch (e) { drawn = false; }
     }
     if (!document.querySelector('script[data-a3-turnstile]')) {
