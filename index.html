@@ -606,6 +606,9 @@
     font-weight:800;padding:0 22px;min-height:52px;
   }
   .chat-send:hover{filter:brightness(1.1)}
+  .chat-tool{flex:none;width:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:20px;cursor:pointer}
+  .chat-tool.rec{background:#c62828;color:#fff}
+  .msg img.chat-photo{max-width:180px;border-radius:12px;display:block}
   .ai-float{
     position:fixed;right:18px;z-index:60;text-decoration:none;
     bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
@@ -2767,7 +2770,10 @@ dialog{max-width:calc(100dvw - 24px)!important}
           </div>
           <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
           <form class="chat-form" id="chatForm" autocomplete="off">
-            <input id="chatInput" type="text" placeholder="ဥပမာ — BW29 ဈေးဘယ်လောက်လဲ" aria-label="AI ကို မေးရန်" />
+            <button class="chat-tool" id="chatMic" type="button" aria-label="အသံနဲ့ မေးရန်" title="အသံနဲ့ မေးရန်">🎤</button>
+            <button class="chat-tool" id="chatPhotoBtn" type="button" aria-label="ပုံပို့ပြီး ရှာရန်" title="ပုံပို့ပြီး ရှာရန်">📷</button>
+            <input id="chatPhoto" type="file" accept="image/*" hidden />
+            <input id="chatInput" type="text" placeholder="ရိုက်မေးပါ / 🎤 အသံ / 📷 ပုံ" aria-label="AI ကို မေးရန်" />
             <button class="chat-send" type="submit">မေးရန်</button>
           </form>
         </div>
@@ -4840,6 +4846,49 @@ dialog{max-width:calc(100dvw - 24px)!important}
   document.querySelectorAll('.quick-q').forEach(function(btn){
     btn.addEventListener('click', function(){ ask(btn.getAttribute('data-question')); });
   });
+  /* Voice + photo AI 2026-12-28: speech my-MM; photo OCR on-device (lazy CDN), never uploaded */
+  (function(){
+    var mic=document.getElementById('chatMic'), pBtn=document.getElementById('chatPhotoBtn'), pIn=document.getElementById('chatPhoto');
+    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(mic) mic.addEventListener('click',function(){
+      if(!SR){ addMessage('ဒီ Browser မှာ အသံနဲ့ မေးတာ မရပါဘူးခင်ဗျာ။ Chrome မှာ ဖွင့်ပြီး 🎤 နှိပ်ကြည့်ပါ၊ ဒါမှမဟုတ် စာရိုက်မေးပါ။','bot',orderActions('အသံနဲ့ မေးရန်')); return; }
+      var r=new SR(); r.lang='my-MM'; r.interimResults=true; r.maxAlternatives=1;
+      mic.classList.add('rec'); mic.textContent='⏹️';
+      addMessage('🎤 နားထောင်နေပါတယ် — Model နာမည် ပြောပါ။ ဥပမာ “BW29 ဈေးဘယ်လောက်လဲ”','bot');
+      var done=false;
+      r.onresult=function(e){ var t=''; for(var i=0;i<e.results.length;i++) t+=e.results[i][0].transcript;
+        chatInput.value=t;
+        if(e.results[e.results.length-1].isFinal && t.trim() && !done){ done=true; ask(t.trim()); chatInput.value=''; } };
+      r.onerror=function(e){ if(!done) addMessage('အသံ မကြားရပါဘူးခင်ဗျာ ('+(e.error||'error')+')။ Mic ခွင့်ပြုချက် ပေးပြီး ထပ်ပြောကြည့်ပါ၊ ဒါမှမဟုတ် စာရိုက်မေးပါ။','bot'); };
+      r.onend=function(){ mic.classList.remove('rec'); mic.textContent='🎤'; };
+      try{ r.start(); }catch(e){ mic.classList.remove('rec'); mic.textContent='🎤'; }
+    });
+    function photoFail(){ addMessage('ပုံထဲက Model နာမည် မဖတ်နိုင်ပါဘူးခင်ဗျာ။ Model စာလုံး ရှင်းရှင်းပါတဲ့ ပုံ ထပ်ပို့ပါ၊ ဒါမှမဟုတ် Model နာမည် ရိုက်မေးပါ။ ဆိုင်ကို ပုံတိုက်ရိုက် ပို့ချင်ရင် Telegram သုံးပါ။','bot',orderActions('ပုံပို့ပြီး မေးရန်')); }
+    if(pBtn&&pIn){
+      pBtn.addEventListener('click',function(){ pIn.click(); });
+      pIn.addEventListener('change',function(){
+        var f=pIn.files&&pIn.files[0]; pIn.value=''; if(!f) return;
+        var url=URL.createObjectURL(f);
+        var div=addMessage('📷 ပုံ ရပါပြီ — Model နာမည် ဖတ်နေပါတယ်…','user');
+        var img=document.createElement('img'); img.className='chat-photo'; img.src=url; img.alt='ပို့ထားသောပုံ'; div.appendChild(img);
+        messagesEl.scrollTop=messagesEl.scrollHeight;
+        function ocr(){
+          if(!window.Tesseract){ photoFail(); return; }
+          window.Tesseract.recognize(f,'eng').then(function(res){
+            var text=((res&&res.data&&res.data.text)||'').replace(/\s+/g,' ').trim();
+            var codes=text.match(/[A-Za-z]{1,5}[- ]?\d{2,4}[A-Za-z0-9-]*/g)||[];
+            var q=codes.length?codes.slice(0,3).join(' '):text.slice(0,80);
+            if(q && /[A-Za-z0-9]/.test(q)){ addMessage('ပုံထဲက ဖတ်ရတာ — “'+q+'” ပါ။ ရှာပေးပါမယ်။','bot'); ask(q+' ဈေးဘယ်လောက်လဲ'); }
+            else photoFail();
+          }).catch(photoFail);
+        }
+        if(window.Tesseract) ocr();
+        else { var sc=document.createElement('script');
+          sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+          sc.onload=ocr; sc.onerror=photoFail; document.head.appendChild(sc); }
+      });
+    }
+  })();
   grid.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('[data-ask-product]') : null;
     if (!btn) return;
@@ -4848,7 +4897,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
     document.getElementById('assistant').scrollIntoView({behavior:'smooth', block:'start'});
     ask(p.name + ' ဈေးနဲ့ အမျိုးအစားခွဲတွေ ပြောပြပါ', p);
   });
-  addMessage('မင်္ဂလာပါ။ ကျွန်တော်က A³ TECHNOLOGY AI ပါ။\nပစ္စည်းဈေးနှုန်း၊ ဆိုင်ဖွင့်ချိန်၊ COD၊ App Download နဲ့ Promotion အကြောင်း ဖြေပေးနိုင်ပါတယ်။\nModel နာမည်လေး ရိုက်မေးလိုက်ပါ။ ဥပမာ — “BW29 ဈေးဘယ်လောက်လဲ”', 'bot');
+  addMessage('မင်္ဂလာပါ။ ကျွန်တော်က A³ TECHNOLOGY AI ပါ။\nပစ္စည်းဈေးနှုန်း၊ ဆိုင်ဖွင့်ချိန်၊ COD၊ App Download နဲ့ Promotion အကြောင်း ဖြေပေးနိုင်ပါတယ်။\nModel နာမည်လေး ရိုက်မေးပါ၊ 🎤 အသံနဲ့ မေးပါ၊ 📷 ပုံပို့ပြီး ရှာပါ။ ဥပမာ — “BW29 ဈေးဘယ်လောက်လဲ”', 'bot');
 
   var aiFloat = document.getElementById('aiFloat');
   var assistantSection = document.getElementById('assistant');
