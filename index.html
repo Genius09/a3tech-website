@@ -12645,6 +12645,77 @@ function startOrder(name){
 }
 })();
 </script>
+
+<script id="a3-digi-admin-20261228">
+/* Digital License list is owner-managed in Admin Panel.
+   Fetch active items; update prices/descriptions, hide removed,
+   add new items. Static cards stay as fallback if fetch fails. */
+(function(){'use strict';
+var sec=document.getElementById('digital-license');if(!sec)return;
+var grid=sec.querySelector('.a3-digi-grid');if(!grid)return;
+function nameOf(c){var h=c.querySelector('h4');return h?h.textContent.trim():'';}
+function msg(name,cust){return 'မင်္ဂလာပါ AAA TECH ခင်ဗျာ။ '+name+' License မှာယူချင်ပါတယ်။\nPlan/သက်တမ်း: \nEmail/Account: \nအမည်: '+((cust&&cust.name)||'')+'\nဖုန်း: '+((cust&&cust.phone)||'')+'\nငွေချေပြီး Slip ပို့ပေးပါမယ်။ ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိ အတည်ပြုပေးပါ။ (Password မပို့ပါနဲ့)';}
+function copy(t){try{if(navigator.clipboard)navigator.clipboard.writeText(t);}catch(e){}}
+function openSheet(name){
+  function show(cust){
+    var sheet=document.getElementById('a3d6Sheet');if(!sheet)return;
+    var m=msg(name,cust);
+    var title=sheet.querySelector('#a3d6Title');if(title)title.textContent=name+' မှာယူရန်';
+    var tg=sheet.querySelector('#a3d6Tg');
+    if(tg){tg.href='https://t.me/athreetech?text='+encodeURIComponent(m);
+      tg.onclick=function(){copy(m);sheet.classList.remove('open');};}
+    var vb=sheet.querySelector('#a3d6Vb');
+    if(vb){vb.onclick=function(){copy(m);sheet.classList.remove('open');
+      var n=document.getElementById('a3DigiNote');
+      if(n)n.textContent=name+' မေးမြန်းစာကို ကူးယူပြီးပါပြီ ✓ — Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။';};}
+    sheet.classList.add('open');
+  }
+  if(window.A3Cust&&A3Cust.ensure)A3Cust.ensure(function(c){if(c)show(c);});
+  else show(null);
+}
+fetch('https://a3-admin-panel.a3techmm.workers.dev/api/public/licenses',{cache:'no-store'})
+.then(function(r){return r.json();}).then(function(j){
+  if(!j||!j.ok||!Array.isArray(j.items)||!j.items.length)return;
+  var byName={};
+  Array.prototype.slice.call(grid.children).forEach(function(c){byName[nameOf(c).toLowerCase()]=c;});
+  var keep={};
+  j.items.forEach(function(it){
+    var key=String(it.name||'').trim().toLowerCase();if(!key)return;keep[key]=1;
+    var card=byName[key];
+    if(!card){
+      var base=grid.children[0];if(!base)return;
+      card=base.cloneNode(true);
+      var img=card.querySelector('.a3-digi-img');
+      if(img){img.removeAttribute('data-digi-img');img.removeAttribute('style');
+        img.src=it.img||'icon-192.svg';img.alt=it.name;}
+      var h=card.querySelector('h4');if(h)h.textContent=it.name;
+      var order=card.querySelector('.a3d6-order');
+      if(order){order.setAttribute('aria-label',it.name+' မှာယူရန်');
+        order.onclick=function(){openSheet(it.name);};}
+      card.querySelectorAll('[data-a3-digi]').forEach(function(a){
+        a.setAttribute('data-a3-digi',it.name);
+        a.setAttribute('aria-label',it.name+' ကို '+(a.getAttribute('data-a3-digi-via')==='viber'?'Viber':'Telegram')+' ဖြင့် မှာရန်');
+        if(a.getAttribute('data-a3-digi-via')==='telegram')
+          a.href='https://t.me/athreetech?text='+encodeURIComponent(msg(it.name,null));
+      });
+      grid.appendChild(card);byName[key]=card;
+    }
+    card.style.display='';
+    card.dataset.cat=it.cat||'other';
+    card.dataset.search=(it.name+' '+(it.desc||'')).toLowerCase();
+    var p=card.querySelector('p');if(p&&it.desc)p.textContent=it.desc;
+    var pr=card.querySelector('.a3-digi-price');
+    if(pr){pr.removeAttribute('data-a3-digi-price');pr.textContent=it.price||'ဈေးမေးရန်';}
+    if(it.img){var im=card.querySelector('.a3-digi-img');
+      if(im&&im.getAttribute('src')!==it.img){im.removeAttribute('data-digi-img');im.src=it.img;}}
+    grid.appendChild(card); /* admin order */
+  });
+  Array.prototype.slice.call(grid.children).forEach(function(c){
+    if(!keep[nameOf(c).toLowerCase()])c.style.display='none';
+  });
+}).catch(function(){});
+})();
+</script>
 </body>
 
 </html>
