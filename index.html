@@ -12451,8 +12451,11 @@ if(nav){
 .a3d6-chip.on{background:#dbeafe;border-color:#bfdbfe;color:#123a7d}
 #digital-license .a3-digi-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin-top:8px}
 @media(min-width:900px){#digital-license{max-width:1060px}#digital-license .a3-digi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-#digital-license .a3-digi-card{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-areas:"img name" "img desc" "img price" "img acts";column-gap:16px;row-gap:3px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(7,26,56,.06);padding:16px}
-#digital-license .a3-digi-img{grid-area:img;width:92px;height:118px;aspect-ratio:auto;object-fit:cover;border-radius:16px;background:#eef2f8}
+#digital-license .a3-digi-card{display:grid;grid-template-columns:clamp(96px,27vw,132px) minmax(0,1fr);grid-template-areas:"img name" "img desc" "img price" "img acts";column-gap:16px;row-gap:3px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(7,26,56,.06);padding:16px}
+/* Auto-fit thumbnails (owner 2026-12-28): every license image is 16:9
+   (Muse poster square) — uniform 16:9 box + contain, never cropped,
+   same box on phone/tablet/laptop. */
+#digital-license .a3-digi-img{grid-area:img;align-self:center;display:block;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center;border-radius:14px;background:#0b1e3a}
 #digital-license .a3-digi-card h4{grid-area:name;margin:2px 0 0;font-size:20px;line-height:1.35;color:var(--ink)}
 #digital-license .a3-digi-card p{grid-area:desc;margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #digital-license .a3-digi-price{grid-area:price;color:#c94f5e;font-weight:800;font-size:17px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
@@ -12465,8 +12468,7 @@ if(nav){
 .a3d6-vb{background:#7360f2!important}
 .a3d6-empty{display:none;text-align:center;color:var(--muted);padding:26px 10px;font-size:15.5px}
 @media(max-width:380px){
- #digital-license .a3-digi-card{grid-template-columns:76px minmax(0,1fr);column-gap:12px;padding:13px}
- #digital-license .a3-digi-img{width:76px;height:104px}
+ #digital-license .a3-digi-card{grid-template-columns:88px minmax(0,1fr);column-gap:12px;padding:13px}
  #digital-license .a3-digi-card h4{font-size:18px}
  .a3d6-ic{width:46px;height:46px;min-height:46px!important}
  .a3d6-order{min-height:46px;font-size:15.5px}
@@ -12545,6 +12547,12 @@ function copyMsg(t){
 /* real logo icons */
 var TG_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.9 4.4 19 18.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 12.2 3.1 10.8c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.1 1.7z"/></svg>';
 var VB_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6c5.2 0 9.4 3.7 9.4 8.3 0 4.6-4.2 8.3-9.4 8.3-.9 0-1.8-.1-2.6-.3L4.6 21.4c-.5.3-1.1-.1-1-.7l.7-3.4C3.1 16 2.6 13.6 2.6 10.9 2.6 6.3 6.8 2.6 12 2.6zm-3.4 4.2c-.3 0-.6.2-.7.5-.5 1.2-.3 3 .7 4.9.9 1.8 2.3 3.2 4 4.1 1.8 1 3.6 1.1 4.8.5.3-.1.5-.5.4-.8l-.5-1.7c-.1-.3-.4-.5-.7-.4l-1.7.4c-.2 0-.4 0-.6-.1-1-.6-1.9-1.4-2.5-2.4-.1-.2-.1-.4 0-.6l.7-1.6c.1-.3 0-.6-.2-.8L9.4 7c-.2-.2-.5-.2-.8-.2z"/></svg>';
+/* dedupe guard: same license name never shown twice (Office dup fix) */
+var seenNames={};
+Array.prototype.slice.call(grid.children).forEach(function(c){
+  var n=cardName(c);
+  if(n&&seenNames[n]){c.remove();}else if(n){seenNames[n]=1;}
+});
 /* transform each card */
 Array.prototype.slice.call(grid.children).forEach(function(c){
   var name=cardName(c),info=INFO[name];
