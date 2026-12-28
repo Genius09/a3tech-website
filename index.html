@@ -10967,7 +10967,8 @@ main,.home-simple,.home-simple .wrap{min-width:0;max-width:100%}
 </style>
 <script>
 (function(){var st='idle';function apply(){var a=window.A3_DIGI_IMGS||[];document.querySelectorAll('img[data-digi-img]').forEach(function(im){var src=a[+im.getAttribute('data-digi-img')];if(src)im.src=src;});}
-function load(){if(st!=='idle')return;st='loading';var sc=document.createElement('script');sc.src='assets/digi-images.js?v=20261228';sc.async=true;sc.onload=function(){st='ready';apply();};sc.onerror=function(){st='idle';};document.head.appendChild(sc);}
+function load(){if(st!=='idle')return;st='loading';var sc=document.createElement('script');sc.src='assets/digi-images.js?v=20261228b';sc.async=true;sc.onload=function(){st='ready';apply();};sc.onerror=function(){st='idle';};document.head.appendChild(sc);}
+window.A3DigiImgApply=function(){if(st==='ready')apply();else load();};
 var imgs=document.querySelectorAll('img[data-digi-img]');
 if(imgs.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting){load();io.disconnect();break;}}},{rootMargin:'600px 0px'});imgs.forEach(function(im){io.observe(im);});}else if(imgs.length){load();}})();
 </script>
@@ -12517,7 +12518,7 @@ if(!Array.prototype.some.call(grid.children,function(c){return cardName(c)==='Zo
   if(base){
     var z=base.cloneNode(true);
     var zi=z.querySelector('.a3-digi-img');
-    if(zi){zi.removeAttribute('data-digi-img');zi.src='assets/licenses/zoom.jpg';zi.alt='Zoom Pro License';zi.removeAttribute('style');}
+    if(zi){zi.setAttribute('data-digi-img','9');zi.alt='Zoom Pro License';zi.removeAttribute('style');if(window.A3DigiImgApply)A3DigiImgApply();}
     z.querySelector('h4').textContent='Zoom Pro';
     var zp=z.querySelector('.a3-digi-price');
     if(zp){zp.removeAttribute('data-a3-digi-price');zp.textContent='19,000 Ks / ၁ လ';}
@@ -12686,8 +12687,14 @@ fetch('https://a3-admin-panel.a3techmm.workers.dev/api/public/licenses',{cache:'
       var base=grid.children[0];if(!base)return;
       card=base.cloneNode(true);
       var img=card.querySelector('.a3-digi-img');
-      if(img){img.removeAttribute('data-digi-img');img.removeAttribute('style');
-        img.src=it.img||'icon-192.svg';img.alt=it.name;}
+      if(img){img.removeAttribute('style');img.alt=it.name;
+        var KN2={'vpn.jpg':0,'canva.jpg':1,'netflix.jpg':2,'spotify.jpg':3,'capcut.jpg':4,'windows.jpg':5,'office.jpg':6,'figma.jpg':7,'zoom.jpg':9};
+        var m2=String(it.img||'').match(/assets\/licenses\/([\w.-]+)$/);
+        if(m2&&KN2[m2[1]]!==undefined){img.setAttribute('data-digi-img',KN2[m2[1]]);
+          if(window.A3DigiImgApply)A3DigiImgApply();}
+        else if(/^https:\/\//.test(it.img||'')){img.removeAttribute('data-digi-img');
+          img.onerror=function(){img.onerror=null;img.src='icon-192.svg';};img.src=it.img;}
+        else{img.removeAttribute('data-digi-img');img.src='icon-192.svg';}}
       var h=card.querySelector('h4');if(h)h.textContent=it.name;
       var order=card.querySelector('.a3d6-order');
       if(order){order.setAttribute('aria-label',it.name+' မှာယူရန်');
@@ -12707,7 +12714,13 @@ fetch('https://a3-admin-panel.a3techmm.workers.dev/api/public/licenses',{cache:'
     var pr=card.querySelector('.a3-digi-price');
     if(pr){pr.removeAttribute('data-a3-digi-price');pr.textContent=it.price||'ဈေးမေးရန်';}
     if(it.img){var im=card.querySelector('.a3-digi-img');
-      if(im&&im.getAttribute('src')!==it.img){im.removeAttribute('data-digi-img');im.src=it.img;}}
+      if(im){var KNOWN={'vpn.jpg':0,'canva.jpg':1,'netflix.jpg':2,'spotify.jpg':3,'capcut.jpg':4,'windows.jpg':5,'office.jpg':6,'figma.jpg':7,'zoom.jpg':9};
+        var m=String(it.img).match(/assets\/licenses\/([\w.-]+)$/);
+        if(m&&KNOWN[m[1]]!==undefined){im.setAttribute('data-digi-img',KNOWN[m[1]]);
+          if(window.A3DigiImgApply)A3DigiImgApply();}
+        else if(/^https:\/\//.test(it.img)){im.removeAttribute('data-digi-img');
+          im.onerror=function(){im.onerror=null;im.src='icon-192.svg';};im.src=it.img;}
+        /* unknown assets/ path: keep existing/fallback image, never 404 */}}
     grid.appendChild(card); /* admin order */
   });
   Array.prototype.slice.call(grid.children).forEach(function(c){
