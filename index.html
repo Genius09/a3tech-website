@@ -12431,6 +12431,212 @@ if(nav){
 }
 })();
 </script>
+
+<style id="a3-digi-v6-20261228">
+/* Owner approved 2026-12-28: Digital License v6 soft list rows.
+   1-column rows, soft colors, order button light-blue/navy (not red),
+   real Telegram/Viber logo icons, search + category chips.
+   Order tap -> account first -> then Telegram/Viber labels. */
+#digital-license{max-width:900px;margin-left:auto;margin-right:auto;scroll-margin-top:84px}
+#digital-license .sec-head{text-align:center;margin-bottom:14px!important}
+#digital-license .sec-head .kicker{display:none}
+#digital-license .sec-head h2{margin:0;font-size:clamp(24px,6vw,32px);color:var(--ink)}
+#digital-license .sec-head h2::after{content:"";display:block;width:64px;height:4px;border-radius:99px;background:#e8c766;margin:10px auto 0}
+#digital-license .sec-head p{margin:10px auto 0;color:var(--muted);font-size:15.5px}
+.a3d6-tools{margin:6px 0 14px}
+.a3d6-search{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);padding:13px 16px;font:inherit;font-size:16px}
+.a3d6-chips{display:flex;gap:9px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.a3d6-chips::-webkit-scrollbar{display:none}
+.a3d6-chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.a3d6-chip.on{background:#dbeafe;border-color:#bfdbfe;color:#123a7d}
+#digital-license .a3-digi-grid{display:grid!important;grid-template-columns:1fr!important;gap:12px!important;margin-top:8px}
+@media(min-width:900px){#digital-license{max-width:1060px}#digital-license .a3-digi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#digital-license .a3-digi-card{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-areas:"img name" "img desc" "img price" "img acts";column-gap:16px;row-gap:3px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(7,26,56,.06);padding:16px}
+#digital-license .a3-digi-img{grid-area:img;width:92px;height:118px;aspect-ratio:auto;object-fit:cover;border-radius:16px;background:#eef2f8}
+#digital-license .a3-digi-card h4{grid-area:name;margin:2px 0 0;font-size:20px;line-height:1.35;color:var(--ink)}
+#digital-license .a3-digi-card p{grid-area:desc;margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#digital-license .a3-digi-price{grid-area:price;color:#c94f5e;font-weight:800;font-size:17px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#digital-license .a3-digi-acts{grid-area:acts;display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:nowrap}
+.a3d6-order{flex:1 1 auto;min-height:50px;border:0;border-radius:999px;background:#dbeafe;color:#123a7d;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;padding:12px 10px;white-space:nowrap}
+.a3d6-order:active{transform:scale(.98)}
+.a3d6-ic{flex:none;width:50px;height:50px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;padding:0!important;min-height:50px!important}
+.a3d6-ic svg{width:27px;height:27px;display:block}
+.a3d6-tg{background:#229ed9!important}
+.a3d6-vb{background:#7360f2!important}
+.a3d6-empty{display:none;text-align:center;color:var(--muted);padding:26px 10px;font-size:15.5px}
+@media(max-width:380px){
+ #digital-license .a3-digi-card{grid-template-columns:76px minmax(0,1fr);column-gap:12px;padding:13px}
+ #digital-license .a3-digi-img{width:76px;height:104px}
+ #digital-license .a3-digi-card h4{font-size:18px}
+ .a3d6-ic{width:46px;height:46px;min-height:46px!important}
+ .a3d6-order{min-height:46px;font-size:15.5px}
+}
+/* order sheet: account first, then Telegram/Viber labels */
+#a3d6Sheet{display:none;position:fixed;inset:0;z-index:10090;background:rgba(7,26,56,.5);align-items:flex-end;justify-content:center}
+#a3d6Sheet.open{display:flex}
+.a3d6-box{background:var(--surface);color:var(--ink);width:min(480px,100%);border-radius:26px 26px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -12px 40px rgba(7,26,56,.25)}
+.a3d6-box h3{margin:0 40px 6px 0;font-size:21px;line-height:1.45}
+.a3d6-box p{margin:0 0 16px;color:var(--muted);font-size:15px;line-height:1.65}
+.a3d6-x{float:right;border:0;background:#eef2f8;color:#123a7d;width:40px;height:40px;border-radius:50%;font-size:18px;font-weight:900;cursor:pointer}
+.a3d6-choice{display:flex;align-items:center;gap:13px;width:100%;box-sizing:border-box;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none;border-radius:18px;padding:15px 16px;margin-top:11px;font-weight:800;font-size:16.5px;cursor:pointer;font-family:inherit;text-align:left}
+.a3d6-choice .a3d6-ic{width:44px;height:44px;min-height:44px!important}
+.a3d6-choice small{display:block;color:var(--muted);font-weight:600;font-size:13.5px;margin-top:2px}
+</style>
+<script id="a3-digi-v6-js-20261228">
+(function(){
+'use strict';
+var sec=document.getElementById('digital-license');
+if(!sec||sec.dataset.a3d6)return;
+sec.dataset.a3d6='1';
+var grid=sec.querySelector('.a3-digi-grid');
+if(!grid)return;
+/* header */
+var h2=sec.querySelector('.sec-head h2'); if(h2)h2.textContent='Digital License';
+var lead=sec.querySelector('.sec-head p');
+if(lead)lead.textContent='License ရွေးပြီး မှာယူပါ';
+/* short descriptions + categories (real items only) */
+var INFO={
+ 'Muse AI':['Personal AI Agent · 4B Tokens','ai'],
+ 'VPN License':['VPN account / package အမျိုးမျိုး','vpn'],
+ 'Zoom Pro':['100 Participants · ၁ လ','video'],
+ 'CapCut Pro Private':['Private · Video Edit Pro','video'],
+ 'Figma Pro Edu Premium':['Edu Premium · ၃ လ','design'],
+ 'Canva Pro License':['Design Premium Account','design'],
+ 'Netflix License':['Netflix Premium Account','streaming'],
+ 'Spotify License':['Spotify Premium Account','streaming'],
+ 'Windows License':['Windows License Key','office'],
+ 'Office License':['Microsoft Office License','office']
+};
+var ORDER=['Muse AI','VPN License','Zoom Pro','CapCut Pro Private','Figma Pro Edu Premium','Canva Pro License','Netflix License','Spotify License','Windows License','Office License'];
+function cardName(c){var h=c.querySelector('h4');return h?h.textContent.trim():'';}
+/* add Zoom Pro row (already sold on site, 19,000 Ks / 1 month) */
+if(!Array.prototype.some.call(grid.children,function(c){return cardName(c)==='Zoom Pro';})){
+  var base=grid.children[1]||grid.children[0];
+  if(base){
+    var z=base.cloneNode(true);
+    var zi=z.querySelector('.a3-digi-img');
+    if(zi){zi.removeAttribute('data-digi-img');zi.src='assets/licenses/zoom.jpg';zi.alt='Zoom Pro License';zi.removeAttribute('style');}
+    z.querySelector('h4').textContent='Zoom Pro';
+    var zp=z.querySelector('.a3-digi-price');
+    if(zp){zp.removeAttribute('data-a3-digi-price');zp.textContent='19,000 Ks / ၁ လ';}
+    z.querySelectorAll('[data-a3-digi]').forEach(function(a){a.setAttribute('data-a3-digi','Zoom Pro');});
+    grid.appendChild(z);
+    /* bind inquiry behaviour for the cloned links */
+    z.querySelectorAll('[data-a3-digi]').forEach(function(a){
+      var via=a.getAttribute('data-a3-digi-via');
+      var msg=digiMsg('Zoom Pro');
+      if(via==='telegram')a.href='https://t.me/athreetech?text='+encodeURIComponent(msg);
+      a.addEventListener('click',function(){
+        var note=document.getElementById('a3DigiNote');
+        copyMsg(msg);
+        if(note)note.textContent=(via==='viber')
+          ?'Zoom Pro မေးမြန်းစာကို ကူးယူပြီးပါပြီ ✓ — Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။'
+          :'Telegram မှာ စာသား အသင့်ဖြည့်ပေးထားပါတယ် ✓ — Send နှိပ်ရုံပါပဲ။';
+      });
+    });
+  }
+}
+function digiMsg(name,cust){
+  return 'မင်္ဂလာပါ AAA TECH ခင်ဗျာ။ '+name+' License မှာယူချင်ပါတယ်။\nPlan/သက်တမ်း: \nEmail/Account: \nအမည်: '+((cust&&cust.name)||'')+'\nဖုန်း: '+((cust&&cust.phone)||'')+'\nငွေချေပြီး Slip ပို့ပေးပါမယ်။ ငွေလွှဲတဲ့အခါ Note/Remark မှာ Payment လို့ ရေးပေးပါ။ ဈေးနှုန်းနဲ့ ရရှိနိုင်မရှိ အတည်ပြုပေးပါ။ (Password မပို့ပါနဲ့)';
+}
+function copyMsg(t){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t);}catch(e){}
+}
+/* real logo icons */
+var TG_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.9 4.4 19 18.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.6 12.2 3.1 10.8c-1-.3-1-1 .2-1.4l17.5-6.7c.8-.3 1.5.2 1.1 1.7z"/></svg>';
+var VB_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6c5.2 0 9.4 3.7 9.4 8.3 0 4.6-4.2 8.3-9.4 8.3-.9 0-1.8-.1-2.6-.3L4.6 21.4c-.5.3-1.1-.1-1-.7l.7-3.4C3.1 16 2.6 13.6 2.6 10.9 2.6 6.3 6.8 2.6 12 2.6zm-3.4 4.2c-.3 0-.6.2-.7.5-.5 1.2-.3 3 .7 4.9.9 1.8 2.3 3.2 4 4.1 1.8 1 3.6 1.1 4.8.5.3-.1.5-.5.4-.8l-.5-1.7c-.1-.3-.4-.5-.7-.4l-1.7.4c-.2 0-.4 0-.6-.1-1-.6-1.9-1.4-2.5-2.4-.1-.2-.1-.4 0-.6l.7-1.6c.1-.3 0-.6-.2-.8L9.4 7c-.2-.2-.5-.2-.8-.2z"/></svg>';
+/* transform each card */
+Array.prototype.slice.call(grid.children).forEach(function(c){
+  var name=cardName(c),info=INFO[name];
+  if(info){
+    c.dataset.cat=info[1];
+    var p=c.querySelector('p'); if(p)p.textContent=info[0];
+  }
+  c.dataset.search=(name+' '+(info?info[0]:'')).toLowerCase();
+  var acts=c.querySelector('.a3-digi-acts');
+  if(!acts)return;
+  var order=document.createElement('button');
+  order.type='button';order.className='a3d6-order';order.textContent='မှာယူရန်';
+  order.setAttribute('aria-label',name+' မှာယူရန်');
+  order.addEventListener('click',function(){startOrder(name);});
+  acts.insertBefore(order,acts.firstChild);
+  acts.querySelectorAll('[data-a3-digi]').forEach(function(a){
+    var via=a.getAttribute('data-a3-digi-via');
+    a.className='a3d6-ic '+(via==='viber'?'a3d6-vb':'a3d6-tg');
+    a.innerHTML=(via==='viber'?VB_SVG:TG_SVG);
+    a.setAttribute('aria-label',name+' ကို '+(via==='viber'?'Viber':'Telegram')+' ဖြင့် မှာရန်');
+    a.title=(via==='viber'?'Viber':'Telegram');
+  });
+});
+/* reorder to preview order */
+ORDER.forEach(function(n){
+  Array.prototype.slice.call(grid.children).forEach(function(c){
+    if(cardName(c)===n)grid.appendChild(c);
+  });
+});
+/* search + chips */
+var tools=document.createElement('div');tools.className='a3d6-tools';
+tools.innerHTML='<input class="a3d6-search" type="search" placeholder="License နာမည် ရှာရန် (Muse, Zoom...)" aria-label="License နာမည် ရှာရန်" autocomplete="off">'
+ +'<div class="a3d6-chips" role="tablist" aria-label="License အမျိုးအစား">'
+ +[['all','အားလုံး'],['ai','AI'],['vpn','VPN'],['design','Design'],['video','Video'],['streaming','Streaming'],['office','Office']]
+   .map(function(x,i){return '<button type="button" class="a3d6-chip'+(i===0?' on':'')+'" data-cat="'+x[0]+'">'+x[1]+'</button>';}).join('')
+ +'</div>';
+grid.parentNode.insertBefore(tools,grid);
+var empty=document.createElement('p');empty.className='a3d6-empty';
+empty.textContent='ရှာတဲ့ License မတွေ့ပါ — နာမည် ပြန်စစ်ပြီး ရှာကြည့်ပါ။';
+grid.parentNode.insertBefore(empty,grid.nextSibling);
+var curCat='all';
+function applyFilter(){
+  var q=(tools.querySelector('.a3d6-search').value||'').trim().toLowerCase(),shown=0;
+  Array.prototype.slice.call(grid.children).forEach(function(c){
+    var ok=(curCat==='all'||c.dataset.cat===curCat)&&(!q||(c.dataset.search||'').indexOf(q)>-1);
+    c.style.display=ok?'':'none'; if(ok)shown++;
+  });
+  empty.style.display=shown?'none':'block';
+}
+tools.querySelector('.a3d6-search').addEventListener('input',applyFilter);
+tools.querySelectorAll('.a3d6-chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    tools.querySelectorAll('.a3d6-chip').forEach(function(x){x.classList.remove('on');});
+    ch.classList.add('on');curCat=ch.dataset.cat;applyFilter();
+  });
+});
+/* order flow: account first, then Telegram/Viber labels */
+var sheet=document.createElement('div');sheet.id='a3d6Sheet';
+sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');
+sheet.innerHTML='<div class="a3d6-box"><button type="button" class="a3d6-x" aria-label="ပိတ်ရန်">✕</button>'
+ +'<h3 id="a3d6Title"></h3><p>ဘယ်ကနေ မှာယူမလဲ ရွေးပေးပါ။ စာသား အသင့်ဖြည့်ပေးထားပါမယ်။</p>'
+ +'<a class="a3d6-choice" id="a3d6Tg" target="_blank" rel="noopener"><span class="a3d6-ic a3d6-tg">'+TG_SVG+'</span><span>Telegram မှာရန်<small>Send နှိပ်ရုံပါပဲ</small></span></a>'
+ +'<a class="a3d6-choice" id="a3d6Vb" href="viber://add?number=959669292623"><span class="a3d6-ic a3d6-vb">'+VB_SVG+'</span><span>Viber မှာရန်<small>စာကို ကူးယူပေးထားမယ် — paste လုပ်ပြီး ပို့ပါ</small></span></a></div>';
+document.body.appendChild(sheet);
+function closeSheet(){sheet.classList.remove('open');}
+sheet.querySelector('.a3d6-x').addEventListener('click',closeSheet);
+sheet.addEventListener('click',function(e){if(e.target===sheet)closeSheet();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet();});
+function showChoices(name,cust){
+  var msg=digiMsg(name,cust);
+  sheet.querySelector('#a3d6Title').textContent=name+' မှာယူရန်';
+  var tg=sheet.querySelector('#a3d6Tg');
+  tg.href='https://t.me/athreetech?text='+encodeURIComponent(msg);
+  tg.onclick=function(){copyMsg(msg);closeSheet();};
+  var vb=sheet.querySelector('#a3d6Vb');
+  vb.onclick=function(){
+    copyMsg(msg);
+    var note=document.getElementById('a3DigiNote');
+    if(note)note.textContent=name+' မေးမြန်းစာကို ကူးယူပြီးပါပြီ ✓ — Viber ထဲမှာ paste လုပ်ပြီး ပို့ပေးပါ။';
+    closeSheet();
+  };
+  sheet.classList.add('open');
+}
+function startOrder(name){
+  if(window.A3Cust&&A3Cust.ensure){
+    A3Cust.ensure(function(cust){ if(cust)showChoices(name,cust); });
+  }else{
+    showChoices(name,null);
+  }
+}
+})();
+</script>
 </body>
 
 </html>
