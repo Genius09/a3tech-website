@@ -12223,6 +12223,214 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
   .home-simple .a3-choice{grid-column:auto!important}
 }
 </style>
+<style id="a3-home-v3-20261228">
+/* Owner approved 2026-12-28: Homepage Easy v3.
+   Top logo+hours+call, big search, 4 big buttons (2x2 phone),
+   Digital License rotating subtitle, 4 small buttons, category
+   chips + popular products, bottom bar ပင်မ/ပစ္စည်း/Cart/Telegram.
+   Existing sections/features are kept (hidden duplicates only);
+   IP·Speed etc. remain in the နောက်ထပ် menu. No prices changed. */
+.home-simple{background:var(--bg)!important;color:var(--ink)!important;align-items:flex-start!important;padding:14px 0 34px!important;min-height:0!important}
+.home-simple .wrap{display:flex;flex-direction:column;gap:14px;width:100%}
+.home-simple .a3v3-top{order:1!important;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 6px 20px rgba(7,26,56,.07)}
+.home-simple .a3v3-top .hs-logo{width:54px!important;height:54px!important;flex:none;border-radius:13px;margin:0!important}
+.home-simple .a3v3-top .a3v3-name{flex:1 1 auto;min-width:0}
+.home-simple .a3v3-top h1{margin:0!important;font-size:clamp(17px,4.8vw,26px)!important;white-space:nowrap;line-height:1.25!important;color:var(--ink)!important;text-align:left!important;letter-spacing:.01em}
+.home-simple .a3v3-hours{margin:2px 0 0;font-size:12.5px;white-space:nowrap;color:var(--muted);line-height:1.5;text-align:left}
+.home-simple .a3v3-hours a{color:var(--brand);font-weight:700;text-decoration:none}
+.home-simple .a3v3-call{flex:none;background:#0a8a4b;color:#fff!important;font-weight:800;text-decoration:none;border-radius:13px;padding:12px 16px;font-size:16px;line-height:1.3;text-align:center}
+.home-simple .hs-shop{display:none!important}
+.home-simple .hero-search-wrap{order:2!important;margin:0!important}
+.home-simple .hero-search{display:flex;gap:10px;width:100%}
+.home-simple .hero-search input{flex:1 1 auto;min-width:0;background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:14px!important;padding:14px 16px!important;font-size:16px!important}
+.home-simple .hero-search button{flex:none;background:#c8102e!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:14px 22px!important;font-size:17px!important;font-weight:800;display:inline-flex;align-items:center;gap:7px}
+.home-simple .hero-search button svg{width:18px;height:18px;flex:none}
+.home-simple #a3LangSlot{order:3!important;align-self:flex-end;margin:-6px 0 -4px}
+.home-simple .a3-choice-title{display:block!important;order:4!important;margin:2px 0 0!important;font-size:21px!important;font-weight:900;color:var(--ink)!important;text-align:left!important}
+.home-simple .a3-main-apps,.home-simple .a3-choice-grid,.home-simple .a3-appdl,.home-simple .hs-grid,.home-simple .hs-divider,.home-simple .hs-icf,.home-simple .hs-phone,.home-simple .a3-cod{display:none!important}
+.home-simple .a3v3-big{order:5!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-simple .a3v3-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;text-decoration:none;color:var(--ink)!important;min-height:126px;text-align:left!important;box-shadow:0 6px 20px rgba(7,26,56,.06)}
+.home-simple .a3v3-tag{background:var(--surface2);color:var(--muted);font-weight:800;font-size:12.5px;letter-spacing:.06em;border-radius:9px;padding:4px 11px;line-height:1.4}
+.home-simple .a3v3-card b,.home-simple .a3v3-card small{width:100%;text-align:left}.home-simple .a3v3-card b{font-size:clamp(18px,5vw,22px);line-height:1.35;margin-top:7px}
+.home-simple .a3v3-card small{font-size:14px;color:var(--muted);line-height:1.55}
+.home-simple .a3v3-license{border:2px solid #c8102e;background:color-mix(in srgb,var(--surface) 92%,#c8102e 8%)}
+.home-simple .a3v3-rot{color:#c8102e!important;font-weight:800;font-size:15px!important;transition:opacity .35s ease}
+.home-simple .a3v3-rot.a3v3-fade{opacity:0}
+.home-simple .a3v3-small{order:6!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.home-simple .a3v3-small a{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:15px 6px;font-weight:800;font-size:15.5px;line-height:1.45;text-decoration:none;color:var(--ink)!important;min-height:64px}
+.home-simple .a3-shop,.home-simple #a3ShopStyle{order:7!important}
+.home-simple .home-shop{order:8!important}
+.home-simple .hs-recent,.home-simple .a3-home-row{order:9!important}
+.home-simple .hs-more{order:10!important}
+.home-simple .a3-home-reviews{order:11!important}
+.home-simple .hs-news{order:12!important}
+.home-simple .a3-shop{display:flex;flex-direction:column}
+.home-simple .a3-shop .pill{display:none!important}
+.home-simple .a3-shop h2{margin:8px 0 10px!important;font-size:20px!important;text-align:left!important;color:var(--ink)!important}
+.home-simple .a3-cat-grid{display:flex!important;gap:9px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.home-simple .a3-cat-grid::-webkit-scrollbar{display:none}
+.home-simple .a3-cat-grid>*{flex:0 0 auto!important}
+.home-simple .a3-cat-grid img{display:none!important}
+.home-simple .a3-cat-grid a,.home-simple .a3-cat-grid button{border-radius:999px!important;padding:9px 18px!important;min-height:0!important}
+.home-simple .a3-shop>*:nth-child(1){order:1!important}.home-simple .a3-shop>*:nth-child(2){order:2!important}.home-simple .a3-shop>*:nth-child(3){order:3!important}
+.home-simple .a3-shop>*:nth-child(7){order:4!important}.home-simple .a3-shop>*:nth-child(8){order:5!important}.home-simple .a3-shop>*:nth-child(9){order:6!important}
+.home-simple .a3-shop>*:nth-child(4){order:7!important}.home-simple .a3-shop>*:nth-child(5){order:8!important}.home-simple .a3-shop>*:nth-child(6){order:9!important}
+.home-simple .a3-shop>*:nth-child(10){order:10!important}
+.bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.bottom-nav .a3v3-cart-count{background:#c8102e;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:0 6px;margin-left:3px;line-height:1.5}
+@media(min-width:768px){
+ .home-simple .wrap{max-width:960px!important}
+ .home-simple .a3v3-big{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .home-simple .a3v3-card{min-height:138px}
+ .home-simple .a3v3-small a{font-size:16.5px}
+}
+@media(max-width:767px){.home-simple .a3v3-card b{font-size:17px;white-space:nowrap}.home-simple .a3v3-card small{font-size:13px}.home-simple .a3v3-rot{font-size:13.5px!important;white-space:nowrap}}
+@media(max-width:360px){
+ .home-simple .a3v3-card{padding:13px;min-height:118px}
+ .home-simple .a3v3-small{gap:7px}
+ .home-simple .a3v3-small a{font-size:13.5px;padding:12px 3px}
+ .home-simple .a3v3-call{padding:11px 12px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.home-simple .a3v3-rot{transition:none}}
+</style>
+<script id="a3-home-v3-js-20261228">
+(function(){
+'use strict';
+var home=document.querySelector('.home-simple');
+if(!home||home.dataset.a3v3)return;
+home.dataset.a3v3='1';
+var wrap=home.querySelector('.wrap');
+if(!wrap)return;
+/* --- top bar: existing logo + name + hours + call --- */
+var top=document.createElement('div');top.className='a3v3-top';
+var logo=wrap.querySelector('.hs-logo');
+var h1=wrap.querySelector('h1');
+var name=document.createElement('div');name.className='a3v3-name';
+if(h1)name.appendChild(h1);
+var hours=document.createElement('p');hours.className='a3v3-hours';
+hours.innerHTML='မနက် ၈:၀၀ – ညနေ ၆:၃၀ · <a href="https://maps.app.goo.gl/a85dhWQGD5eDLs6X8?g_st=ac" target="_blank" rel="noopener">မြေပုံ ↗</a>';
+name.appendChild(hours);
+var call=document.createElement('a');call.className='a3v3-call';
+call.href='tel:+959669292623';call.textContent='ဖုန်းခေါ်';
+call.setAttribute('aria-label','09669292623 သို့ ဖုန်းခေါ်ရန်');
+if(logo)top.appendChild(logo);
+top.appendChild(name);top.appendChild(call);
+wrap.insertBefore(top,wrap.firstChild);
+/* --- search placeholder --- */
+var input=document.getElementById('heroSearch');
+if(input){input.placeholder='ပစ္စည်း / Muse AI ရှာရန်';input.setAttribute('aria-label','ပစ္စည်း / Muse AI ရှာရန်');}
+/* --- title --- */
+var title=wrap.querySelector('.a3-choice-title');
+if(title)title.textContent='ဘာလုပ်ချင်လဲ?';
+/* --- 4 big buttons --- */
+function card(href,tag,titleText,sub,cls,attrs){
+  var a=document.createElement('a');
+  a.className='a3v3-card'+(cls?' '+cls:'');a.href=href;
+  if(attrs)for(var k in attrs)a.setAttribute(k,attrs[k]);
+  var t=document.createElement('span');t.className='a3v3-tag';t.textContent=tag;
+  var b=document.createElement('b');b.textContent=titleText;
+  var s=document.createElement('small');s.textContent=sub;
+  a.appendChild(t);a.appendChild(b);a.appendChild(s);
+  return a;
+}
+var big=document.createElement('nav');big.className='a3v3-big';
+big.setAttribute('aria-label','အဓိက ရွေးရန်');
+big.appendChild(card('#catalog','SHOP','ပစ္စည်းဝယ်ရန်','ဖုန်းပစ္စည်း · ဈေး · COD'));
+var lic=card('#digital-license','KEY','Digital License','Muse AI · 6,000 Ks','a3v3-license',
+  {'aria-label':'Digital License များ — Muse AI 6,000 Ks'});
+lic.querySelector('small').className='a3v3-rot';
+big.appendChild(lic);
+big.appendChild(card('#download','APP','App Download','A3Tech · IC · Glass'));
+big.appendChild(card('https://a3-repair-log.a3techmm.workers.dev/','TECH','Technician','Technical Note · IC','',
+  {target:'_blank',rel:'noopener'}));
+wrap.appendChild(big);
+/* --- 4 small buttons --- */
+var small=document.createElement('nav');small.className='a3v3-small';
+small.setAttribute('aria-label','အမြန် ရွေးရန်');
+[['#inquiry','ပြင်ရန်',null],['#imei','IMEI စစ်','data-a3-imei-open'],
+ ['#contact','ဆက်သွယ်ရန်',null],['#faq','အာမခံ/FAQ',null]].forEach(function(x){
+  var a=document.createElement('a');a.href=x[0];a.textContent=x[1];
+  if(x[2])a.setAttribute(x[2],'');
+  small.appendChild(a);
+});
+wrap.appendChild(small);
+/* license names in search go straight to Digital License */
+var form=document.getElementById('heroSearchForm');
+if(form&&input)form.addEventListener('submit',function(e){
+  var q=(input.value||'').toLowerCase();
+  if(/muse|license|zoom|capcut|figma|canva|netflix/.test(q)){
+    e.preventDefault();e.stopPropagation();
+    if(location.hash!=='#digital-license')location.hash='#digital-license';
+    setTimeout(function(){
+      var el=document.getElementById('digital-license');
+      if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+    },350);
+  }
+},true);
+/* --- rotating Digital License subtitle (real site prices only) --- */
+var items=['Muse AI · 6,000 Ks','Zoom Pro · 19,000 Ks','CapCut Pro · 10,500 Ks',
+  'Figma Pro · 28,000 Ks','Canva Pro · ဈေးမေးရန်','Netflix · ဈေးမေးရန်'];
+var rot=lic.querySelector('.a3v3-rot'),idx=0,timer=null,paused=false;
+var reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(){
+  if(paused||document.hidden)return;
+  rot.classList.add('a3v3-fade');
+  setTimeout(function(){
+    idx=(idx+1)%items.length;rot.textContent=items[idx];
+    rot.classList.remove('a3v3-fade');
+  },360);
+}
+if(!reduced)timer=setInterval(step,2600);
+['mouseenter','focusin','touchstart'].forEach(function(ev){
+  lic.addEventListener(ev,function(){paused=true;},{passive:true});
+});
+['mouseleave','focusout','touchend'].forEach(function(ev){
+  lic.addEventListener(ev,function(){paused=false;},{passive:true});
+});
+/* --- bottom bar: ပင်မ / ပစ္စည်း / Cart / Telegram --- */
+var nav=document.querySelector('.bottom-nav');
+if(nav){
+  var links=nav.querySelectorAll('a');
+  function relabel(a,label){
+    /* keep the svg icon, replace the text node */
+    Array.prototype.slice.call(a.childNodes).forEach(function(n){
+      if(n.nodeType===3)a.removeChild(n);
+    });
+    a.appendChild(document.createTextNode(label));
+  }
+  links.forEach(function(a){
+    var href=a.getAttribute('href')||'';
+    if(a.id==='a3BnSearch'){a.remove();return;}
+    if(href==='#top'){relabel(a,'ပင်မ');}
+    else if(href==='#catalog'){relabel(a,'ပစ္စည်း');}
+    else if(href==='#orders'){
+      a.href='https://t.me/athreetech';a.target='_blank';a.rel='noopener';
+      relabel(a,'Telegram');
+    }
+    else if(href==='#pos-shop'){
+      relabel(a,'Cart');
+      var badge=document.createElement('span');
+      badge.className='a3v3-cart-count';badge.id='a3v3CartCount';
+      badge.textContent='0';badge.style.display='none';
+      a.appendChild(badge);
+    }
+  });
+  /* cart count sync */
+  var src=document.getElementById('posCartCount');
+  var dst=document.getElementById('a3v3CartCount');
+  function sync(){
+    if(!src||!dst)return;
+    var n=parseInt(src.textContent,10)||0;
+    dst.textContent=String(n);
+    dst.style.display=n>0?'':'none';
+  }
+  if(src&&window.MutationObserver){
+    new MutationObserver(sync).observe(src,{childList:true,characterData:true,subtree:true});
+  }
+  sync();
+}
+})();
+</script>
 </body>
 
 </html>
