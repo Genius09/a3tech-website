@@ -3819,7 +3819,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
     if (productImgsState !== 'idle') return;
     productImgsState = 'loading';
     var sc = document.createElement('script');
-    sc.src = 'assets/product-images.js?v=20261226b';
+    sc.src = 'assets/product-images.js?v=20261229wm';
     sc.async = true;
     sc.onload = function(){
       PRODUCT_IMGS = window.A3_PRODUCT_IMGS || {};
@@ -11278,7 +11278,7 @@ function loadLarge(el,myIdx){
  if(largeCache[base]){if(idx===myIdx)img.src=largeCache[base];return}
  if(ld)ld.textContent='ပုံကြည် ဖွင့်နေပါတယ်…';
  var sc=document.createElement('script');
- sc.src='assets/products-large/'+encodeURIComponent(base)+'.js?v=20261226';
+ sc.src='assets/products-large/'+encodeURIComponent(base)+'.js?v=20261229wm';
  sc.onload=function(){var u=window.A3_LARGE_IMG; if(u){largeCache[base]=u; if(idx===myIdx&&lb.classList.contains('open'))img.src=u;} if(ld&&idx===myIdx)ld.textContent='';};
  sc.onerror=function(){if(ld&&idx===myIdx)ld.textContent='';};
  document.head.appendChild(sc);
