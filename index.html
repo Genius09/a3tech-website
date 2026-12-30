@@ -49,7 +49,7 @@
   :root{
     --bg:#f4f6fb; --surface:#ffffff; --surface2:#eaf0fa;
     --ink:#10222f; --muted:#4d6070; --line:#d8e2ec;
-    --brand:#0d5cc4; --brand-ink:#ffffff; --accent:#d92b20;
+    --brand:#0d5cc4; --brand-ink:#ffffff; --accent:#0b2140;
     --hero-bg:#12314c; --hero-ink:#f2f6ff; --hero-muted:#b3c6d8;
     --chip:#e8effc; --shadow:0 18px 44px rgba(10,25,60,.13);
     --radius:20px;
@@ -57,7 +57,7 @@
   html[data-theme="dark"]{
       --bg:#0a101d; --surface:#121c2e; --surface2:#182540;
       --ink:#edf2fc; --muted:#a3b2cc; --line:#24344f;
-      --brand:#4d84ff; --accent:#ff7a6e;
+      --brand:#4d84ff; --accent:#e8c766;
       --hero-bg:#0d273e; --chip:#1a2a47;
       --shadow:0 18px 44px rgba(0,0,0,.45);
     }
@@ -383,7 +383,7 @@
   .about-trust svg{width:20px;height:20px;flex:none;color:#4ade80;margin-top:4px}
   .about-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
   .about-cta a{flex:1 1 150px;text-align:center;text-decoration:none;font-weight:800;font-size:16px;border-radius:14px;padding:15px 14px;min-height:54px;display:flex;align-items:center;justify-content:center}
-  .about-cta .cta-call{background:#d92b20;color:#fff}
+  .about-cta .cta-call{background:#0b2140;color:#fff}
   .about-cta .cta-tg{background:#229ed9;color:#fff}
   .about-cta .cta-shop{background:#fff;color:#0d2b4d}
   .about-cta a:active{transform:scale(.98)}
@@ -542,7 +542,7 @@
     background:rgba(22,163,74,.13);color:#15803d;
   }
   html[data-theme="dark"] .stock-pill{color:#6ee7a0}
-  .stock-pill.out{background:rgba(217,43,32,.12);color:var(--accent)}
+  .stock-pill.out{background:rgba(168,132,28,.14);color:var(--accent)}
   .stock-pill.unknown{background:rgba(217,119,6,.14);color:#b45309}
   html[data-theme="dark"] .stock-pill.unknown{color:#fbbf24}
   .variant-list{display:grid;gap:7px;margin:0;padding:0;list-style:none}
@@ -607,7 +607,7 @@
   }
   .chat-send:hover{filter:brightness(1.1)}
   .chat-tool{flex:none;width:48px;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:20px;cursor:pointer}
-  .chat-tool.rec{background:#c62828;color:#fff}
+  .chat-tool.rec{background:#0b2140;color:#fff}
   .msg img.chat-photo{max-width:180px;border-radius:12px;display:block}
   .ai-float{
     position:fixed;right:18px;z-index:60;text-decoration:none;
@@ -1441,7 +1441,7 @@
     background:rgba(0,0,0,.28);color:#fff;padding:12px 15px;font:inherit;
   }
   .a3x-field input:focus,.a3x-field textarea:focus{outline:2px solid var(--a3-gold);outline-offset:1px}
-  .a3x-form-msg{min-height:1.6em;color:#ffb4a2;font-size:14px;margin:6px 0 0}
+  .a3x-form-msg{min-height:1.6em;color:#f2d57e;font-size:14px;margin:6px 0 0}
   .a3x-empty{
     border:1.5px dashed rgba(255,255,255,.3);border-radius:18px;padding:30px 22px;
     text-align:center;color:#c3d2e8;margin-top:18px;
@@ -1462,7 +1462,7 @@
     border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:var(--a3-cream);
     text-decoration:none;display:inline-flex;align-items:center;font-family:inherit;
   }
-  .a3x-mini.danger{border-color:rgba(255,150,130,.55);color:#ffb4a2}
+  .a3x-mini.danger{border-color:rgba(232,199,102,.55);color:#f2d57e}
   .a3x-mini:hover{border-color:var(--a3-gold)}
   .a3x-orders-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
   .a3x-orders-foot .total{font-weight:800;color:#fff}
@@ -1518,7 +1518,7 @@
   .a3x-2fa-bar i{display:block;height:100%;width:0;background:var(--a3-gold);border-radius:99px}
   .a3x-2fa-meta{text-align:center;color:#a9bcd6;font-size:14px;min-height:1.7em}
   .a3x-2fa-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-  .a3x-2fa-err{text-align:center;color:#ffb4a2;font-size:14.5px;min-height:1.6em;margin-top:8px}
+  .a3x-2fa-err{text-align:center;color:#f2d57e;font-size:14.5px;min-height:1.6em;margin-top:8px}
 
   /* bottom nav (Shop / Orders / License / Profile) */
   .bottom-nav{
@@ -1539,7 +1539,7 @@
   .bottom-nav a.active{background:rgba(56,189,248,.18);color:var(--a3-gold2)}
   .bottom-nav a .bn-badge{
     position:absolute;top:5px;right:calc(50% - 24px);min-width:20px;height:20px;padding:0 5px;
-    border-radius:99px;background:#d92b20;color:#fff;font-size:11.5px;font-weight:800;
+    border-radius:99px;background:#0b2140;color:#fff;font-size:11.5px;font-weight:800;
     display:none;place-items:center;line-height:1;
   }
   .bottom-nav a .bn-badge.show{display:grid}
@@ -2066,6 +2066,27 @@ dialog{max-width:calc(100dvw - 24px)!important}
  .pos-tools .btn{flex:1 1 auto}
 }
 </style>
+
+<style id="a3-no-red-preview">
+/* PREVIEW ONLY 2026-12-30: red removed, navy+gold. Layout/text/prices unchanged. */
+:root{--accent:#8a6d14}
+html[data-theme="dark"]{--accent:#e8c766}
+.home-simple .hero-search button{background:#0b2140!important;color:#fff!important}
+.home-simple .a3v3-license{border:2px solid #c9a227!important;background:color-mix(in srgb,var(--surface) 92%,#c9a227 8%)!important}
+.home-simple .a3v3-rot{color:#8a6d14!important}
+.a3-trend .pr,.a3e-price,.a3c-price,.a3-digi-price,#digital-license .a3-digi-price{color:#0b2140!important}
+html[data-theme="dark"] .a3-trend .pr,html[data-theme="dark"] .a3-digi-price{color:#f2d57e!important}
+.home-simple .a3-icf-dl{border-color:#c9a227!important}
+.home-simple .a3-appdl-btn{border-left-color:#c9a227!important}
+.home-simple .a3-appdl-main{border-color:#c9a227!important}
+.bottom-nav .a3v3-cart-count,.bottom-nav .cart-count{background:#c9a227!important;color:#0b2140!important}
+.a3e-off{background:#0b2140!important}
+.a3e-main{background:#0b2140!important}
+.about-cta .cta-call{background:#0b2140!important}
+#download .dlv4-promo .tag{background:#a8841c!important}
+#download .dlv4-contact a{color:#8a6d14!important}
+.stock-pill.out{background:rgba(168,132,28,.14)!important;color:#8a6d14!important}
+</style>
 </head>
 <body>
 
@@ -2114,7 +2135,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
         <a class="a3-choice ic" href="#icfinder" data-icf-open hidden style="display:none!important" data-a3-hidden-20261228="icfinder"><span class="a3-card-ic" data-icon="IC Finder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></span><b>IC Finder</b></a>
         <a class="a3-choice" href="#glass" data-a3-glass-open hidden style="display:none!important" data-a3-hidden-20261228="glass"><span class="a3-card-ic" data-icon="Glass Finder" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><b>Glass Finder</b></a>
         <a class="a3-choice" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener" hidden style="display:none!important" data-a3-hidden-20261228="technical-note"><span class="a3-card-ic" data-icon="A3 Technical Note" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3L8 19H5v-3z"/><path d="M13 8l3 3"/></svg></span><b>A3 Technical Note</b></a>
-        <a class="a3-choice" href="#digital-license" aria-label="Digital License များ — Muse AI 6,000 Ks"><span class="a3-card-ic" style="width:34px;height:34px;flex-basis:34px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m15 5 3 3"/></svg></span><b>Digital License</b><small style="font-size:11px;line-height:1.3;color:#c8102e;font-weight:800">Muse AI · 6,000 Ks</small></a>
+        <a class="a3-choice" href="#digital-license" aria-label="Digital License များ — Muse AI 6,000 Ks"><span class="a3-card-ic" style="width:34px;height:34px;flex-basis:34px" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9"/><path d="m15 5 3 3"/></svg></span><b>Digital License</b><small style="font-size:11px;line-height:1.3;color:#0b2140;font-weight:800">Muse AI · 6,000 Ks</small></a>
         <a class="a3-choice" href="#imei" data-a3-imei-open><span class="a3-card-ic" data-icon="IMEI Model စစ်ရန်" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.8-3.8M8.5 11h5M11 8.5v5"/></svg></span><b>IMEI Model စစ်ရန်</b></a>
         <a class="a3-choice" href="#tools" data-a3-tool-open="go"><span class="a3-card-ic" data-icon="IP · Speed Test" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><b>IP · Speed Test</b></a>
         <a class="a3-choice" href="#contact"><span class="a3-card-ic" data-icon="ဆက်သွယ်ရန်" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><b>ဆက်သွယ်ရန်</b></a>
@@ -2234,7 +2255,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
 #download .dlv4-head p{margin:6px 0 14px;color:#c9d9f2}
 #download .dlv4-gold{width:90px;height:5px;border-radius:3px;background:#ffb020}
 #download .dlv4-group{display:flex;align-items:center;gap:10px;margin:22px 2px 12px;font-weight:800;font-size:18px}
-#download .dlv4-group::before{content:"";width:10px;height:10px;border-radius:50%;background:#e11d2e;flex:none}
+#download .dlv4-group::before{content:"";width:10px;height:10px;border-radius:50%;background:#a8841c;flex:none}
 #download .dlv4-group::after{content:"";flex:1;height:1px;background:var(--border,#d7e0ee)}
 #download .dlv4-card{background:#fff;color:#10222f;border:1px solid #e2e8f2;border-radius:22px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px rgba(4,26,56,.08)}
 #download .dlv4-row{display:flex;gap:14px;align-items:center}
@@ -2248,7 +2269,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
 #download .dlv4-btn{display:block;text-align:center;margin-top:16px;background:linear-gradient(135deg,#0a2c5c,#041a38);color:#fff!important;font-weight:800;font-size:17px;padding:15px;border-radius:14px;text-decoration:none}
 #download .dlv4-btn .arr{color:#ffb020}
 #download .dlv4-promo{background:linear-gradient(135deg,#041a38,#0a2c5c);color:#fff;border-radius:22px;padding:24px 18px;text-align:center;margin:20px 0}
-#download .dlv4-promo .tag{display:inline-block;background:#e11d2e;color:#fff;font-weight:800;border-radius:999px;padding:7px 20px}
+#download .dlv4-promo .tag{display:inline-block;background:#a8841c;color:#fff;font-weight:800;border-radius:999px;padding:7px 20px}
 #download .dlv4-promo p{color:#c9d9f2;margin:14px 0 6px}
 #download .dlv4-promo b{font-size:20px}
 #download .dlv4-price{font-size:44px;font-weight:900;color:#ffb020;line-height:1.2}
@@ -2258,7 +2279,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
 #download .dlv4-num{width:30px;height:30px;border-radius:50%;background:#0a2c5c;color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
 #download .dlv4-warn{background:#fff7e0;border:1px solid #f0d48a;color:#7a5b00;border-radius:14px;padding:12px;margin-top:14px}
 #download .dlv4-contact{text-align:center;margin-top:18px}
-#download .dlv4-contact a{color:#e11d2e;font-weight:800;text-decoration:none}
+#download .dlv4-contact a{color:#a8841c;font-weight:800;text-decoration:none}
 @media(min-width:768px){#download .dlv4{max-width:640px}}
 </style>
       <div class="dlv4">
@@ -2268,7 +2289,7 @@ dialog{max-width:calc(100dvw - 24px)!important}
         <div class="dlv4-group">Technician များအတွက်</div>
         <div class="dlv4-card"><div class="dlv4-row"><span class="dlv4-ic" style="background:linear-gradient(135deg,#0b8a5f,#065f46)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"/></svg></span><div><h3>IC Finder</h3><p>Model အလိုက် IC ရှာရန်<br>Model 1,368 မျိုး ပါဝင်သည်</p><div class="dlv4-tags"><span class="dlv4-tag">v1.57</span><span class="dlv4-tag free">အခမဲ့ ၅၀ ကြိမ်</span></div></div></div><a class="dlv4-btn" href="https://a3-downloads.a3techmm.workers.dev/A3-IC-Finder-v1.57.apk" data-a3-dl="icfinder" download><span class="arr">⬇</span> Download လုပ်ရန်</a></div>
         <div class="dlv4-card"><div class="dlv4-row"><span class="dlv4-ic" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><h3>Glass Finder</h3><p>မှန်မကွဲ တူသော Model<br>အလွယ်တကူ ရှာရန်</p><div class="dlv4-tags"><span class="dlv4-tag">v1.1</span><span class="dlv4-tag free">အခမဲ့</span></div></div></div><a class="dlv4-btn" href="https://a3-downloads.a3techmm.workers.dev/A3-Glass-Finder-v1.1.apk" data-a3-dl="glassfinder" download><span class="arr">⬇</span> Download လုပ်ရန်</a></div>
-        <div class="dlv4-card"><div class="dlv4-row"><span class="dlv4-ic" style="background:linear-gradient(135deg,#ea580c,#c2410c)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3L8 19H5v-3z"/><path d="M13 8l3 3"/></svg></span><div><h3>A3 Technical Note</h3><p>Error ရှာ · ပြင်မှတ်စု ရေး<br>Glass / IMEI စစ်ရန်</p><div class="dlv4-tags"><span class="dlv4-tag free">အကောင့်တစ်ခုတည်း — App ၃ ခု</span></div></div></div><a class="dlv4-btn" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="arr">⬇</span> ဖွင့်ရန် ›</a></div>
+        <div class="dlv4-card"><div class="dlv4-row"><span class="dlv4-ic" style="background:linear-gradient(135deg,#a8841c,#7a5b00)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3 3L8 19H5v-3z"/><path d="M13 8l3 3"/></svg></span><div><h3>A3 Technical Note</h3><p>Error ရှာ · ပြင်မှတ်စု ရေး<br>Glass / IMEI စစ်ရန်</p><div class="dlv4-tags"><span class="dlv4-tag free">အကောင့်တစ်ခုတည်း — App ၃ ခု</span></div></div></div><a class="dlv4-btn" href="https://a3-repair-log.a3techmm.workers.dev/" target="_blank" rel="noopener"><span class="arr">⬇</span> ဖွင့်ရန် ›</a></div>
         <div class="dlv4-promo"><span class="tag">★ အထူး PROMOTION ★</span><p>IC Finder + Glass Finder + Technical Note</p><b>Technician App ၃ ခု · ၁ နှစ်လုံး</b><div class="dlv4-price">9,900 ကျပ်</div></div>
         <div class="dlv4-install"><h3>Install လုပ်နည်း</h3>
           <div class="dlv4-step"><span class="dlv4-num">1</span>Download ခလုတ်ကို နှိပ်ပါ</div>
@@ -9005,7 +9026,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
       : !o.custPhone ? ['a3OrdCustPhone', 'ဖုန်းနံပါတ် ထည့်ပေးပါ။']
       : !o.name ? ['a3OrdItem', 'ပစ္စည်း အမည် ထည့်ပေးပါ။'] : null;
     if (missing) {
-      if (note) { note.textContent = missing[1]; note.style.color = '#ffb4a2'; }
+      if (note) { note.textContent = missing[1]; note.style.color = '#f2d57e'; }
       var el = $(missing[0]); if (el) el.focus();
       return false;
     }
@@ -10429,8 +10450,8 @@ function icMatches(model){
 function show(html){res.innerHTML=html}
 function check(){
  var d=inp.value.replace(/\D/g,'');
- if(d.length!==15&&d.length!==8){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ IMEI ၁၅ လုံး အပြည့် ရိုက်ထည့်ပေးပါ။ (လက်ရှိ '+d.length+' လုံး)</div>');return}
- if(d.length===15&&!luhnOk(d)){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ IMEI နံပါတ် မှားနေပုံရပါတယ် (Check digit မကိုက်)။ *#06# နဲ့ ပြန်စစ်ပြီး ထည့်ပေးပါ။</div>');return}
+ if(d.length!==15&&d.length!==8){show('<div style="background:#2a2410;border:1.5px solid #e8c766;border-radius:14px;padding:14px">⚠️ IMEI ၁၅ လုံး အပြည့် ရိုက်ထည့်ပေးပါ။ (လက်ရှိ '+d.length+' လုံး)</div>');return}
+ if(d.length===15&&!luhnOk(d)){show('<div style="background:#2a2410;border:1.5px solid #e8c766;border-radius:14px;padding:14px">⚠️ IMEI နံပါတ် မှားနေပုံရပါတယ် (Check digit မကိုက်)။ *#06# နဲ့ ပြန်စစ်ပြီး ထည့်ပေးပါ။</div>');return}
  var tac=d.slice(0,8);
  show('<div style="background:#0d2442;border:1.5px solid #355982;border-radius:14px;padding:14px">⏳ စစ်နေပါတယ်…</div>');
  ensureData().then(function(){
@@ -10447,7 +10468,7 @@ function check(){
    var open=document.querySelector('[data-icf-open]')||document.getElementById('icfBtn');if(open)open.click();
    setTimeout(function(){var s=document.getElementById('icfQ');if(s){s.value=q;s.dispatchEvent(new Event('input',{bubbles:true}))}},700);
   })});
- }).catch(function(){show('<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:14px">⚠️ Data ဖွင့်မရပါ။ Internet စစ်ပြီး ပြန်စမ်းပေးပါ။</div>')});
+ }).catch(function(){show('<div style="background:#2a2410;border:1.5px solid #e8c766;border-radius:14px;padding:14px">⚠️ Data ဖွင့်မရပါ။ Internet စစ်ပြီး ပြန်စမ်းပေးပါ။</div>')});
 }
 document.getElementById('a3ImeiGo').addEventListener('click',check);
 document.getElementById('a3CeirGo').addEventListener('click',function(){
@@ -10683,7 +10704,7 @@ function checkIp(){
   });
  }).catch(function(){
   lastIpData=null;
-  res.innerHTML='<div style="background:#3a1420;border:1.5px solid #e86a6a;border-radius:14px;padding:16px">'+T('ipError')+'</div>';
+  res.innerHTML='<div style="background:#2a2410;border:1.5px solid #e8c766;border-radius:14px;padding:16px">'+T('ipError')+'</div>';
  });
 }
 document.getElementById('a3IpCopy').addEventListener('click',function(){
@@ -10739,7 +10760,7 @@ function renderSpeed(state){
 function updateSpeedBtn(){
  document.getElementById('a3SpeedGoText').textContent=running?T('stop'):speedDone?T('again'):T('go');
  speedBtn.style.background=running
-  ?'radial-gradient(circle at 50% 35%,#f87171,#b91c1c)'
+  ?'radial-gradient(circle at 50% 35%,#e8c766,#a8841c)'
   :'radial-gradient(circle at 50% 35%,#2fbf71,#15803d)';
 }
 function windowMbps(samples,warmupMs){
@@ -11006,7 +11027,7 @@ if(imgs.length&&'IntersectionObserver' in window){var io=new IntersectionObserve
 .a3-trend{background:#fff;border:1.5px solid #d7e0ee;border-radius:18px;padding:12px}
 .a3-trend img{width:100%;height:130px;object-fit:contain;display:block}
 .a3-trend h3{font-size:16px;margin:8px 0 6px;color:#071a38;line-height:1.4}
-.a3-trend .pr{color:#c8102e;font-weight:900;font-size:17px}
+.a3-trend .pr{color:#0b2140;font-weight:900;font-size:17px}
 .a3-trend button{float:right;background:#071a38;color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:900;cursor:pointer;min-height:44px}
 .a3-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .a3-trust div{background:#fff;border:1.5px solid #d7e0ee;border-radius:16px;padding:14px 6px;text-align:center}
@@ -11150,7 +11171,7 @@ body{padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--botto
 .a3-filter-extra .a3-promo-banner{margin:0 0 12px}
 #catalog .catalog-count{font-size:14px;color:#5b6b82;margin:6px 0 10px!important}
 /* Download buttons clearly visible on homepage: navy, right under IC/Glass cards */
-.home-simple .a3-icf-dl{background:#fff!important;color:#071a38!important;border:2px solid #c8102e!important;font-size:14px!important;font-weight:900!important;min-height:54px!important}
+.home-simple .a3-icf-dl{background:#fff!important;color:#071a38!important;border:2px solid #0b2140!important;font-size:14px!important;font-weight:900!important;min-height:54px!important}
 </style>
 <script id="a3-simple-catalog-js-20261226">
 (function(){
@@ -11223,9 +11244,9 @@ body{padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--botto
 .home-simple .a3-appdl h2{margin:0;font-size:22px;color:#071a38;line-height:1.4}
 .home-simple .a3-appdl p{margin:4px 0 14px;color:#5b6b82;font-size:14.5px;line-height:1.6}
 .home-simple .a3-appdl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.home-simple .a3-appdl-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:96px;padding:16px 12px;border-radius:16px;background:#071a38;color:#fff;text-decoration:none;border-left:5px solid #c8102e;box-sizing:border-box}
+.home-simple .a3-appdl-btn{display:flex;flex-direction:column;justify-content:center;gap:5px;min-height:96px;padding:16px 12px;border-radius:16px;background:#071a38;color:#fff;text-decoration:none;border-left:5px solid #0b2140;box-sizing:border-box}
 .home-simple .a3-appdl-btn b{font-size:17px;line-height:1.45}
-.home-simple .a3-appdl-main{grid-column:1/-1;border:2px solid #c8102e}
+.home-simple .a3-appdl-main{grid-column:1/-1;border:2px solid #0b2140}
 .home-simple .a3-appdl-btn small{font-size:13.5px;line-height:1.9;padding-bottom:2px;color:#c7d7ec}
 @media(max-width:560px){.home-simple .a3-appdl-grid{grid-template-columns:1fr}.home-simple .a3-appdl-btn{min-height:84px}}
 .home-simple #a3ShopStyle{order:4}
@@ -11243,7 +11264,7 @@ body{padding-bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--botto
 #a3Lb img{width:92vw;max-width:560px;max-height:72vh;object-fit:contain;background:#fff;border-radius:16px;transform-origin:center;user-select:none;-webkit-user-drag:none}
 #a3Lb .lb-info{color:#fff;text-align:center;padding:14px 18px 26px}
 #a3Lb .lb-name{font-size:19px;font-weight:800;line-height:1.45}
-#a3Lb .lb-price{color:#ff5a6e;font-size:21px;font-weight:900;margin-top:6px}
+#a3Lb .lb-price{color:#f2d57e;font-size:21px;font-weight:900;margin-top:6px}
 #a3Lb .lb-hint{color:#b9c7dd;font-size:13px;margin-top:6px}
 #a3Lb .lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92);color:#071a38;border:0;border-radius:999px;width:48px;height:48px;font-size:26px;font-weight:900;cursor:pointer;z-index:2}
 #a3Lb .lb-prev{left:10px}#a3Lb .lb-next{right:10px}
@@ -11406,14 +11427,14 @@ stage.addEventListener('touchend',function(e){
     + '.a3c-link{display:block;width:100%;border:0;background:none;cursor:pointer;margin-top:14px;'
     + 'color:#123a7d;font:600 14.5px system-ui,sans-serif;text-decoration:underline}'
     + '.a3c-msg{display:none;margin-top:16px;padding:13px 15px;border-radius:14px;font-size:14.5px;line-height:1.7}'
-    + '.a3c-msg.err{display:block;background:#fdecec;color:#8f1d1d}'
+    + '.a3c-msg.err{display:block;background:#fff7e0;color:#7a5b00}'
     + '.a3c-msg.ok{display:block;background:#e7f7ec;color:#14532d}'
     + '.a3c-code{font-size:22px;font-weight:900;letter-spacing:1px;text-align:center;'
     + 'background:#fff7e6;border:1.5px dashed #d97706;border-radius:14px;padding:14px;margin-top:12px;color:#7c4a03}'
     + '.a3c-order{background:#fff;border-radius:20px;padding:16px 18px;margin-top:14px;'
     + 'box-shadow:0 8px 24px rgba(10,36,86,.08)}'
     + '.a3c-pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800}'
-    + '.a3c-price{color:#d92d20;font-weight:900}'
+    + '.a3c-price{color:#0b2140;font-weight:900}'
     + '.a3c-muted{color:#64748b;font-size:13.5px;line-height:1.7}'
     + '.a3c-steps{display:flex;gap:4px;margin-top:12px}'
     + '.a3c-step{flex:1;text-align:center;font-size:11px;font-weight:700;color:#94a3b8}'
@@ -11428,7 +11449,7 @@ stage.addEventListener('touchend',function(e){
     'confirmed': ['အတည်ပြုပြီး', '#e0ebff', '#123a7d'],
     'delivering': ['ပို့နေဆဲ', '#fef3c7', '#92400e'],
     'done': ['ပို့ပြီး', '#dcfce7', '#166534'],
-    'cancelled': ['ပယ်ဖျက်ပြီး', '#fdecec', '#8f1d1d']
+    'cancelled': ['ပယ်ဖျက်ပြီး', '#fff7e0', '#7a5b00']
   };
 
   var wrap, bodyEl, titleEl, subEl;
@@ -11830,12 +11851,12 @@ document.querySelectorAll("[data-a3trust]").forEach(function(el){
   var css=''
    +'.a3e-badges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}'
    +'.a3e-badge{font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:999px;color:#fff}'
-   +'.a3e-new{background:#15803d}.a3e-off{background:#c8102e}'
+   +'.a3e-new{background:#15803d}.a3e-off{background:#0b2140}'
    +'.a3e-old{color:#94a3b8;font-size:13px;font-weight:700}'
-   +'.a3e-price{color:#c8102e;font-weight:900;font-size:16.5px;margin-top:5px}'
+   +'.a3e-price{color:#0b2140;font-weight:900;font-size:16.5px;margin-top:5px}'
    +'.a3e-rate{color:#d97706;font-weight:800;font-size:13.5px;margin-top:4px;cursor:pointer}'
    +'.a3e-onetap{width:100%;min-height:48px;border:0;border-radius:14px;margin-top:8px;cursor:pointer;'
-   +'background:#c8102e;color:#fff;font:900 15px system-ui,sans-serif}'
+   +'background:#0b2140;color:#fff;font:900 15px system-ui,sans-serif}'
    +'.a3e-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}'
    +'.a3e-card{flex:0 0 168px;scroll-snap-align:start;background:#fff;border:1.5px solid #d7e0ee;'
    +'border-radius:18px;padding:12px;color:#071a38;text-align:left}'
@@ -11846,7 +11867,7 @@ document.querySelectorAll("[data-a3trust]").forEach(function(el){
    +'.a3e-box{max-width:440px;margin:30px auto 60px;background:#fff;border-radius:24px;padding:22px 20px;color:#071a38}'
    +'.a3e-box h3{margin:0 0 10px;font-size:20px}.a3e-box label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}'
    +'.a3e-box input,.a3e-box textarea{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid #d7e1f0;border-radius:14px;padding:12px 14px;font-size:16px;font-family:inherit}'
-   +'.a3e-main{width:100%;min-height:56px;border:0;border-radius:16px;margin-top:16px;cursor:pointer;background:#c8102e;color:#fff;font:900 16.5px system-ui,sans-serif}'
+   +'.a3e-main{width:100%;min-height:56px;border:0;border-radius:16px;margin-top:16px;cursor:pointer;background:#0b2140;color:#fff;font:900 16.5px system-ui,sans-serif}'
    +'.a3e-ghost{width:100%;min-height:50px;border:1.5px solid #d7e1f0;border-radius:16px;margin-top:10px;cursor:pointer;background:#fff;color:#0a2456;font:800 15px system-ui,sans-serif}'
    +'.a3e-msg{margin-top:12px;font-size:14.5px;line-height:1.7}'
    +'.a3e-rev{border-top:1px dashed #d7e1f0;padding:12px 0}.a3e-rev b{color:#d97706}';
@@ -12244,7 +12265,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 .home-simple .hero-search-wrap{order:2!important;margin:0!important}
 .home-simple .hero-search{display:flex;gap:10px;width:100%}
 .home-simple .hero-search input{flex:1 1 auto;min-width:0;background:var(--surface)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important;border-radius:14px!important;padding:14px 16px!important;font-size:16px!important}
-.home-simple .hero-search button{flex:none;background:#c8102e!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:14px 22px!important;font-size:17px!important;font-weight:800;display:inline-flex;align-items:center;gap:7px}
+.home-simple .hero-search button{flex:none;background:#0b2140!important;color:#fff!important;border:0!important;border-radius:14px!important;padding:14px 22px!important;font-size:17px!important;font-weight:800;display:inline-flex;align-items:center;gap:7px}
 .home-simple .hero-search button svg{width:18px;height:18px;flex:none}
 .home-simple #a3LangSlot{order:3!important;align-self:flex-end;margin:-6px 0 -4px}
 .home-simple .a3-choice-title{display:block!important;order:4!important;margin:2px 0 0!important;font-size:21px!important;font-weight:900;color:var(--ink)!important;text-align:left!important}
@@ -12254,8 +12275,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 .home-simple .a3v3-tag{background:var(--surface2);color:var(--muted);font-weight:800;font-size:12.5px;letter-spacing:.06em;border-radius:9px;padding:4px 11px;line-height:1.4}
 .home-simple .a3v3-card b,.home-simple .a3v3-card small{width:100%;text-align:left}.home-simple .a3v3-card b{font-size:clamp(18px,5vw,22px);line-height:1.35;margin-top:7px}
 .home-simple .a3v3-card small{font-size:14px;color:var(--muted);line-height:1.55;display:flex;align-items:center;height:24px}
-.home-simple .a3v3-license{border:2px solid #c8102e;background:color-mix(in srgb,var(--surface) 92%,#c8102e 8%);padding:15px}
-.home-simple .a3v3-rot{color:#c8102e!important;font-weight:800;font-size:15px!important;transition:opacity .35s ease;text-wrap:balance}
+.home-simple .a3v3-license{border:2px solid #0b2140;background:color-mix(in srgb,var(--surface) 92%,#0b2140 8%);padding:15px}
+.home-simple .a3v3-rot{color:#0b2140!important;font-weight:800;font-size:15px!important;transition:opacity .35s ease;text-wrap:balance}
 .home-simple .a3v3-rot.a3v3-fade{opacity:0}
 .home-simple .a3v3-small{order:6!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .home-simple .a3v3-small a{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--surface);border:1.5px solid var(--line);border-radius:15px;padding:15px 6px;font-weight:800;font-size:15.5px;line-height:1.45;text-decoration:none;color:var(--ink)!important;min-height:64px}
@@ -12278,7 +12299,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 .home-simple .a3-shop>*:nth-child(4){order:7!important}.home-simple .a3-shop>*:nth-child(5){order:8!important}.home-simple .a3-shop>*:nth-child(6){order:9!important}
 .home-simple .a3-shop>*:nth-child(10){order:10!important}
 .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.bottom-nav .a3v3-cart-count{background:#c8102e;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:0 6px;margin-left:3px;line-height:1.5}
+.bottom-nav .a3v3-cart-count{background:#0b2140;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:0 6px;margin-left:3px;line-height:1.5}
 @media(min-width:768px){
  .home-simple .wrap{max-width:960px!important}
  .home-simple .a3v3-big{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -12461,7 +12482,7 @@ if(nav){
 #digital-license .a3-digi-img{grid-area:img;align-self:center;display:block;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;object-position:center;border-radius:14px;background:#fff;padding:10px;box-sizing:border-box}
 #digital-license .a3-digi-card h4{grid-area:name;margin:2px 0 0;font-size:20px;line-height:1.35;color:var(--ink)}
 #digital-license .a3-digi-card p{grid-area:desc;margin:0;color:var(--muted);font-size:14.5px;line-height:1.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#digital-license .a3-digi-price{grid-area:price;color:#c94f5e;font-weight:800;font-size:17px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+#digital-license .a3-digi-price{grid-area:price;color:#0b2140;font-weight:800;font-size:17px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 #digital-license .a3-digi-acts{grid-area:acts;display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:nowrap}
 .a3d6-order{flex:1 1 auto;min-height:50px;border:0;border-radius:999px;background:#dbeafe;color:#123a7d;font:inherit;font-weight:800;font-size:16.5px;cursor:pointer;padding:12px 10px;white-space:nowrap}
 .a3d6-order:active{transform:scale(.98)}
