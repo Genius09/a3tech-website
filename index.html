@@ -2162,44 +2162,6 @@ html[data-theme="dark"] .a3-trend .pr,html[data-theme="dark"] .a3-digi-price,htm
       </section>
 
 
-<section id="second-phone" style="max-width:1100px;margin:24px auto;padding:20px 16px">
-<h2>📱 Second Phone</h2>
-<p>Verified Shop / Verified Seller များရဲ့ ဖုန်းကိုသာ ပြထားပါတယ်။ A3 Admin က IMEI နဲ့ အချက်အလက် စစ်ပြီး အတည်ပြုမှ Website မှာ ပေါ်ပါမယ်။</p>
-<input id="spSearch" type="search" placeholder="Model ရှာရန် — ဥပမာ Redmi Note" style="width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;font-size:16px">
-<div id="spBrands" style="display:flex;gap:8px;overflow:auto;padding:12px 0"></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sp-filter" data-seller="">အားလုံး</button><button class="sp-filter" data-seller="shop">✅ Verified Shop</button><button class="sp-filter" data-seller="seller">✅ Verified Seller</button></div>
-<div id="spGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:14px"></div>
-<div style="margin-top:18px;padding:16px;border:2px solid #c9a227;border-radius:16px">
-<h3>⭐ Seller နေရာ (၁) — အရင် ဖုန်းရောင်းထားသော Seller အတွက်</h3>
-<p>ဒီနေရာကို အရင် Seller အတွက် သီးသန့် ထားပေးထားပါတယ်။ ဖုန်းအချက်အလက် ပို့လာပြီး A3 အတည်ပြုပြီးမှ ဒီနေရာမှာ ပေါ်ပါမယ်။</p>
-</div>
-<h3 style="margin-top:22px">ကျွန်ုပ်၏ ဖုန်း တင်ရောင်းရန်</h3>
-<p>အဆင့် ၃ ဆင့် — Seller အတည်ပြု (လူပုံ + မှတ်ပုံတင် Public မပြပါ) → ဖုန်းအချက်အလက် → A3 IMEI စစ်ပြီး အတည်ပြုမှ တင်။ လိမ်ရင် Account ပိတ်ပါမယ်။</p>
-<form id="spForm" style="display:grid;gap:10px">
-<input required name="name" placeholder="Seller နာမည် *"><input required name="phone" placeholder="ဖုန်းနံပါတ် *">
-<select name="type"><option value="seller">ဆိုင်မရှိပါ — Verified Seller</option><option value="shop">ဆိုင်ရှိပါတယ် — Verified Shop</option></select>
-<input required name="model" placeholder="ဖုန်း Model *"><input name="price" placeholder="ဈေးနှုန်း (Ks)"><input name="condition" placeholder="အခြေအနေ — Battery %, အပြစ်အနာ">
-<textarea name="note" placeholder="အခြား အချက်အလက်"></textarea>
-<button type="submit" style="padding:14px;border:0;border-radius:12px;background:#0b2140;color:#fff;font-weight:800">A3 Admin ဆီ အတည်ပြုရန် ပို့မယ်</button>
-<small>နှိပ်ရင် အချက်အလက် ကူးယူပြီး Telegram ဖွင့်ပေးပါမယ်။ လူပုံ၊ မှတ်ပုံတင်၊ ဖုန်းပုံနဲ့ IMEI ကို Telegram မှာပဲ ပို့ပါ — Website Public မှာ မပြပါ။</small>
-</form></section>
-<script>
-(function(){var listings=[]; /* Admin approved only: add {model,brand,price,sellerType,sellerName,condition} */
-var brand='',seller='';
-var brands=['အားလုံး','iPhone','Samsung','Xiaomi/Redmi','OPPO','vivo','realme','TECNO','Infinix','Honor','Huawei'];
-var bb=document.getElementById('spBrands');
-brands.forEach(function(b){var btn=document.createElement('button');btn.textContent=b;btn.onclick=function(){brand=b==='အားလုံး'?'':b;render()};bb.appendChild(btn)});
-document.querySelectorAll('.sp-filter').forEach(function(b){b.onclick=function(){seller=b.dataset.seller;render()}});
-function render(){var q=(document.getElementById('spSearch').value||'').toLowerCase();
-var list=listings.filter(function(x){return(!brand||x.brand===brand)&&(!seller||x.sellerType===seller)&&(!q||x.model.toLowerCase().includes(q))});
-document.getElementById('spGrid').innerHTML=list.length?list.map(function(x){return '<article style="border:1px solid #ddd;border-radius:14px;padding:14px"><b>'+x.model+'</b><br>'+(x.sellerType==='shop'?'✅ Verified Shop':'✅ Verified Seller')+' · '+x.sellerName+'<br>'+(x.condition||'')+'<br><b>'+(x.price?x.price+' Ks':'ဈေးမေးရန်')+'</b><br><a href="https://t.me/athreetech" target="_blank" rel="noopener">မေးရန် ›</a></article>'}).join(''):'<p>အတည်ပြုပြီး Second Phone မရှိသေးပါ။ Seller များ တင်ရောင်းနိုင်ပါတယ်။</p>'}
-document.getElementById('spSearch').addEventListener('input',render);render();
-document.getElementById('spForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);
-var t='Second Phone တင်ရောင်းရန်\nနာမည်: '+f.get('name')+'\nဖုန်း: '+f.get('phone')+'\nအမျိုးအစား: '+(f.get('type')==='shop'?'Verified Shop':'Verified Seller')+'\nModel: '+f.get('model')+'\nဈေး: '+(f.get('price')||'ဈေးမေးရန်')+'\nအခြေအနေ: '+(f.get('condition')||'')+'\n'+(f.get('note')||'');
-if(navigator.clipboard)navigator.clipboard.writeText(t);
-window.open('https://t.me/athreetech','_blank')});
-})();
-</script>
 <section class="a3-shop" id="a3ShopStyle" aria-label="ပစ္စည်းအမျိုးအစားများ">
   <span class="pill">Shop by Category</span><h2>အမျိုးအစားများ</h2>
   <div class="a3-cat-grid" id="a3CatGrid"></div>
@@ -2253,6 +2215,63 @@ window.open('https://t.me/athreetech','_blank')});
     <span id="a3BackTitle">A³ TECHNOLOGY</span>
     <button type="button" data-a3-menu aria-haspopup="dialog">နောက်ထပ် ☰</button>
   </div></div>
+
+<style>
+/* Second Phone own screen (2026-12-31 fix: was nested in home -> blank + overflow) */
+#second-phone{scroll-margin-top:130px;width:100%;max-width:760px;margin:0 auto;padding:20px 16px 96px;box-sizing:border-box;overflow-x:clip;text-align:left;color:var(--ink)}
+#second-phone *,#second-phone *::before,#second-phone *::after{box-sizing:border-box;min-width:0}
+#second-phone h2{margin:4px 0 10px;font-size:28px;line-height:1.4;color:var(--ink)}
+#second-phone h3{color:var(--ink);line-height:1.6}
+#second-phone p{line-height:1.8;overflow-wrap:break-word}
+#second-phone input,#second-phone select,#second-phone textarea{width:100%;max-width:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+#second-phone #spSearch{border:1.5px solid #c9a227}
+#second-phone #spBrands{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:12px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#second-phone #spBrands::-webkit-scrollbar{display:none}
+#second-phone #spBrands button,.sp-filter{flex:0 0 auto;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+#second-phone #spBrands button.sp-on,.sp-filter.sp-on{background:#0b2140;border-color:#c9a227;color:#f3d27a}
+#second-phone #spGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:420px){#second-phone #spGrid{grid-template-columns:minmax(0,1fr)}}
+#second-phone #spGrid article{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;line-height:1.7;overflow-wrap:break-word}
+#second-phone .sp-empty{grid-column:1/-1;padding:18px;border:1.5px dashed #c9a227;border-radius:14px;background:var(--surface);text-align:center}
+</style>
+<section id="second-phone" aria-label="Second Phone">
+<h2>📱 Second Phone</h2>
+<p>Verified Shop / Verified Seller များရဲ့ ဖုန်းကိုသာ ပြထားပါတယ်။ A3 Admin က IMEI နဲ့ အချက်အလက် စစ်ပြီး အတည်ပြုမှ Website မှာ ပေါ်ပါမယ်။</p>
+<input id="spSearch" type="search" placeholder="Model ရှာရန် — ဥပမာ Redmi Note" style="width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;font-size:16px">
+<div id="spBrands"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sp-filter" data-seller="">အားလုံး</button><button class="sp-filter" data-seller="shop">✅ Verified Shop</button><button class="sp-filter" data-seller="seller">✅ Verified Seller</button></div>
+<div id="spGrid"></div>
+<div style="margin-top:18px;padding:16px;border:2px solid #c9a227;border-radius:16px">
+<h3>⭐ Seller နေရာ (၁) — အရင် ဖုန်းရောင်းထားသော Seller အတွက်</h3>
+<p>ဒီနေရာကို အရင် Seller အတွက် သီးသန့် ထားပေးထားပါတယ်။ ဖုန်းအချက်အလက် ပို့လာပြီး A3 အတည်ပြုပြီးမှ ဒီနေရာမှာ ပေါ်ပါမယ်။</p>
+</div>
+<h3 style="margin-top:22px">ကျွန်ုပ်၏ ဖုန်း တင်ရောင်းရန်</h3>
+<p>အဆင့် ၃ ဆင့် — Seller အတည်ပြု (လူပုံ + မှတ်ပုံတင် Public မပြပါ) → ဖုန်းအချက်အလက် → A3 IMEI စစ်ပြီး အတည်ပြုမှ တင်။ လိမ်ရင် Account ပိတ်ပါမယ်။</p>
+<form id="spForm" style="display:grid;gap:10px">
+<input required name="name" placeholder="Seller နာမည် *"><input required name="phone" placeholder="ဖုန်းနံပါတ် *">
+<select name="type"><option value="seller">ဆိုင်မရှိပါ — Verified Seller</option><option value="shop">ဆိုင်ရှိပါတယ် — Verified Shop</option></select>
+<input required name="model" placeholder="ဖုန်း Model *"><input name="price" placeholder="ဈေးနှုန်း (Ks)"><input name="condition" placeholder="အခြေအနေ — Battery %, အပြစ်အနာ">
+<textarea name="note" placeholder="အခြား အချက်အလက်"></textarea>
+<button type="submit" style="padding:14px;border:0;border-radius:12px;background:#0b2140;color:#fff;font-weight:800">A3 Admin ဆီ အတည်ပြုရန် ပို့မယ်</button>
+<small>နှိပ်ရင် အချက်အလက် ကူးယူပြီး Telegram ဖွင့်ပေးပါမယ်။ လူပုံ၊ မှတ်ပုံတင်၊ ဖုန်းပုံနဲ့ IMEI ကို Telegram မှာပဲ ပို့ပါ — Website Public မှာ မပြပါ။</small>
+</form></section>
+<script>
+(function(){var listings=[]; /* Admin approved only: add {model,brand,price,sellerType,sellerName,condition} */
+var brand='',seller='';
+var brands=['အားလုံး','iPhone','Samsung','Xiaomi/Redmi','OPPO','vivo','realme','TECNO','Infinix','Honor','Huawei'];
+var bb=document.getElementById('spBrands');
+brands.forEach(function(b){var btn=document.createElement('button');btn.textContent=b;if(b==='အားလုံး')btn.className='sp-on';btn.onclick=function(){brand=b==='အားလုံး'?'':b;bb.querySelectorAll('button').forEach(function(x){x.classList.toggle('sp-on',x===btn)});render()};bb.appendChild(btn)});
+document.querySelectorAll('.sp-filter').forEach(function(b){if(!b.dataset.seller)b.classList.add('sp-on');b.onclick=function(){seller=b.dataset.seller;document.querySelectorAll('.sp-filter').forEach(function(x){x.classList.toggle('sp-on',x===b)});render()}});
+function render(){var q=(document.getElementById('spSearch').value||'').toLowerCase();
+var list=listings.filter(function(x){return(!brand||x.brand===brand)&&(!seller||x.sellerType===seller)&&(!q||x.model.toLowerCase().includes(q))});
+document.getElementById('spGrid').innerHTML=list.length?list.map(function(x){return '<article style="border:1px solid #ddd;border-radius:14px;padding:14px"><b>'+x.model+'</b><br>'+(x.sellerType==='shop'?'✅ Verified Shop':'✅ Verified Seller')+' · '+x.sellerName+'<br>'+(x.condition||'')+'<br><b>'+(x.price?x.price+' Ks':'ဈေးမေးရန်')+'</b><br><a href="https://t.me/athreetech" target="_blank" rel="noopener">မေးရန် ›</a></article>'}).join(''):'<p class="sp-empty">အတည်ပြုပြီး Second Phone မရှိသေးပါ။<br>Seller များ အောက်မှာ တင်ရောင်းနိုင်ပါတယ်။</p>'}
+document.getElementById('spSearch').addEventListener('input',render);render();
+document.getElementById('spForm').addEventListener('submit',function(e){e.preventDefault();var f=new FormData(e.target);
+var t='Second Phone တင်ရောင်းရန်\nနာမည်: '+f.get('name')+'\nဖုန်း: '+f.get('phone')+'\nအမျိုးအစား: '+(f.get('type')==='shop'?'Verified Shop':'Verified Seller')+'\nModel: '+f.get('model')+'\nဈေး: '+(f.get('price')||'ဈေးမေးရန်')+'\nအခြေအနေ: '+(f.get('condition')||'')+'\n'+(f.get('note')||'');
+if(navigator.clipboard)navigator.clipboard.writeText(t);
+window.open('https://t.me/athreetech','_blank')});
+})();
+</script>
 
 <!-- HERO -->
   <div class="hero">
@@ -8022,6 +8041,7 @@ function initAi(){
     <nav class="a3-menu-links" aria-label="နောက်ထပ် မီနူး">
       <a href="#catalog">🛒 ပစ္စည်းဝယ်ရန် — ဖုန်း · ဆက်စပ်ပစ္စည်း · ဈေးနှုန်း</a>
       <a href="#services">🔧 ဝန်ဆောင်မှု — ဖုန်းပြင် · ငွေဖြည့် · Zoom Pro</a>
+      <a href="#second-phone">📱 Second Phone — Verified Seller ဖုန်းများ</a>
       <a href="#inquiry">🔧 ပြင်ရန် မေးရန် — မေးမြန်းစာ ပြင်ဆင်ရန်</a>
       <a href="#faq">🛡️ အာမခံ / FAQ — အမေးများသော မေးခွန်းများ</a>
       <a href="https://maps.app.goo.gl/a85dhWQGD5eDLs6X8?g_st=ac" target="_blank" rel="noopener">📍 ဆိုင်လိပ်စာ — မြေပုံကြည့်ရန်</a>
@@ -8068,9 +8088,10 @@ function initAi(){
     contact:['contact'], payment:['contact'], inquiry:['contact'],
     problems:['problems','process'], process:['problems','process'],
     'repair-tracking':['repair-tracking'],
-    'zoom-pro':['services'], 'digital-license':['services']
+    'zoom-pro':['services'], 'digital-license':['services'],
+    'second-phone':['second-phone']
   };
-  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ℹ️ About',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ'};
+  var TITLES={catalog:'ပစ္စည်းဝယ်ရန်',services:'ဝန်ဆောင်မှု',contact:'ℹ️ About',payment:'ငွေပေးချေရန်',inquiry:'မေးမြန်းစာ',orders:'Orders',profile:'Profile',news:'သတင်း','tools-2fa':'2FA Code Tool','zoom-pro':'Zoom Pro License',assistant:'AI မေးရန်',faq:'အမေးများသော မေးခွန်းများ',download:'App Download',problems:'ဖုန်းပြင်ရန်',process:'ဖုန်းပြင်ရန်',icfinder:'IC Finder','repair-tracking':'ပြင်ဆင်မှု အခြေအနေ','digital-license':'Digital License များ','second-phone':'📱 Second Phone'};
   function closeMenu(){ menu.hidden=true; }
   function show(id,push){
     var target=id?document.getElementById(id):null;
