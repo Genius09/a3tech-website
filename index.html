@@ -11709,6 +11709,7 @@ stage.addEventListener('touchend',function(e){
   function viewOrders() {
     head('ကျွန်တော့် Order များ', customer.name + ' · ' + customer.phone);
     bodyEl.innerHTML = '<div class="a3c-panel"><p class="a3c-muted">Order တွေ ဖွင့်နေပါတယ်…</p></div>'
+      + '<button class="a3c-main" id="a3cLicenses">🔑 ကျွန်တော့် License / Account များ</button>'
       + '<button class="a3c-ghost" id="a3cProfile">နာမည် / လိပ်စာ ပြင်ရန်</button>'
       + '<button class="a3c-ghost" id="a3cLogout">အကောင့်မှ ထွက်ရန်</button>';
     bodyEl.querySelector('#a3cLogout').onclick = function () {
@@ -11716,6 +11717,7 @@ stage.addEventListener('touchend',function(e){
       token = ''; customer = null; save(); viewLogin();
     };
     bodyEl.querySelector('#a3cProfile').onclick = viewProfile;
+    bodyEl.querySelector('#a3cLicenses').onclick = viewLicenses;
     var STEP = { 'new': 0, 'confirmed': 1, 'delivering': 2, 'done': 3 };
     var LABELS = ['မှာပြီး', 'အတည်ပြု', 'ပို့နေဆဲ', 'ပို့ပြီး'];
     api('/api/customer/orders').then(function (d) {
@@ -11777,6 +11779,47 @@ stage.addEventListener('touchend',function(e){
       if (/ဝင်/.test(e.message)) { token = ''; customer = null; save(); viewLogin(); }
       else msg('⚠️ ' + e.message);
     });
+  }
+  function viewLicenses() {
+    head('ကျွန်တော့် License များ', customer.name + ' · ' + customer.phone);
+    bodyEl.innerHTML = '<div class="a3c-panel"><p class="a3c-muted">License တွေ ဖွင့်နေပါတယ်…</p></div>'
+      + '<button class="a3c-ghost" id="a3cBackOrders">Order များ ပြန်ကြည့်မည်</button>';
+    bodyEl.querySelector('#a3cBackOrders').onclick = viewOrders;
+    api('/api/customer/licenses').then(function (d) {
+      var list = d.licenses || [];
+      var html = list.length ? list.map(function (l, i) {
+        var payload = l.available && l.payload ? String(l.payload) : '';
+        return '<div class="a3c-order"><div style="font-weight:800;line-height:1.6">🔑 '
+          + esc(l.product_name || l.product_key) + '</div>'
+          + '<div class="a3c-muted">Order ' + esc(l.order_ref || '') + ' · '
+          + new Date(l.delivered_at).toLocaleDateString('en-GB') + '</div>'
+          + (payload
+            ? '<pre id="a3lic' + i + '" style="display:none;white-space:pre-wrap;word-break:break-word;background:#0b2140;color:#fff;border-radius:12px;padding:12px;line-height:1.7">'
+              + esc(payload) + '</pre>'
+              + '<button class="a3c-main" type="button" data-lic-show="' + i + '">Account ပြရန်</button>'
+              + '<button class="a3c-ghost" type="button" data-lic-copy="' + i + '">📋 Copy ကူးရန်</button>'
+              + '<p class="a3c-muted">လုံခြုံစွာ သိမ်းထားပါ။ တခြားသူကို မပေးပါနဲ့။</p>'
+            : '<p class="a3c-muted">ဖွင့်မရသေးပါ — ဆိုင်ကို ဆက်သွယ်ပေးပါ။</p>')
+          + '</div>';
+      }).join('')
+        : '<div class="a3c-panel"><p class="a3c-muted">License မရှိသေးပါ။ ငွေချေ အတည်ပြုပြီးရင် မိနစ် ၂၀ အတွင်း ဒီမှာ ပေါ်ပါမယ်။</p></div>';
+      var panel = bodyEl.querySelector('.a3c-panel');
+      if (panel) panel.outerHTML = html;
+      bodyEl.querySelectorAll('[data-lic-show]').forEach(function (b) {
+        b.onclick = function () {
+          var pre = bodyEl.querySelector('#a3lic' + b.getAttribute('data-lic-show'));
+          if (pre) { pre.style.display = pre.style.display === 'none' ? '' : 'none';
+            b.textContent = pre.style.display === 'none' ? 'Account ပြရန်' : 'Account ဖျောက်ရန်'; }
+        };
+      });
+      bodyEl.querySelectorAll('[data-lic-copy]').forEach(function (b) {
+        b.onclick = function () {
+          var pre = bodyEl.querySelector('#a3lic' + b.getAttribute('data-lic-copy'));
+          if (pre && navigator.clipboard) navigator.clipboard.writeText(pre.textContent)
+            .then(function () { b.textContent = '✅ Copy ကူးပြီးပါပြီ'; });
+        };
+      });
+    }).catch(function (e) { msg('⚠️ ' + e.message); });
   }
   function viewProfile() {
     head('နာမည် / လိပ်စာ ပြင်ရန်', customer.phone);
