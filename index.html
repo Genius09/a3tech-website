@@ -2138,7 +2138,14 @@ html[data-theme="dark"] .a3-trend .pr,html[data-theme="dark"] .a3-digi-price,htm
           <div style="padding:14px;border:1px solid rgba(255,255,255,.55);border-radius:16px"><small>မဲဖောက်မယ့်နေ့</small><br><b style="color:#f3d27a;font-size:24px">1.1.2027</b></div>
         </div>
         <p style="margin:6px 0 16px;font-size:17px">၁ နှစ်စာ · ၆ လစာ · ၃ လစာ · ၁ လစာ</p>
-        <a href="https://t.me/AAATEXHNOLOGY" target="_blank" rel="noopener" style="display:block;padding:16px;border-radius:16px;background:#c9a227;color:#0b2140;text-align:center;font-size:19px;font-weight:800;text-decoration:none">Telegram Group Join ရန် ›</a>
+        <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 16px;margin:0 0 14px;line-height:1.9;font-size:16px">
+          <b style="color:#f3d27a">ပါဝင်တာများ</b><br>
+          ✅ <b>IC Finder</b> — IC နံပါတ်ရှာရင် Group ပေါ်၊ Model အလိုက် ရှာလို့ရ<br>
+          ✅ <b>Glass Finder</b> — မှန်မကွဲ အတူတူ သုံးလို့ရတဲ့ Model တွေ ရှာလို့ရ<br>
+          ✅ <b>Technical Note</b> — Error အဖြေတွေ ရှာဖတ်၊ မေးလို့ရ
+        </div>
+        <button type="button" id="a3DrawOpen" style="display:block;width:100%;padding:18px;border:0;border-radius:16px;background:#c9a227;color:#0b2140;text-align:center;font-size:20px;font-weight:900;cursor:pointer;margin-bottom:12px">🎟️ ကံစမ်းမဲ ဝယ်ရန် — ၅,၀၀၀ ကျပ်</button>
+        <a href="https://t.me/AAATEXHNOLOGY" target="_blank" rel="noopener" style="display:block;padding:16px;border-radius:16px;background:transparent;border:2px solid #c9a227;color:#f3d27a;text-align:center;font-size:19px;font-weight:800;text-decoration:none">Telegram Group Join ရန် ›</a>
       </section>
       <a href="#second-phone" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;padding:14px 16px;border:2px solid #c9a227;border-radius:16px;background:#0b2140;color:#fff;text-decoration:none"><span><b>📱 Second Phone</b><br><small style="color:#f3d27a">Verified Seller များရဲ့ ဖုန်းများ · A3 စစ်ပြီး အတည်ပြုမှ တင်သည်</small></span><b>›</b></a>
       <p class="a3-choice-title">ဘာသုံးချင်လဲ? ဒီမှာ ရွေးပါ 👇</p>
@@ -12869,6 +12876,128 @@ fetch('https://a3-admin-panel.a3techmm.workers.dev/api/public/licenses',{cache:'
     if(!keep[nameOf(c).toLowerCase()])c.style.display='none';
   });
 }).catch(function(){});
+})();
+</script>
+
+<!-- A3 Lucky Draw: pay 5,000 Ks, Admin approves first, then ticket number -->
+<style>
+#a3DrawModal{position:fixed;inset:0;z-index:10090;display:none;overflow-y:auto;background:rgba(3,14,38,.68);font-family:system-ui,sans-serif}
+#a3DrawModal.open{display:block}
+.a3draw-card{max-width:480px;margin:22px auto 60px;background:#0b2140;color:#fff;border:3px solid #c9a227;border-radius:24px;padding:22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.a3draw-card h2{margin:0;color:#f3d27a;font-size:28px;line-height:1.5}
+.a3draw-card label{display:block;font-weight:700;margin:16px 0 6px}
+.a3draw-card input,.a3draw-card select{width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #33507e;border-radius:14px;padding:12px 14px;font-size:16px;background:#fff;color:#111}
+.a3draw-big{width:100%;min-height:60px;border:0;border-radius:16px;background:#c9a227;color:#0b2140;font:900 18px system-ui,sans-serif;cursor:pointer;margin-top:18px}
+.a3draw-ghost{width:100%;min-height:52px;border:1.5px solid #7fa3cf;border-radius:16px;background:transparent;color:#fff;font:700 16px system-ui,sans-serif;cursor:pointer;margin-top:10px}
+.a3draw-x{float:right;border:0;background:rgba(255,255,255,.14);color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;cursor:pointer}
+.a3draw-box{background:#12294d;border:1px solid #33507e;border-radius:14px;padding:14px;line-height:1.8;margin-top:14px}
+.a3draw-ticket{background:#071426;border:1px solid #c9a227;color:#ffe9a8;border-radius:12px;padding:12px;text-align:center;font-size:20px;font-weight:900;letter-spacing:1px;margin-top:8px}
+.a3draw-msg{display:none;margin-top:14px;padding:13px 15px;border-radius:14px;line-height:1.7}
+.a3draw-msg.err{display:block;background:#fff7e0;color:#7a5b00}
+.a3draw-msg.ok{display:block;background:#e7f7ec;color:#14532d}
+</style>
+<div id="a3DrawModal" role="dialog" aria-modal="true" aria-label="နှစ်သစ်ကူး ကံစမ်းမဲ ကြီး">
+ <div class="a3draw-card">
+  <button type="button" class="a3draw-x" id="a3DrawClose" aria-label="ပိတ်ရန်">✕</button>
+  <span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#c9a227;color:#0b2140;font-weight:800">⭐ အထူး PROMOTION</span>
+  <h2>🎉 နှစ်သစ်ကူး<br>ကံစမ်းမဲ ကြီး</h2>
+  <p style="line-height:1.8">IC Finder + Glass Finder + Technical Note<br>
+  ⭐ ဗလာမပါဘူး — မဲတိုင်း ဆုပါပါတယ်<br>
+  မဲတစ်မဲ <b style="color:#f3d27a">၅,၀၀၀ ကျပ်</b> · မဲဖောက်မယ့်နေ့ <b style="color:#f3d27a">1.1.2027</b><br>
+  ဆုများ — ၁ နှစ်စာ · ၆ လစာ · ၃ လစာ · ၁ လစာ</p>
+  <div class="a3draw-box" id="a3DrawPay">ငွေချေရန် အချက်အလက် ဖွင့်နေပါတယ်…</div>
+  <label>မဲ အရေအတွက်</label>
+  <select id="a3DrawQty">
+    <option value="1">၁ မဲ — ၅,၀၀၀ ကျပ်</option><option value="2">၂ မဲ — ၁၀,၀၀၀ ကျပ်</option>
+    <option value="3">၃ မဲ — ၁၅,၀၀၀ ကျပ်</option><option value="5">၅ မဲ — ၂၅,၀၀၀ ကျပ်</option>
+    <option value="10">၁၀ မဲ — ၅၀,၀၀၀ ကျပ်</option>
+  </select>
+  <label>Transaction ID</label>
+  <input id="a3DrawTxn" placeholder="ငွေချေပြီး Transaction ID ထည့်ပါ" autocomplete="off">
+  <label>ငွေချေ Screenshot</label>
+  <input id="a3DrawSlip" type="file" accept="image/jpeg,image/png,image/webp">
+  <div class="a3draw-msg" id="a3DrawMsg"></div>
+  <button type="button" class="a3draw-big" id="a3DrawSend">ငွေချေပြီး ပို့မယ်</button>
+  <button type="button" class="a3draw-ghost" id="a3DrawMine">🎟️ ကျွန်တော့် မဲများ ကြည့်ရန်</button>
+  <div id="a3DrawList"></div>
+  <p style="color:#9db4d4;font-size:14px;line-height:1.7">Admin က ငွေဝင်တာ စစ်ဆေးအတည်ပြုပြီးမှ မဲနံပါတ် ထုတ်ပေးပါမယ်။ Transaction ID တစ်ခုကို တစ်ခါပဲ သုံးလို့ရပါတယ်။</p>
+ </div>
+</div>
+<script>
+(function(){
+"use strict";
+var POS='https://a3-pos-ecommerce.a3techmm.workers.dev';
+var modal=document.getElementById('a3DrawModal');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function msg(t,ok){var m=document.getElementById('a3DrawMsg');m.textContent=t;m.className='a3draw-msg '+(ok?'ok':'err');}
+function open(){modal.classList.add('open');loadPay();loadMine();}
+function close(){modal.classList.remove('open');}
+document.getElementById('a3DrawOpen').addEventListener('click',open);
+document.getElementById('a3DrawClose').addEventListener('click',close);
+modal.addEventListener('click',function(e){if(e.target===modal)close();});
+function loadPay(){
+  fetch(POS+'/api/shop?shop=a3tech').then(function(r){return r.json();}).then(function(d){
+    var s=d.shop||{},h='<b>ငွေချေရန်</b><br>';
+    if(s.kbzpay_number)h+='KBZPay — <b>'+esc(s.kbzpay_number)+'</b>'+(s.kbzpay_name?' ('+esc(s.kbzpay_name)+')':'')+'<br>';
+    if(s.aya_number)h+='AYA Pay — <b>'+esc(s.aya_number)+'</b>'+(s.aya_name?' ('+esc(s.aya_name)+')':'')+'<br>';
+    h+='AYA Pay MMQR — <a href="#payment" id="a3DrawQr" style="color:#f3d27a;font-weight:800">QR ကြည့်ရန်</a> (လက်ခံသူအမည် AAA(A3) စစ်ပြီးမှ ချေပါ)';
+    document.getElementById('a3DrawPay').innerHTML=h;
+    var q=document.getElementById('a3DrawQr');
+    if(q)q.addEventListener('click',close);
+  }).catch(function(){
+    document.getElementById('a3DrawPay').innerHTML='<b>ငွေချေရန်</b><br>AYA Pay MMQR — <a href="#payment" style="color:#f3d27a;font-weight:800">QR ကြည့်ရန်</a> (လက်ခံသူအမည် AAA(A3))<br>မသေချာရင် ဆိုင်ဖုန်း 09669292623 ကို ဆက်သွယ်ပါ';
+  });
+}
+function renderOrders(orders){
+  var el=document.getElementById('a3DrawList');
+  if(!orders||!orders.length){el.innerHTML='<div class="a3draw-box">မဲ မဝယ်ရသေးပါ။</div>';return;}
+  el.innerHTML=orders.map(function(o){
+    var st=o.status==='approved'?'✅ အတည်ပြုပြီးပါပြီ — မဲနံပါတ် ရပါပြီ'
+      :o.status==='rejected'?'❌ ပယ်ထားပါတယ် — '+esc(o.reject_reason||'')
+      :'⏳ Admin စစ်ဆေးနေပါတယ်';
+    var tk=(o.ticket_numbers&&o.ticket_numbers.length)
+      ?'<div class="a3draw-ticket">'+esc(o.ticket_numbers.join(' · '))+'</div>':'';
+    var prize=o.prize_months?'<br>🎁 ဆု — '+(o.prize_months===12?'၁ နှစ်စာ':o.prize_months+' လစာ'):'';
+    return '<div class="a3draw-box"><b>'+st+'</b><br>မဲ '+o.qty+' မဲ · '+Number(o.amount).toLocaleString()+' ကျပ်'+prize+tk+'</div>';
+  }).join('');
+}
+function loadMine(){
+  if(!window.A3Cust||!A3Cust.customer())return;
+  fetch(POS+'/api/customer/draw/orders',{headers:A3Cust.authHeaders()})
+    .then(function(r){return r.json();})
+    .then(function(d){renderOrders(d.orders||[]);})
+    .catch(function(){});
+}
+document.getElementById('a3DrawMine').addEventListener('click',function(){
+  if(!window.A3Cust)return;
+  A3Cust.ensure(function(c){if(c)loadMine();});
+});
+document.getElementById('a3DrawSend').addEventListener('click',function(){
+  var btn=this;
+  var txn=document.getElementById('a3DrawTxn').value.trim();
+  var slip=document.getElementById('a3DrawSlip').files[0];
+  var qty=document.getElementById('a3DrawQty').value;
+  if(!txn){msg('⚠️ Transaction ID ထည့်ပေးပါ');return;}
+  if(!slip){msg('⚠️ ငွေချေ Screenshot တင်ပေးပါ');return;}
+  if(!window.A3Cust){msg('⚠️ အကောင့် ဖွင့်မရပါ — ပြန်ဖွင့်ပေးပါ');return;}
+  A3Cust.ensure(function(c){
+    if(!c)return;
+    btn.disabled=true;btn.textContent='ပို့နေပါတယ်…';
+    var fd=new FormData();
+    fd.append('data',JSON.stringify({qty:Number(qty),txn_id:txn}));
+    fd.append('slip',slip);
+    fetch(POS+'/api/customer/draw/orders',{method:'POST',headers:A3Cust.authHeaders(),body:fd})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Error');return d;});})
+      .then(function(){
+        msg('✅ ပို့ပြီးပါပြီ — Admin စစ်ဆေးအတည်ပြုပြီးရင် မဲနံပါတ် ဒီမှာ ပေါ်ပါမယ်။',true);
+        document.getElementById('a3DrawTxn').value='';
+        document.getElementById('a3DrawSlip').value='';
+        loadMine();
+      })
+      .catch(function(e){msg('⚠️ '+e.message);})
+      .finally(function(){btn.disabled=false;btn.textContent='ငွေချေပြီး ပို့မယ်';});
+  });
+});
 })();
 </script>
 </body>
