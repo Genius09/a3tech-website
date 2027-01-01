@@ -13000,6 +13000,40 @@ document.getElementById('a3DrawSend').addEventListener('click',function(){
 });
 })();
 </script>
+
+<script>
+/* In-app account notices (e.g. raffle ticket approved) */
+(function(){
+"use strict";
+var POS='https://a3-pos-ecommerce.a3techmm.workers.dev';
+var shown={};
+function esc(x){return String(x==null?'':x).replace(/[&<>\"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c];});}
+function show(n){
+  if(!n||n.read_at||shown[n.id])return; shown[n.id]=1;
+  var old=document.getElementById('a3NoticeBar'); if(old)old.remove();
+  var bar=document.createElement('div'); bar.id='a3NoticeBar';
+  bar.setAttribute('role','alert');
+  bar.style.cssText='position:fixed;left:12px;right:12px;bottom:86px;z-index:10090;max-width:520px;margin:auto;background:#0b2140;color:#fff;border:2px solid #c9a227;border-radius:18px;padding:16px 18px;box-shadow:0 18px 44px rgba(0,0,0,.38);font-family:system-ui,sans-serif;line-height:1.65';
+  bar.innerHTML='<div style="font-size:18px;font-weight:900;color:#f3d27a">'+esc(n.title)+'</div>'
+    +'<div style="margin:6px 0 12px;font-size:16px">'+esc(n.body)+'</div>'
+    +'<button type="button" id="a3NoticeView" style="border:0;border-radius:12px;padding:12px 16px;background:#c9a227;color:#0b2140;font-weight:900;font-size:15px;cursor:pointer">🎟️ မဲကြည့်ရန်</button> '
+    +'<button type="button" id="a3NoticeRead" style="border:1px solid #f3d27a;border-radius:12px;padding:11px 16px;background:transparent;color:#fff;font-weight:800;font-size:15px;cursor:pointer">ဖတ်ပြီးပါပြီ</button>';
+  document.body.appendChild(bar);
+  function read(){fetch(POS+'/api/customer/notices/read',{method:'POST',headers:Object.assign({'content-type':'application/json'},A3Cust.authHeaders()),body:JSON.stringify({id:n.id})}).catch(function(){});bar.remove();}
+  document.getElementById('a3NoticeRead').addEventListener('click',read);
+  document.getElementById('a3NoticeView').addEventListener('click',function(){read();var b=document.getElementById('a3DrawOpen');if(b)b.click();});
+}
+function load(){
+  if(!window.A3Cust||!A3Cust.customer())return;
+  fetch(POS+'/api/customer/notices',{headers:A3Cust.authHeaders()})
+    .then(function(r){return r.json();})
+    .then(function(d){var list=(d.notices||[]).filter(function(n){return !n.read_at;});if(list.length)show(list[0]);})
+    .catch(function(){});
+}
+function start(){load();if(window.A3Cust&&A3Cust.onChange)A3Cust.onChange(function(c){if(c)setTimeout(load,300);});setInterval(load,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)load();});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body>
 
 </html>
