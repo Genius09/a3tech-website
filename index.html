@@ -13192,6 +13192,212 @@ document.getElementById('a3GiftBtn').addEventListener('click',function(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
 })();
 </script>
+<!-- A3 Digital License easy-use v1 2027-01-02 (owner approved preview) -->
+<style id="a3-easy-css">
+.a3easy{margin:4px 0 14px}
+.a3easy-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:700;color:var(--muted,#5b6b82);margin:2px 2px 12px}
+.a3easy-dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.a3easy-dot.g{background:#16a34a}.a3easy-dot.o{background:#f59e0b}.a3easy-dot.gr{background:#94a3b8}
+.a3easy-cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+@media(min-width:900px){.a3easy-cats{grid-template-columns:repeat(3,1fr)}}
+.a3easy-cat{text-align:left;border:1.5px solid var(--line,#dbe3ef);background:var(--surface,#fff);color:var(--ink,#0b2140);border-radius:20px;padding:16px;cursor:pointer;font:inherit;min-height:104px;box-shadow:0 6px 20px rgba(7,26,56,.06)}
+.a3easy-cat.on{border-color:#c9a227;outline:2px solid #e8c766}
+.a3easy-cat .ic{font-size:28px;display:block;margin-bottom:6px}
+.a3easy-cat b{font-size:19px;display:block}
+.a3easy-cat small{color:#8a6d1a;font-weight:800;font-size:14px}
+html[data-theme="dark"] .a3easy-cat small{color:#f2d57e}
+.a3easy-filters{display:flex;gap:9px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.a3easy-filters::-webkit-scrollbar{display:none}
+.a3easy-f{flex:0 0 auto;border:1.5px solid var(--line,#dbe3ef);background:var(--surface,#fff);color:var(--muted,#5b6b82);border-radius:999px;padding:9px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.a3easy-f.on{background:#e8c766;border-color:#c9a227;color:#0b2140}
+.a3easy-status{font-size:13px;font-weight:800;margin-top:2px;grid-column:2;white-space:nowrap}
+.a3easy-status.g{color:#15803d}.a3easy-status.o{color:#b45309}
+html[data-theme="dark"] .a3easy-status.g{color:#4ade80}html[data-theme="dark"] .a3easy-status.o{color:#fbbf24}
+.a3easy-order{margin:10px 0 4px;display:grid;gap:10px}
+.a3easy-order label{font-weight:800;font-size:14.5px}
+.a3easy-order input{width:100%;box-sizing:border-box;min-height:52px;border:1.5px solid var(--line,#cbd5e1);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;background:var(--surface,#fff);color:var(--ink,#0b2140)}
+.a3easy-note{font-size:13.5px;color:var(--muted,#5b6b82);line-height:1.7}
+</style>
+<script id="a3-easy-js">
+(function(){'use strict';
+var CATS=[['ai','🤖','AI'],['design','🎨','Design'],['video','🎬','Video'],['streaming','🍿','Streaming'],['office','💼','Office'],['music','🎵','Music']];
+function priceNum(t){var s=String(t||'');var m=s.match(/([\d,]+)\s*Ks/i);if(m)return parseInt(m[1].replace(/,/g,''),10);m=s.replace(/,/g,'').match(/(\d{4,})/);return m?parseInt(m[1],10):0}
+function fmt(n){return n.toLocaleString('en-US')+' Ks ကစ'}
+function catOf(name,cat){
+  name=(name||'').toLowerCase();
+  if(/spotify|music|youtube music|apple music|tidal/.test(name))return 'music';
+  if(cat==='education'||cat==='other')return cat;
+  return cat||'other';
+}
+/* ---------- Website ---------- */
+function initWeb(){
+  var sec=document.getElementById('digital-license');if(!sec||sec.dataset.a3easy)return;
+  var grid=sec.querySelector('.a3-digi-grid');if(!grid)return;
+  sec.dataset.a3easy='1';
+  var tools=sec.querySelector('.a3d6-tools');
+  var wrap=document.createElement('div');wrap.className='a3easy';
+  wrap.innerHTML='<div class="a3easy-legend"><span><i class="a3easy-dot g"></i>ဈေးပြထား</span><span><i class="a3easy-dot o"></i>ဈေးမေးရန်</span><span><i class="a3easy-dot gr"></i>ဆိုင်မှာ အတည်ပြုရန်</span></div>'
+    +'<div class="a3easy-cats">'+CATS.map(function(c){return '<button type="button" class="a3easy-cat" data-easycat="'+c[0]+'"><span class="ic">'+c[1]+'</span><b>'+c[2]+'</b><small data-from>—</small></button>'}).join('')+'</div>'
+    +'<div class="a3easy-filters" role="tablist" aria-label="License စစ်ထုတ်ရန်">'
+    +[['all','အားလုံး'],['ready','ဈေးရှိတာ'],['ask','ဈေးမေးရန်'],['low','ဈေးနည်း']].map(function(x,i){return '<button type="button" class="a3easy-f'+(i===0?' on':'')+'" data-easyf="'+x[0]+'">'+x[1]+'</button>'}).join('')
+    +'</div>';
+  if(tools)tools.parentNode.insertBefore(wrap,tools);else grid.parentNode.insertBefore(wrap,grid);
+  var curCat='',curF='all';
+  function cards(){return Array.prototype.slice.call(grid.children)}
+  function nameOf(c){var h=c.querySelector('h4');return h?h.textContent.trim():''}
+  function decorate(){
+    cards().forEach(function(c){
+      var pr=c.querySelector('.a3-digi-price'),pt=pr?pr.textContent.trim():'';
+      c.dataset.easycat=catOf(nameOf(c),c.dataset.cat);
+      c.dataset.easyprice=priceNum(pt);
+      var st=c.querySelector('.a3easy-status');
+      if(!st){st=document.createElement('div');if(pr&&pr.parentNode)pr.parentNode.insertBefore(st,pr.nextSibling)}
+      var ready=priceNum(pt)>0;
+      st.className='a3easy-status '+(ready?'g':'o');
+      st.innerHTML='<i class="a3easy-dot '+(ready?'g':'o')+'"></i>'+(ready?'ဈေးပြထားပါတယ်':'ဈေးမေးရန်');
+    });
+    CATS.forEach(function(cat){
+      var nums=cards().filter(function(c){return c.dataset.easycat===cat[0]&&+c.dataset.easyprice>0}).map(function(c){return +c.dataset.easyprice});
+      var el=wrap.querySelector('[data-easycat="'+cat[0]+'"] [data-from]');
+      if(el)el.textContent=nums.length?fmt(Math.min.apply(null,nums)):'ဈေးမေးရန်';
+    });
+  }
+  function apply(){
+    decorate();
+    if(curF==='low'){cards().sort(function(a,b){return (+a.dataset.easyprice||9e12)-(+b.dataset.easyprice||9e12)}).forEach(function(c){grid.appendChild(c)})}
+    cards().forEach(function(c){
+      var okCat=!curCat||c.dataset.easycat===curCat;
+      var okF=curF==='all'||curF==='low'||(curF==='ready'?+c.dataset.easyprice>0:+c.dataset.easyprice===0);
+      if(!(okCat&&okF)){c.style.display='none';c.dataset.easyHidden='1'}
+      else if(c.dataset.easyHidden&&c.style.display==='none'&&okCat&&okF){
+        /* only unhide if existing search/chip filter is not hiding it:
+           re-trigger by checking search box */
+        var q=tools?tools.querySelector('.a3d6-search'):null;
+        var chip=tools?tools.querySelector('.a3d6-chip.on'):null;
+        var qv=q?q.value.trim().toLowerCase():'';
+        var chipCat=chip?chip.dataset.cat:'all';
+        var okSearch=!qv||(c.dataset.search||'').indexOf(qv)>-1;
+        var okChip=chipCat==='all'||c.dataset.cat===chipCat;
+        c.style.display=(okSearch&&okChip)?'':'none';if(okSearch&&okChip)delete c.dataset.easyHidden;
+      }
+    });
+  }
+  wrap.querySelectorAll('.a3easy-cat').forEach(function(b){
+    b.addEventListener('click',function(){
+      var cat=b.dataset.easycat;
+      var was=b.classList.contains('on');
+      wrap.querySelectorAll('.a3easy-cat').forEach(function(x){x.classList.remove('on')});
+      curCat=was?'':cat;if(!was)b.classList.add('on');
+      /* sync existing chips where possible */
+      if(tools){var chip=tools.querySelector('.a3d6-chip[data-cat="'+(curCat||'all')+'"]')||tools.querySelector('.a3d6-chip[data-cat="all"]');if(chip)chip.click()}
+      setTimeout(apply,30);
+      grid.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  wrap.querySelectorAll('.a3easy-f').forEach(function(b){
+    b.addEventListener('click',function(){
+      wrap.querySelectorAll('.a3easy-f').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on');curF=b.dataset.easyf;apply();
+    });
+  });
+  if(tools){var s=tools.querySelector('.a3d6-search');if(s)s.addEventListener('input',function(){setTimeout(apply,30)});
+    tools.querySelectorAll('.a3d6-chip').forEach(function(ch){ch.addEventListener('click',function(){setTimeout(apply,30)})});}
+  /* qty + email in existing order sheet */
+  var sheet=document.getElementById('a3d6Sheet');
+  if(sheet&&!sheet.querySelector('.a3easy-order')){
+    var box=sheet.querySelector('.a3d6-box'),p=box?box.querySelector('p'):null;
+    var od=document.createElement('div');od.className='a3easy-order';
+    od.innerHTML='<label>အရေအတွက်<input type="number" id="a3easyQty" min="1" max="99" value="1" inputmode="numeric"></label>'
+      +'<label>ပို့ပေးရမယ့် Email / အကောင့်<input type="text" id="a3easyEmail" placeholder="Email ထည့်ရန်" autocomplete="email"></label>'
+      +'<div class="a3easy-note">ငွေချေ အတည်ပြုပြီးနောက် မိနစ် ၂၀ အတွင်း ပို့ပေးပါမယ်။ Password မပို့ပါနဲ့။</div>';
+    if(box){if(p&&p.nextSibling)box.insertBefore(od,p.nextSibling);else box.appendChild(od)}
+    ['a3d6Tg'].forEach(function(id){
+      var a=sheet.querySelector('#'+id);if(!a)return;
+      a.addEventListener('click',function(){
+        try{
+          var u=new URL(a.href),t=u.searchParams.get('text')||'';
+          var q=(sheet.querySelector('#a3easyQty')||{}).value||'1';
+          var e=((sheet.querySelector('#a3easyEmail')||{}).value||'').trim();
+          t=t.replace('Email/Account: ','Email/Account: '+e)+'\nအရေအတွက်: '+q;
+          u.searchParams.set('text',t);a.href=u.toString();
+        }catch(err){}
+      },true);
+    });
+  }
+  decorate();apply();
+  [800,2000,4500].forEach(function(ms){setTimeout(function(){decorate();apply()},ms)});
+}
+/* ---------- App ---------- */
+var APP_CATS={'Muse AI':'ai','Zoom Pro':'video','CapCut Pro Private':'video','Figma Pro Edu Premium':'design','Canva Pro':'design','Netflix':'streaming','Spotify':'music','Windows':'office','Office':'office'};
+function initApp(){
+  var card=document.getElementById('a3cuDigitalCard');if(!card||card.dataset.a3easy)return;
+  var grid=card.querySelector('.a3cu-grid');if(!grid)return;
+  card.dataset.a3easy='1';
+  var wrap=document.createElement('div');wrap.className='a3easy';
+  wrap.innerHTML='<input class="a3d6-search" type="search" placeholder="License ရှာရန်..." aria-label="License ရှာရန်" autocomplete="off" style="width:100%;box-sizing:border-box;min-height:54px;border:1.5px solid #c9a227;border-radius:16px;padding:13px 16px;font:inherit;font-size:16px;margin-bottom:12px">'
+    +'<div class="a3easy-legend"><span><i class="a3easy-dot g"></i>ဈေးပြထား</span><span><i class="a3easy-dot o"></i>ဈေးမေးရန်</span></div>'
+    +'<div class="a3easy-cats">'+CATS.map(function(c){return '<button type="button" class="a3easy-cat" data-easycat="'+c[0]+'"><span class="ic">'+c[1]+'</span><b>'+c[2]+'</b><small data-from>—</small></button>'}).join('')+'</div>'
+    +'<div class="a3easy-order"><label>အရေအတွက်<input type="number" id="a3easyQtyApp" min="1" max="99" value="1" inputmode="numeric"></label>'
+    +'<label>ပို့ပေးရမယ့် Email / အကောင့်<input type="text" id="a3easyEmailApp" placeholder="Email ထည့်ရန်" autocomplete="email"></label>'
+    +'<div class="a3easy-note">ငွေချေ အတည်ပြုပြီးနောက် မိနစ် ၂၀ အတွင်း ပို့ပေးပါမယ်။ Password မပို့ပါနဲ့။</div></div>';
+  grid.parentNode.insertBefore(wrap,grid);
+  var curCat='';
+  function items(){return Array.prototype.slice.call(grid.children)}
+  function decorate(){
+    items().forEach(function(c){
+      var b=c.querySelector('b'),name=b?b.textContent.replace(/ License$/,'').trim():'';
+      c.dataset.easycat=APP_CATS[name]||catOf(name,'');
+      c.dataset.easysearch=(name+' '+c.textContent).toLowerCase();
+      var ask=c.querySelector('.ask'),pt=ask?ask.textContent.trim():'';
+      c.dataset.easyprice=priceNum(pt);
+      var st=c.querySelector('.a3easy-status');
+      if(!st&&ask){st=document.createElement('div');ask.parentNode.insertBefore(st,ask.nextSibling)}
+      if(st){var ready=priceNum(pt)>0;st.className='a3easy-status '+(ready?'g':'o');
+        st.innerHTML='<i class="a3easy-dot '+(ready?'g':'o')+'"></i>'+(ready?'ဈေးပြထားပါတယ်':'ဈေးမေးရန်')}
+    });
+    CATS.forEach(function(cat){
+      var nums=items().filter(function(c){return c.dataset.easycat===cat[0]&&+c.dataset.easyprice>0}).map(function(c){return +c.dataset.easyprice});
+      var el=wrap.querySelector('[data-easycat="'+cat[0]+'"] [data-from]');
+      if(el)el.textContent=nums.length?fmt(Math.min.apply(null,nums)):'ဈေးမေးရန်';
+    });
+  }
+  function apply(){
+    decorate();
+    var q=wrap.querySelector('.a3d6-search').value.trim().toLowerCase();
+    items().forEach(function(c){
+      var ok=(!curCat||c.dataset.easycat===curCat)&&(!q||(c.dataset.easysearch||'').indexOf(q)>-1);
+      c.style.display=ok?'':'none';
+    });
+  }
+  wrap.querySelector('.a3d6-search').addEventListener('input',apply);
+  wrap.querySelectorAll('.a3easy-cat').forEach(function(b){
+    b.addEventListener('click',function(){
+      var was=b.classList.contains('on');
+      wrap.querySelectorAll('.a3easy-cat').forEach(function(x){x.classList.remove('on')});
+      curCat=was?'':b.dataset.easycat;if(!was)b.classList.add('on');
+      apply();grid.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  function updLinks(){
+    var q=(wrap.querySelector('#a3easyQtyApp')||{}).value||'1';
+    var e=((wrap.querySelector('#a3easyEmailApp')||{}).value||'').trim();
+    grid.querySelectorAll('a.tg').forEach(function(a){
+      if(!a.dataset.easyOrig)a.dataset.easyOrig=a.href;
+      try{var u=new URL(a.dataset.easyOrig),t=u.searchParams.get('text')||'';
+        t=t.replace('Email/Account: ','Email/Account: '+e)+'\nအရေအတွက်: '+q;
+        u.searchParams.set('text',t);a.href=u.toString()}catch(err){}
+    });
+  }
+  wrap.querySelector('#a3easyQtyApp').addEventListener('input',updLinks);
+  wrap.querySelector('#a3easyEmailApp').addEventListener('input',updLinks);
+  decorate();apply();updLinks();
+  [800,2000].forEach(function(ms){setTimeout(function(){decorate();apply()},ms)});
+}
+function boot(){initWeb();initApp()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+new MutationObserver(function(){initApp()}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 
 </html>
