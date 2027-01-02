@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.svg" />
 <link rel="icon" type="image/svg+xml" href="icon-192.svg" />
 
-<title>A³ TECHNOLOGY — ဖုန်း ရောင်း/ပြင်နှင့် ဆက်စပ်ပစ္စည်းများ</title>
-<meta name="description" content="A³ TECHNOLOGY — စမတ်ဖုန်း အသစ်နှင့် second အရောင်း၊ ပြင်ဆင်ရေး၊ ဖုန်းဆက်စပ်ပစ္စည်းများနှင့် technician များအတွက် Technician Account ဖွင့်ပြီး အခမဲ့ အကြိမ် ၅၀ ရှာနိုင်သော IC Finder။ တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့။ ဆက်သွယ်ရန် 09420203446, 09261654778, 09669292623" />
+<title>A3 Tech (AAA) Yangon — ဖုန်းပြင်ဆိုင် · Phone Repair, IC Finder, Glass Finder, Digital License</title>
+<meta name="description" content="A3 Tech (AAA) ရန်ကုန် ဖုန်းဆိုင် — Phone repair in Yangon, ဖုန်းအသစ်/second အရောင်း၊ ပြင်ဆင်ရေး၊ ဆက်စပ်ပစ္စည်း၊ Digital License နှင့် technician များအတွက် IC Finder / Glass Finder (အခမဲ့ အကြိမ် ၅၀)။ တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့။ ဆက်သွယ်ရန် 09420203446, 09261654778, 09669292623" />
 <link rel="canonical" href="https://a3techmm.com/" />
 <meta name="robots" content="index, follow" />
 <meta property="og:type" content="website" />
@@ -44,7 +44,7 @@
 <meta name="twitter:description" content="စမတ်ဖုန်း အသစ်နှင့် second အရောင်း၊ ပြင်ဆင်ရေး၊ ဆက်စပ်ပစ္စည်းများနှင့် Technician IC Finder။ ဆက်သွယ်ရန် 09669292623" />
 <meta name="twitter:image" content="https://a3-downloads.a3techmm.workers.dev/og-image.png" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Store","name":"A³ TECHNOLOGY","description":"စမတ်ဖုန်း အသစ်နှင့် second အရောင်း၊ ပြင်ဆင်ရေးနှင့် ဖုန်းဆက်စပ်ပစ္စည်းများ","telephone":["+959420203446","+959261654778","+959669292623"],"address":{"@type":"PostalAddress","streetAddress":"တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့","addressCountry":"MM"},"sameAs":["https://t.me/athreetech","https://www.facebook.com/share/1ABCtwu7UK/","https://www.tiktok.com/@aaa.mobile.techno"]}
+{"@context":"https://schema.org","@type":"Store","name":"A3 Tech","alternateName":["AAA(A3)","A³ TECHNOLOGY"],"url":"https://a3techmm.com/","description":"စမတ်ဖုန်း အသစ်နှင့် second အရောင်း၊ ပြင်ဆင်ရေးနှင့် ဖုန်းဆက်စပ်ပစ္စည်းများ","telephone":["+959420203446","+959261654778","+959669292623"],"address":{"@type":"PostalAddress","streetAddress":"တိုက်-5 /အခန်း10 ဇီဇဝါအိမ်ယာနှင့်သံသုမာလမ်း ၊ 15ရပ်ကွက် /ဇီဇဝါလမ်း ရန်ကုန်မြို့","addressLocality":"Yangon","addressCountry":"MM"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"18:30"},"sameAs":["https://t.me/athreetech","https://www.facebook.com/share/1ABCtwu7UK/","https://www.tiktok.com/@aaa.mobile.techno"]}
 </script>
 <link rel="preload" href="https://a3-downloads.a3techmm.workers.dev/assets/noto-sans-myanmar.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -8304,10 +8304,9 @@ var lang='my';
 try{
   var savedLang=localStorage.getItem(KEY);
   if(savedLang==='en'||savedLang==='my'){ lang=savedLang; }
-  else{
-    var devLang=(navigator.languages&&navigator.languages[0])||navigator.language||'';
-    lang=/^en/i.test(devLang)?'en':'my'; /* device language auto-select */
-  }
+  /* Myanmar default: only a saved owner/customer choice switches language.
+     Device-language auto-select left EN pressed while most content stayed
+     Myanmar (partial dictionary) — fixed 2027-01-02. */
 }catch(e){}
 var D={
 'ဖုန်း ရောင်း · ပြင် · ဆက်စပ်ပစ္စည်း':'Phones · Repair · Accessories',
@@ -9322,8 +9321,8 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   var w=null;try{w=window.open(link,'_blank','noopener')}catch(e){}
   if(!w)window.location.href=link;}
  function renderSmall(el,slot,offset){var a=pick(slot,offset).ad;
-  el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.logo)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://a3techmm.com/icon-192.svg'"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
- function adInner(a,cls){return '<a class="'+cls+'" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.img)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://a3techmm.com/icon-192.svg'"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>'}
+  el.innerHTML='<a class="a3ad-card" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.logo)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://a3techmm.com/icon-192.svg\'"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>';}
+ function adInner(a,cls){return '<a class="'+cls+'" href="'+esc(a.link)+'" target="_blank" rel="noopener" aria-label="'+esc(a.title)+'"><span class="a3ad-tag'+(a.own?' own':'')+'">'+(a.own?'A3Tech':'Ad')+'</span><img src="'+esc(a.img)+'" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'https://a3techmm.com/icon-192.svg\'"><span style="min-width:0"><span class="a3ad-title">'+esc(a.title)+'</span><span class="a3ad-sub" style="display:block">'+esc(a.sub)+'</span>'+(a.cta?'<span class="a3ad-cta">'+esc(a.cta)+' ›</span>':'')+'</span></a>'}
  function renderKind(el,slot,offset,kind){var a=pick(slot,offset).ad;
   if(kind==='top')el.innerHTML=adInner(a,'a3ad-wide');
   else if(kind==='side')el.innerHTML='<button type="button" class="a3ad-close" aria-label="ကြော်ငြာ ပိတ်ရန်">×</button>'+adInner(a,'a3ad-side');
