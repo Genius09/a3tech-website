@@ -2187,11 +2187,11 @@ html[data-theme="dark"] .a3-trend .pr,html[data-theme="dark"] .a3-digi-price,htm
 
 
 <section class="a3-shop" id="a3ShopStyle" aria-label="ပစ္စည်းအမျိုးအစားများ">
-  <span class="pill">Shop by Category</span><h2>အမျိုးအစားများ</h2>
+  <span class="pill">Shop by Category</span><h2 class="a3-h-cat">အမျိုးအစားများ</h2>
   <div class="a3-cat-grid" id="a3CatGrid"></div>
-  <span class="pill">Shop by Brands</span><h2>Brand များ</h2>
+  <span class="pill">Shop by Brands</span><h2 class="a3-h-brand">Brand များ</h2>
   <div class="a3-brand-grid" id="a3BrandGrid"></div>
-  <span class="pill">Trending</span><h2>လူကြိုက်များသော ပစ္စည်းများ</h2>
+  <span class="pill">Trending</span><h2 class="a3-h-trend">လူကြိုက်များသော ပစ္စည်းများ</h2>
   <div class="a3-trend-grid" id="a3TrendGrid"><p>ပစ္စည်းစာရင်း ဖွင့်နေပါတယ်…</p></div>
   <div class="a3-trust">
     <button type="button" data-a3trust="cod"><b>COD</b><small>ပစ္စည်းရောက်မှ ငွေချေ</small></button>
@@ -12202,6 +12202,7 @@ document.querySelectorAll("[data-a3trust]").forEach(function(el){
     }).slice(0,8);
     if(!sorted.length)return;
     var div=document.createElement('div');
+    div.className='a3e-strip-wrap';
     div.innerHTML='<span class="pill">New · Trending</span><h2 class="a3e-title">🆕 အသစ်ရောက် · လူကြိုက်များ</h2>'
       +'<div class="a3e-strip" id="a3eStrip">'+sorted.map(card).join('')+'</div>';
     sec.insertBefore(div,sec.firstChild);
@@ -12533,10 +12534,14 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
 .home-simple .a3-cat-grid>*{flex:0 0 auto!important}
 .home-simple .a3-cat-grid img{display:none!important}
 .home-simple .a3-cat-grid a,.home-simple .a3-cat-grid button{border-radius:999px!important;padding:9px 18px!important;min-height:0!important}
-.home-simple .a3-shop>*:nth-child(1){order:1!important}.home-simple .a3-shop>*:nth-child(2){order:2!important}.home-simple .a3-shop>*:nth-child(3){order:3!important}
-.home-simple .a3-shop>*:nth-child(7){order:4!important}.home-simple .a3-shop>*:nth-child(8){order:5!important}.home-simple .a3-shop>*:nth-child(9){order:6!important}
-.home-simple .a3-shop>*:nth-child(4){order:7!important}.home-simple .a3-shop>*:nth-child(5){order:8!important}.home-simple .a3-shop>*:nth-child(6){order:9!important}
-.home-simple .a3-shop>*:nth-child(10){order:10!important}
+/* Order by class, never nth-child: the New/Trending strip is inserted as
+   first child at runtime and shifted nth-child orders (headings rotated
+   away from their content, fixed 2027-01-02). */
+.home-simple .a3-shop>.a3e-strip-wrap{order:1!important}
+.home-simple .a3-shop>.a3-h-cat{order:2!important}.home-simple .a3-shop>#a3CatGrid{order:3!important}
+.home-simple .a3-shop>.a3-h-trend{order:4!important}.home-simple .a3-shop>#a3TrendGrid{order:5!important}
+.home-simple .a3-shop>.a3-h-brand{order:6!important}.home-simple .a3-shop>#a3BrandGrid{order:7!important}
+.home-simple .a3-shop>.a3-trust{order:8!important}
 .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .bottom-nav .a3v3-cart-count{background:#0b2140;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:0 6px;margin-left:3px;line-height:1.5}
 @media(min-width:768px){
