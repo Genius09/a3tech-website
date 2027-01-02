@@ -10541,12 +10541,35 @@ function ensureData(){
  }).then(parseData);
  return loading;
 }
-function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(samsung|xiaomi|redmi|poco|oppo|vivo|realme|huawei|honor|apple|infinix|tecno|itel|oneplus|google|sony|lg|nokia|motorola|asus|zte|meizu|lenovo|tcl|wiko|iqoo|galaxy|iphone)\b/g,' ').replace(/\s+/g,' ').trim()}
-function icMatches(model){
- var models=window.A3_IC_MODELS||[],target=norm(model),out=[];
- if(!target)return out;
- for(var i=0;i<models.length;i++){var m=norm(models[i]);if(m&&(m===target||target.indexOf(m)>=0||m.indexOf(target)>=0))out.push(models[i]);if(out.length>=3)break}
- return out;
+function icCanon(brand,model){
+ var toks=String((brand||'')+' '+(model||'')).toLowerCase().replace(/\+/g,' plus ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+ var out=[];toks.forEach(function(t){if(out[out.length-1]!==t)out.push(t)});toks=out;
+ var pairs={'samsung galaxy':'galaxy','apple iphone':'iphone','apple ipad':'ipad','xiaomi redmi':'redmi','xiaomi poco':'poco','oppo realme':'realme','motorola moto':'moto','xiaomi mi':'mi'};
+ var changed=true;
+ while(changed){changed=false;for(var i=0;i<toks.length-1;i++){var k=toks[i]+' '+toks[i+1];if(pairs[k]){toks.splice(i,2,pairs[k]);changed=true;break}}}
+ return toks;
+}
+function icMatches(brand,model){
+ /* 2027-01-02 fix: brand+model must match exactly. Old code stripped brand
+    words then substring-matched, so OPPO A5 (2020) also matched iPhone 5
+    ("5") and Redmi A5 ("a5"). No exact match -> only close variants whose
+    extra words are variant suffixes (4G/5G/Pro/Max/year...), shown with a
+    warning heading by the caller. */
+ var models=window.A3_IC_MODELS||[],target=icCanon(brand,model),exact=[],variant=[];
+ if(target.length<2)return{exact:exact,variant:variant};
+ var SUF={'4g':1,'5g':1,'helio':1,'pro':1,'max':1,'plus':1,'ultra':1,'lite':1,'mini':1,'fe':1,'neo':1,'prime':1,'core':1,'flip':1,'fold':1,'ultimate':1,'gen':1,'1st':1,'2nd':1,'3rd':1,'4th':1,'5th':1,'6th':1,'air':1,'se':1,'s':1,'e':1,'x':1,'gt':1,'turbo':1,'power':1,'play':1,'sport':1,'active':1,'zoom':1,'edge':1,'note':1};
+ models.forEach(function(m,idx){
+  var c=icCanon('',m);
+  if(c.join(' ')===target.join(' ')){exact.push(m);return}
+  var short=c.length<target.length?c:target,long=c.length<target.length?target:c;
+  if(short.length<2||long.length-short.length>2||long.length===short.length)return;
+  for(var i=0;i<short.length;i++)if(short[i]!==long[i])return;
+  var extra=long.slice(short.length);
+  for(var j=0;j<extra.length;j++){if(!SUF[extra[j]]&&!/^\d{4}$/.test(extra[j]))return}
+  variant.push({m:m,d:extra.length,idx:idx});
+ });
+ variant.sort(function(a,b){return a.d-b.d||a.idx-b.idx});
+ return{exact:exact.slice(0,3),variant:exact.length?[]:variant.slice(0,3).map(function(v){return v.m})};
 }
 function show(html){res.innerHTML=html}
 function check(){
@@ -10560,8 +10583,9 @@ function check(){
   if(!hit){show('<div style="background:#0d2442;border:1.5px solid #e8c766;border-radius:14px;padding:14px">ℹ️ TAC <b>'+esc(tac)+'</b> ကို Data ထဲမှာ မတွေ့ပါ။ Model အသစ် ဖြစ်နိုင်သလို Data မပြည့်စုံတာလည်း ဖြစ်နိုင်ပါတယ် — IMEI အတု လို့ မဆိုလိုပါ။</div>');return}
   var items=hit.split(';'),html='<div style="background:#0d2442;border:1.5px solid #e8c766;border-radius:14px;padding:16px"><div style="font-size:14px;color:#a9bcd3">TAC '+esc(tac)+' · ✅ IMEI ပုံစံ မှန်ပါတယ်</div>';
   items.forEach(function(it){var p=it.split('|');html+='<div style="font-size:22px;font-weight:900;margin-top:8px">'+esc(p[1]||it)+'</div><div style="color:#f2d57e;font-weight:700">Brand — '+esc(p[0]||'')+'</div>'});
-  var seen={},btns='';
-  items.forEach(function(it){var model=(it.split('|')[1]||'');icMatches(model).forEach(function(m){if(!seen[m]){seen[m]=1;btns+='<button type="button" data-a3-imei-ic="'+esc(m)+'" style="display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:12px;background:#d4af37;color:#071426;font-size:17px;font-weight:900;cursor:pointer">🔍 IC Finder မှာ '+esc(m)+' ရှာရန်</button>'}})});
+  var seen={},btns='',hasVariant=false;
+  items.forEach(function(it){var pp=it.split('|'),rr=icMatches(pp[0]||'',pp[1]||'');if(!rr.exact.length&&rr.variant.length)hasVariant=true;(rr.exact.length?rr.exact:rr.variant).forEach(function(m){if(!seen[m]){seen[m]=1;btns+='<button type="button" data-a3-imei-ic="'+esc(m)+'" style="display:block;width:100%;min-height:54px;margin-top:10px;border:0;border-radius:12px;background:#d4af37;color:#071426;font-size:17px;font-weight:900;cursor:pointer">🔍 IC Finder မှာ '+esc(m)+' ရှာရန်</button>'}})});
+  if(hasVariant)btns='<div style="margin-top:12px;color:#f2d57e;font-size:15px;font-weight:700">⚠️ အတိအကျတူတဲ့ Model မတွေ့ပါ — အောက်က နီးစပ်တဲ့ Variant များသာ ဖြစ်ပါတယ်။ ကိုယ့် Model နဲ့ တိုက်စစ်ပြီးမှ နှိပ်ပါ။</div>'+btns;
   html+=btns||'<div style="margin-top:10px;color:#a9bcd3">IC Finder Model စာရင်း (၁,၃၆၈ ခု) ထဲမှာ တိုက်ရိုက်တူတာ မတွေ့ပါ။</div>';
   html+='</div>';show(html);
   res.querySelectorAll('[data-a3-imei-ic]').forEach(function(b){b.addEventListener('click',function(){
